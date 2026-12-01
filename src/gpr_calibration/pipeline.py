@@ -443,11 +443,15 @@ def run_season(season, results_root=RESULTS_ROOT, reference_results=None, verbos
     from .figures import make_figures
     from .report import write_report
 
-    make_figures(out)
-    manifest = build_manifest(season, split, layout, gt_report, angle_reference, input_columns, calibration,
+    def manifest_now():
+        return build_manifest(season, split, layout, gt_report, angle_reference, input_columns, calibration,
                               correlation_summaries, fit_records, out, reproduction, time.perf_counter() - t0)
-    write_json(out / "manifest.json", manifest)
+
+    # Figures and report read the manifest; the final manifest then lists every file.
+    write_json(out / "manifest.json", manifest_now())
+    make_figures(out)
     write_report(out)
+    write_json(out / "manifest.json", manifest_now())
     log(f"[{season}] finished in {time.perf_counter() - t0:.0f} s -> {out}")
     return out
 
