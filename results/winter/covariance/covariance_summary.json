@@ -1,0 +1,54 @@
+{
+  "vm_pu": {
+    "estimator": "Ledoit-Wolf shrinkage of the unit-second-moment residual correlation, intensity floored by leave-one-day-out CV",
+    "n_samples": 480,
+    "n_outputs": 43,
+    "delta_ledoit_wolf": 0.008024025671937645,
+    "delta_cv_optimum": 0.0,
+    "delta_used": 0.008024025671937645,
+    "delta_source": "ledoit_wolf",
+    "eigenvalues_clipped": 0,
+    "min_eigenvalue": 0.008024025671950243,
+    "max_eigenvalue": 35.19510272262944,
+    "condition_number": 4386.215119632744,
+    "max_abs_diagonal_deviation": 0.0,
+    "symmetric": true,
+    "off_diagonal": {
+      "min": 0.2957837724138125,
+      "median": 0.8905838868313738,
+      "mean": 0.8025028181414942,
+      "max": 0.9919759670780997,
+      "share_above_0_9": 0.43078626799557035
+    },
+    "column_rms_calibrated_residuals": {
+      "min": 0.8763534372236482,
+      "max": 1.19465199574594
+    }
+  },
+  "va_rel_degree": {
+    "estimator": "Ledoit-Wolf shrinkage of the unit-second-moment residual correlation, intensity floored by leave-one-day-out CV",
+    "n_samples": 480,
+    "n_outputs": 43,
+    "delta_ledoit_wolf": 0.009126170747720425,
+    "delta_cv_optimum": 0.0,
+    "delta_used": 0.009126170747720425,
+    "delta_source": "ledoit_wolf",
+    "eigenvalues_clipped": 0,
+    "min_eigenvalue": 0.009126170747721344,
+    "max_eigenvalue": 41.95955450343243,
+    "condition_number": 4597.717450542885,
+    "max_abs_diagonal_deviation": 0.0,
+    "symmetric": true,
+    "off_diagonal": {
+      "min": 0.914379186446632,
+      "median": 0.9853986380992448,
+      "mean": 0.9751336635174142,
+      "max": 0.9908738282698347,
+      "share_above_0_9": 1.0
+    },
+    "column_rms_calibrated_residuals": {
+      "min": 0.9798984291596682,
+      "max": 1.0508969362439777
+    }
+  }
+}

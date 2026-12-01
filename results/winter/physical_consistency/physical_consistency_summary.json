@@ -1,0 +1,115 @@
+{
+  "ground_truth_ybus_check": {
+    "max_abs_delta_p_mw": 8.853572212169647e-09,
+    "max_abs_delta_q_mvar": 6.328874303102028e-09,
+    "tolerance_mw": 1e-06,
+    "tolerance_mvar": 1e-06,
+    "consumption_sign_max_abs_delta_p_mw": 0.24210225979576028,
+    "passed": true,
+    "consumption_sign_rejected": true
+  },
+  "line_formula_check": {
+    "max_abs_delta_i_from_ka": 1.081013750736659e-12,
+    "max_abs_delta_i_to_ka": 1.0183475156883004e-12,
+    "max_abs_delta_i_ka": 9.565091774188517e-13,
+    "max_abs_delta_loading_pp": 3.542626192398757e-10,
+    "tolerance_current_ka": 1e-09,
+    "tolerance_loading_pp": 1e-06,
+    "passed": true
+  },
+  "nodal_mismatch": {
+    "non_reference": {
+      "n_rows": 251808,
+      "delta_p_mw": {
+        "mean": -1.6326873745798434e-07,
+        "mean_abs": 0.00022563273259057186,
+        "rmse": 0.000702216779832191,
+        "p95_abs": 0.0011270747622830963,
+        "max_abs": 0.02613795964056497
+      },
+      "delta_q_mvar": {
+        "mean": 1.2031487436877324e-06,
+        "mean_abs": 6.211088033630596e-05,
+        "rmse": 0.00017330246517194145,
+        "p95_abs": 0.00027818631630352475,
+        "max_abs": 0.0043321704914736445
+      }
+    },
+    "measured": {
+      "n_rows": 76128,
+      "delta_p_mw": {
+        "mean": 2.5535879883767476e-06,
+        "mean_abs": 8.640787871885717e-05,
+        "rmse": 0.00027561419034127153,
+        "p95_abs": 0.00042435682861887526,
+        "max_abs": 0.011962560114422096
+      },
+      "delta_q_mvar": {
+        "mean": -5.315063681391293e-07,
+        "mean_abs": 2.8981812500455194e-05,
+        "rmse": 8.342428454463528e-05,
+        "p95_abs": 0.00014503976774647847,
+        "max_abs": 0.004079275357558547
+      }
+    },
+    "unmeasured": {
+      "n_rows": 175680,
+      "delta_p_mw": {
+        "mean": -1.3405733186530367e-06,
+        "mean_abs": 0.0002859635026016482,
+        "rmse": 0.0008208966660065926,
+        "p95_abs": 0.0014403724827120356,
+        "max_abs": 0.02613795964056497
+      },
+      "delta_q_mvar": {
+        "mean": 1.9548326254793723e-06,
+        "mean_abs": 7.646680973184127e-05,
+        "rmse": 0.00020008132216823738,
+        "p95_abs": 0.0003432057014742477,
+        "max_abs": 0.0043321704914736445
+      }
+    },
+    "reference": {
+      "n_rows": 5856,
+      "delta_p_mw": {
+        "mean": 1.9082780341700026e-06,
+        "mean_abs": 0.0029859174089211125,
+        "rmse": 0.0039471273677110265,
+        "p95_abs": 0.007841231126881232,
+        "max_abs": 0.021269412720894706
+      },
+      "delta_q_mvar": {
+        "mean": -5.7015604596692035e-05,
+        "mean_abs": 0.0008744100948787896,
+        "rmse": 0.0011896372857320293,
+        "p95_abs": 0.0022883078071590443,
+        "max_abs": 0.012787241578770477
+      }
+    }
+  },
+  "line_loading": {
+    "n_lines": 42,
+    "delta_i_ka": {
+      "mean": 1.547263295770514e-05,
+      "mean_abs": 0.0010107677827161114,
+      "rmse": 0.00201548486200702,
+      "p95_abs": 0.004200122228076981,
+      "max_abs": 0.031545211679468804
+    },
+    "delta_loading_pp": {
+      "mean": 0.005730604799150051,
+      "mean_abs": 0.3743584380430042,
+      "rmse": 0.7464758748174148,
+      "p95_abs": 1.5556008252136975,
+      "max_abs": 11.683411733136595
+    },
+    "max_true_loading_percent": 41.67117390878369,
+    "max_gpr_loading_percent": 42.15662372763169
+  },
+  "uncertainty_propagation": {
+    "n_samples": 200,
+    "seed": 20261201,
+    "interval": "central 95 % sample quantile interval",
+    "note": "|V| and theta are sampled independently of each other (two separate 43 x 43 models); the reference bus is fixed at its set point."
+  }
+}

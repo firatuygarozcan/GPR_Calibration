@@ -1,0 +1,82 @@
+{
+  "vm_pu": {
+    "n_calibration_days": 5,
+    "n_calibration_timesteps": 480,
+    "n_outputs": 43,
+    "a_global": 1.0018689714976379,
+    "a_global_jackknife_se": 0.05406966556147281,
+    "a_global_day_jackknife_values": [
+      1.0148230180629496,
+      0.9498395173513077,
+      1.0280878935409121,
+      1.0033903615224473,
+      1.0113799380522521
+    ],
+    "per_bus": {
+      "shrinkage_weight": 0.0,
+      "tau2_between_bus_log_variance": 0.0,
+      "pooled_jackknife_variance_log_a2": 0.021162833704727477,
+      "between_bus_mean_square_log_a2": 0.013962492875739346,
+      "a_min": 1.0018689714976379,
+      "a_max": 1.0018689714976379,
+      "a_unshrunk_min": 0.8779913168196765,
+      "a_unshrunk_max": 1.1968847662755846
+    },
+    "selection": {
+      "selected": "global",
+      "rule": "per_bus if mean paired LODO NLPD gain over global > 1.0 SE, else global",
+      "per_bus_mean_nlpd_gain": 0.0,
+      "per_bus_nlpd_gain_se": 0.0,
+      "cv_mean_nlpd": {
+        "global": -6.567519927902978,
+        "per_bus": -6.567519927902978,
+        "raw": -6.574321554824834
+      },
+      "cv_mean_crps": {
+        "global": 0.00019604601371655959,
+        "per_bus": 0.00019604601371655959,
+        "raw": 0.00019589873627336228
+      }
+    }
+  },
+  "va_rel_degree": {
+    "n_calibration_days": 5,
+    "n_calibration_timesteps": 480,
+    "n_outputs": 43,
+    "a_global": 1.0332458370471678,
+    "a_global_jackknife_se": 0.0822176342942918,
+    "a_global_day_jackknife_values": [
+      1.0552228534630435,
+      0.9618001875155797,
+      1.0165974852511692,
+      1.0460280301241738,
+      1.082490111214121
+    ],
+    "per_bus": {
+      "shrinkage_weight": 0.0,
+      "tau2_between_bus_log_variance": 0.0,
+      "pooled_jackknife_variance_log_a2": 0.027734551292794292,
+      "between_bus_mean_square_log_a2": 0.0009852394425331505,
+      "a_min": 1.0332458370471678,
+      "a_max": 1.0332458370471678,
+      "a_unshrunk_min": 1.0124759726582861,
+      "a_unshrunk_max": 1.085834884539712
+    },
+    "selection": {
+      "selected": "global",
+      "rule": "per_bus if mean paired LODO NLPD gain over global > 1.0 SE, else global",
+      "per_bus_mean_nlpd_gain": 0.0,
+      "per_bus_nlpd_gain_se": 0.0,
+      "cv_mean_nlpd": {
+        "global": -1.9654212082147346,
+        "per_bus": -1.9654212082147346,
+        "raw": -1.9790693868366411
+      },
+      "cv_mean_crps": {
+        "global": 0.018488758270213686,
+        "per_bus": 0.018488758270213686,
+        "raw": 0.01843172607417148
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+season,quantity,model,ridge_alpha,ridge_alpha_grid_min,ridge_alpha_grid_max,ridge_alpha_at_grid_bound,ridge_cv_folds,ridge_cv_best_score_neg_mse_standardized
+winter,vm_pu,bus_mean,,,,,,
+winter,vm_pu,ridge,10.0,1e-06,10000.0,False,5.0,-0.03001939230685355
+winter,va_rel_degree,bus_mean,,,,,,
+winter,va_rel_degree,ridge,10.0,1e-06,10000.0,False,5.0,-0.03511613113163932

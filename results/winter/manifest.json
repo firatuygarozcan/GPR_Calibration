@@ -1,0 +1,876 @@
+{
+  "result_format_version": "gpr_calibration_results_v1",
+  "package_version": "0.1.0",
+  "season": "winter",
+  "network": "1-LV-semiurb4--2-sw",
+  "source": {
+    "repository": "https://github.com/firatuygarozcan/PhI-GPR",
+    "branch": "audit/physical-consistency-steps-1-2",
+    "commit": "d8f78257ed6aba9ce2340cf105040f9c32ebf33e",
+    "access": "read only; reproduced, never modified"
+  },
+  "split": {
+    "original_training_days": [
+      1,
+      4,
+      7,
+      10,
+      13,
+      17,
+      20,
+      23,
+      26,
+      29,
+      32,
+      35,
+      38,
+      41,
+      44,
+      48,
+      51,
+      54,
+      57,
+      60,
+      338,
+      341,
+      344,
+      347,
+      350,
+      354,
+      357,
+      360,
+      363,
+      366
+    ],
+    "training_days": [
+      1,
+      4,
+      10,
+      13,
+      17,
+      20,
+      23,
+      29,
+      32,
+      35,
+      38,
+      41,
+      48,
+      51,
+      54,
+      57,
+      60,
+      341,
+      344,
+      347,
+      350,
+      354,
+      360,
+      363,
+      366
+    ],
+    "calibration_days": [
+      7,
+      26,
+      44,
+      338,
+      357
+    ],
+    "test_days": [
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      27,
+      28,
+      30,
+      31,
+      33,
+      34,
+      36,
+      37,
+      39,
+      40,
+      42,
+      43,
+      45,
+      46,
+      47,
+      49,
+      50,
+      52,
+      53,
+      55,
+      56,
+      58,
+      59,
+      336,
+      337,
+      339,
+      340,
+      342,
+      343,
+      345,
+      346,
+      348,
+      349,
+      351,
+      352,
+      353,
+      355,
+      356,
+      358,
+      359,
+      361,
+      362,
+      364,
+      365
+    ],
+    "calibration_day_rule": "block centre: 30 chronologically ordered training days in 5 blocks of 6, lower-middle day of each block",
+    "n_calibration_days": 5,
+    "noise_seeds": {
+      "train": 7001,
+      "calibration": 7001,
+      "test": 8001
+    },
+    "calibration_noise_note": "calibration days keep the noisy inputs they have as original training days"
+  },
+  "measurement_setup": {
+    "sensor_ratio": 0.3,
+    "sensor_seed": 42,
+    "measurements": [
+      "p_mw",
+      "q_mvar",
+      "vm_pu"
+    ],
+    "use_measurement_noise": true,
+    "input_columns": [
+      "bus_2_p_mw",
+      "bus_2_q_mvar",
+      "bus_2_vm_pu",
+      "bus_3_p_mw",
+      "bus_3_q_mvar",
+      "bus_3_vm_pu",
+      "bus_8_p_mw",
+      "bus_8_q_mvar",
+      "bus_8_vm_pu",
+      "bus_15_p_mw",
+      "bus_15_q_mvar",
+      "bus_15_vm_pu",
+      "bus_22_p_mw",
+      "bus_22_q_mvar",
+      "bus_22_vm_pu",
+      "bus_25_p_mw",
+      "bus_25_q_mvar",
+      "bus_25_vm_pu",
+      "bus_27_p_mw",
+      "bus_27_q_mvar",
+      "bus_27_vm_pu",
+      "bus_31_p_mw",
+      "bus_31_q_mvar",
+      "bus_31_vm_pu",
+      "bus_32_p_mw",
+      "bus_32_q_mvar",
+      "bus_32_vm_pu",
+      "bus_35_p_mw",
+      "bus_35_q_mvar",
+      "bus_35_vm_pu",
+      "bus_40_p_mw",
+      "bus_40_q_mvar",
+      "bus_40_vm_pu",
+      "bus_41_p_mw",
+      "bus_41_q_mvar",
+      "bus_41_vm_pu",
+      "bus_42_p_mw",
+      "bus_42_q_mvar",
+      "bus_42_vm_pu"
+    ]
+  },
+  "reference_buses": [
+    {
+      "bus": 0,
+      "simbench_name": "MV1.101 Bus 52"
+    }
+  ],
+  "measured_buses": [
+    2,
+    3,
+    8,
+    15,
+    22,
+    25,
+    27,
+    31,
+    32,
+    35,
+    40,
+    41,
+    42
+  ],
+  "bus_order": [
+    {
+      "position": 0,
+      "bus": 1,
+      "simbench_name": "LV4.101 Bus 1",
+      "measured": false
+    },
+    {
+      "position": 1,
+      "bus": 2,
+      "simbench_name": "LV4.101 Bus 35",
+      "measured": true
+    },
+    {
+      "position": 2,
+      "bus": 3,
+      "simbench_name": "LV4.101 Bus 14",
+      "measured": true
+    },
+    {
+      "position": 3,
+      "bus": 4,
+      "simbench_name": "LV4.101 Bus 22",
+      "measured": false
+    },
+    {
+      "position": 4,
+      "bus": 5,
+      "simbench_name": "LV4.101 Bus 4",
+      "measured": false
+    },
+    {
+      "position": 5,
+      "bus": 6,
+      "simbench_name": "LV4.101 Bus 16",
+      "measured": false
+    },
+    {
+      "position": 6,
+      "bus": 7,
+      "simbench_name": "LV4.101 Bus 25",
+      "measured": false
+    },
+    {
+      "position": 7,
+      "bus": 8,
+      "simbench_name": "LV4.101 Bus 26",
+      "measured": true
+    },
+    {
+      "position": 8,
+      "bus": 9,
+      "simbench_name": "LV4.101 Bus 9",
+      "measured": false
+    },
+    {
+      "position": 9,
+      "bus": 10,
+      "simbench_name": "LV4.101 Bus 21",
+      "measured": false
+    },
+    {
+      "position": 10,
+      "bus": 11,
+      "simbench_name": "LV4.101 Bus 29",
+      "measured": false
+    },
+    {
+      "position": 11,
+      "bus": 12,
+      "simbench_name": "LV4.101 Bus 12",
+      "measured": false
+    },
+    {
+      "position": 12,
+      "bus": 13,
+      "simbench_name": "LV4.101 Bus 23",
+      "measured": false
+    },
+    {
+      "position": 13,
+      "bus": 14,
+      "simbench_name": "LV4.101 Bus 31",
+      "measured": false
+    },
+    {
+      "position": 14,
+      "bus": 15,
+      "simbench_name": "LV4.101 Bus 32",
+      "measured": true
+    },
+    {
+      "position": 15,
+      "bus": 16,
+      "simbench_name": "LV4.101 Bus 33",
+      "measured": false
+    },
+    {
+      "position": 16,
+      "bus": 17,
+      "simbench_name": "LV4.101 Bus 17",
+      "measured": false
+    },
+    {
+      "position": 17,
+      "bus": 18,
+      "simbench_name": "LV4.101 Bus 28",
+      "measured": false
+    },
+    {
+      "position": 18,
+      "bus": 19,
+      "simbench_name": "LV4.101 Bus 2",
+      "measured": false
+    },
+    {
+      "position": 19,
+      "bus": 20,
+      "simbench_name": "LV4.101 Bus 3",
+      "measured": false
+    },
+    {
+      "position": 20,
+      "bus": 21,
+      "simbench_name": "LV4.101 Bus 5",
+      "measured": false
+    },
+    {
+      "position": 21,
+      "bus": 22,
+      "simbench_name": "LV4.101 Bus 6",
+      "measured": true
+    },
+    {
+      "position": 22,
+      "bus": 23,
+      "simbench_name": "LV4.101 Bus 7",
+      "measured": false
+    },
+    {
+      "position": 23,
+      "bus": 24,
+      "simbench_name": "LV4.101 Bus 24",
+      "measured": false
+    },
+    {
+      "position": 24,
+      "bus": 25,
+      "simbench_name": "LV4.101 Bus 34",
+      "measured": true
+    },
+    {
+      "position": 25,
+      "bus": 26,
+      "simbench_name": "LV4.101 Bus 10",
+      "measured": false
+    },
+    {
+      "position": 26,
+      "bus": 27,
+      "simbench_name": "LV4.101 Bus 11",
+      "measured": true
+    },
+    {
+      "position": 27,
+      "bus": 28,
+      "simbench_name": "LV4.101 Bus 13",
+      "measured": false
+    },
+    {
+      "position": 28,
+      "bus": 29,
+      "simbench_name": "LV4.101 Bus 15",
+      "measured": false
+    },
+    {
+      "position": 29,
+      "bus": 30,
+      "simbench_name": "LV4.101 Bus 30",
+      "measured": false
+    },
+    {
+      "position": 30,
+      "bus": 31,
+      "simbench_name": "LV4.101 Bus 8",
+      "measured": true
+    },
+    {
+      "position": 31,
+      "bus": 32,
+      "simbench_name": "LV4.101 Bus 18",
+      "measured": true
+    },
+    {
+      "position": 32,
+      "bus": 33,
+      "simbench_name": "LV4.101 Bus 19",
+      "measured": false
+    },
+    {
+      "position": 33,
+      "bus": 34,
+      "simbench_name": "LV4.101 Bus 20",
+      "measured": false
+    },
+    {
+      "position": 34,
+      "bus": 35,
+      "simbench_name": "LV4.101 Bus 36",
+      "measured": true
+    },
+    {
+      "position": 35,
+      "bus": 36,
+      "simbench_name": "LV4.101 Bus 37",
+      "measured": false
+    },
+    {
+      "position": 36,
+      "bus": 37,
+      "simbench_name": "LV4.101 Bus 38",
+      "measured": false
+    },
+    {
+      "position": 37,
+      "bus": 38,
+      "simbench_name": "LV4.101 Bus 39",
+      "measured": false
+    },
+    {
+      "position": 38,
+      "bus": 39,
+      "simbench_name": "LV4.101 Bus 40",
+      "measured": false
+    },
+    {
+      "position": 39,
+      "bus": 40,
+      "simbench_name": "LV4.101 Bus 41",
+      "measured": true
+    },
+    {
+      "position": 40,
+      "bus": 41,
+      "simbench_name": "LV4.101 Bus 42",
+      "measured": true
+    },
+    {
+      "position": 41,
+      "bus": 42,
+      "simbench_name": "LV4.101 Bus 43",
+      "measured": true
+    },
+    {
+      "position": 42,
+      "bus": 43,
+      "simbench_name": "LV4.101 Bus 44",
+      "measured": false
+    }
+  ],
+  "bus_order_note": "output order of both GPs and row/column order of both correlation matrices",
+  "evaluation_scopes": {
+    "unmeasured_only": [
+      1,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      23,
+      24,
+      26,
+      28,
+      29,
+      30,
+      33,
+      34,
+      36,
+      37,
+      38,
+      39,
+      43
+    ],
+    "all_predicted_buses": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43
+    ]
+  },
+  "ground_truth": {
+    "schema_version": "simbench_timeline_v3_seasonal",
+    "n_season_timesteps": 8736,
+    "n_season_days": 91,
+    "step_blocks": [
+      [
+        0,
+        5759
+      ],
+      [
+        32160,
+        35135
+      ]
+    ],
+    "powerflow_init": "auto",
+    "calculate_voltage_angles": true,
+    "pandapower_version": "3.1.2",
+    "simbench_version": "1.6.1"
+  },
+  "angle_reference": {
+    "theta_offset_degree": -150.0,
+    "transformer_shift_degree": 150.0,
+    "sign": -1,
+    "convention": "va_degree(lv) = va_degree(hv) - shift_degree + angle drop across the transformer",
+    "definition": "va_rel_degree = va_degree - theta_offset_degree"
+  },
+  "model": {
+    "class": "PerOutputNoiseDSSEGaussianProcess / PerOutputNoiseGP (ported unchanged from PhI-GPR)",
+    "noise_model": "per_output",
+    "kernel": "ScaleKernel(RBFKernel) shared by all 43 outputs + one learned noise level w_i per output",
+    "alpha": 1e-10,
+    "initialization": "warm start from the shared-kernel GP fitted on the same 25 training days",
+    "fits": [
+      {
+        "quantity": "vm_pu",
+        "shared_fit_seconds": 14.85319975001039,
+        "per_output_fit_seconds": 19.841568957956042,
+        "warm_start": {
+          "source": "shared_model_fitted_in_pipeline:train25",
+          "constant_value": 10.4306259273649,
+          "length_scale": 38.90561216572213,
+          "noise_level": 0.02578348522234668,
+          "shared_log_marginal_likelihood": 34186.968083713946,
+          "shared_hyperparameters_source": "lbfgsb_log_marginal_likelihood",
+          "shared_optimizer_result": {
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "n_iterations": 27,
+            "n_function_evaluations": 36,
+            "final_negative_lml": -34186.968083713946
+          },
+          "shared_fit_seconds_in_process": 0.0
+        },
+        "optimizer_result": {
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "n_iterations": 14,
+          "n_function_evaluations": 20,
+          "final_negative_lml": -35537.26756550951,
+          "log_marginal_likelihood_at_warm_start": 34186.96808377873
+        },
+        "shared_optimizer_result": {
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "n_iterations": 27,
+          "n_function_evaluations": 36,
+          "final_negative_lml": -34186.968083713946
+        },
+        "log_marginal_likelihood": 35537.26756550951
+      },
+      {
+        "quantity": "va_rel_degree",
+        "shared_fit_seconds": 13.078235291002784,
+        "per_output_fit_seconds": 15.269033958029468,
+        "warm_start": {
+          "source": "shared_model_fitted_in_pipeline:train25",
+          "constant_value": 3.3616929259591775,
+          "length_scale": 17.784373065455767,
+          "noise_level": 0.021703609985570294,
+          "shared_log_marginal_likelihood": 33046.52638658632,
+          "shared_hyperparameters_source": "lbfgsb_log_marginal_likelihood",
+          "shared_optimizer_result": {
+            "success": true,
+            "status": 0,
+            "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+            "n_iterations": 17,
+            "n_function_evaluations": 34,
+            "final_negative_lml": -33046.52638658632
+          },
+          "shared_fit_seconds_in_process": 0.0
+        },
+        "optimizer_result": {
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "n_iterations": 12,
+          "n_function_evaluations": 15,
+          "final_negative_lml": -33128.6312496372,
+          "log_marginal_likelihood_at_warm_start": 33046.526386580386
+        },
+        "shared_optimizer_result": {
+          "success": true,
+          "status": 0,
+          "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+          "n_iterations": 17,
+          "n_function_evaluations": 34,
+          "final_negative_lml": -33046.52638658632
+        },
+        "log_marginal_likelihood": 33128.6312496372
+      }
+    ]
+  },
+  "calibration": {
+    "method": "Gaussian variance scaling sigma_cal = a_i sigma (means unchanged)",
+    "models": [
+      "global",
+      "per_bus (empirical-Bayes shrinkage of log a_i^2 towards global)"
+    ],
+    "selection_rule": "leave-one-calibration-day-out NLPD, per_bus only if gain > 1.0 SE",
+    "selected": {
+      "vm_pu": "global",
+      "va_rel_degree": "global"
+    },
+    "a_global": {
+      "vm_pu": 1.0018689714976379,
+      "va_rel_degree": 1.0332458370471678
+    }
+  },
+  "covariance": {
+    "method": "Ledoit-Wolf shrinkage of calibrated standardized residual correlation; intensity floored by leave-one-day-out CV; eigenvalue floor; unit diagonal",
+    "joint_predictive_covariance": "Sigma_t = D_t C D_t, D_t = diag(std_cal)",
+    "cv_grid": [
+      0.0,
+      1.0,
+      38
+    ],
+    "summaries": {
+      "vm_pu": {
+        "estimator": "Ledoit-Wolf shrinkage of the unit-second-moment residual correlation, intensity floored by leave-one-day-out CV",
+        "n_samples": 480,
+        "n_outputs": 43,
+        "delta_ledoit_wolf": 0.008024025671937645,
+        "delta_cv_optimum": 0.0,
+        "delta_used": 0.008024025671937645,
+        "delta_source": "ledoit_wolf",
+        "eigenvalues_clipped": 0,
+        "min_eigenvalue": 0.008024025671950243,
+        "max_eigenvalue": 35.19510272262944,
+        "condition_number": 4386.215119632744,
+        "max_abs_diagonal_deviation": 0.0,
+        "symmetric": true,
+        "off_diagonal": {
+          "min": 0.2957837724138125,
+          "median": 0.8905838868313738,
+          "mean": 0.8025028181414942,
+          "max": 0.9919759670780997,
+          "share_above_0_9": 0.43078626799557035
+        },
+        "column_rms_calibrated_residuals": {
+          "min": 0.8763534372236482,
+          "max": 1.19465199574594
+        }
+      },
+      "va_rel_degree": {
+        "estimator": "Ledoit-Wolf shrinkage of the unit-second-moment residual correlation, intensity floored by leave-one-day-out CV",
+        "n_samples": 480,
+        "n_outputs": 43,
+        "delta_ledoit_wolf": 0.009126170747720425,
+        "delta_cv_optimum": 0.0,
+        "delta_used": 0.009126170747720425,
+        "delta_source": "ledoit_wolf",
+        "eigenvalues_clipped": 0,
+        "min_eigenvalue": 0.009126170747721344,
+        "max_eigenvalue": 41.95955450343243,
+        "condition_number": 4597.717450542885,
+        "max_abs_diagonal_deviation": 0.0,
+        "symmetric": true,
+        "off_diagonal": {
+          "min": 0.914379186446632,
+          "median": 0.9853986380992448,
+          "mean": 0.9751336635174142,
+          "max": 0.9908738282698347,
+          "share_above_0_9": 1.0
+        },
+        "column_rms_calibrated_residuals": {
+          "min": 0.9798984291596682,
+          "max": 1.0508969362439777
+        }
+      }
+    }
+  },
+  "scores": {
+    "gaussian_95_multiplier": 1.96,
+    "coverage_levels": [
+      0.5,
+      0.9,
+      0.95
+    ],
+    "energy_score_samples": 1000,
+    "variogram_order": 0.5,
+    "propagation_samples": 200,
+    "random_seed": 20261201
+  },
+  "units": {
+    "vm_pu": "p.u.",
+    "va_rel_degree": "degree"
+  },
+  "reproduction": {
+    "checks": {
+      "original_training_days_equal": true,
+      "original_test_days_equal": true,
+      "bus_order_equal": true,
+      "measured_buses_equal": true,
+      "theta_offset_equal": true,
+      "input_columns_equal": true,
+      "train_inputs_identical_to_original_training_rows": true,
+      "calibration_inputs_identical_to_original_training_rows": true
+    },
+    "vm_pu": {
+      "reference_variant": "phi_v_busnoise",
+      "reference_predictions_sha256": "b72a4f68bdc3ac23beca556572ea162a7793040a397d0c23124e5ef20552c3c8",
+      "n_predictions": 251808,
+      "max_abs_diff_y_true": 2.3294699502685035e-12,
+      "max_abs_diff_mean": 1.6016077353242508e-12,
+      "max_abs_diff_std": 1.4521153376967355e-14,
+      "max_rel_diff_std": 3.312028429292013e-11,
+      "rmse_of_mean_difference": 3.9240874004694864e-14,
+      "fit_seconds": {
+        "shared_fit_seconds": 22.484889750019647,
+        "per_output_fit_seconds": 34.7165279170149
+      }
+    },
+    "va_rel_degree": {
+      "reference_variant": "phi_theta_busnoise",
+      "reference_predictions_sha256": "b5c7f245d1b69a521aead82bb5c4fc5163935c1c9edc32ebbe9d54471c586e4c",
+      "n_predictions": 251808,
+      "max_abs_diff_y_true": 8.924416761146858e-11,
+      "max_abs_diff_mean": 8.754263980392807e-11,
+      "max_abs_diff_std": 2.7642582667297688e-11,
+      "max_rel_diff_std": 3.7417424714192293e-10,
+      "rmse_of_mean_difference": 3.3845532798683445e-12,
+      "fit_seconds": {
+        "shared_fit_seconds": 23.66120841697557,
+        "per_output_fit_seconds": 28.96321562502999
+      }
+    },
+    "max_abs_metric_difference": 6.568551258467892e-12
+  },
+  "runtime_seconds": 232.7568737079855,
+  "package_versions": {
+    "python": "3.12.16",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  },
+  "git_commit": "0ca23bc6d7970247182c7a628e0b94c68c380dc5",
+  "git_dirty": false,
+  "git_branch": "experiment/winter-calibration-pilot",
+  "files": [
+    "REPORT.md",
+    "calibration/calibration_summary.json",
+    "calibration/scaling_cross_validation.csv",
+    "calibration/scaling_factors.csv",
+    "covariance/correlation_va_rel_degree.csv",
+    "covariance/correlation_vm_pu.csv",
+    "covariance/covariance_summary.json",
+    "covariance/sample_correlation_va_rel_degree.csv",
+    "covariance/sample_correlation_vm_pu.csv",
+    "covariance/shrinkage_cross_validation.csv",
+    "covariance/shrinkage_sensitivity_test_post_hoc.csv",
+    "figures/bus_coverage.png",
+    "figures/joint_chi2_pit.png",
+    "figures/residual_correlation.png",
+    "figures/standardized_residuals.png",
+    "metrics/bus_metrics.csv",
+    "metrics/daily_bus_metrics.csv",
+    "metrics/daily_metrics.csv",
+    "metrics/joint_daily_metrics.csv",
+    "metrics/joint_metrics.csv",
+    "metrics/joint_timestep_scores.parquet",
+    "metrics/line_difference_metrics.csv",
+    "metrics/line_difference_pooled.csv",
+    "metrics/metrics.csv",
+    "metrics/pooled_metrics.csv",
+    "models/baseline_parameters.csv",
+    "models/hyperparameters.csv",
+    "models/optimization_log.csv",
+    "models/per_output_noise.csv",
+    "physical_consistency/line_loading.parquet",
+    "physical_consistency/line_mapping.csv",
+    "physical_consistency/nodal_mismatch.parquet",
+    "physical_consistency/physical_consistency_summary.json",
+    "physical_consistency/uncertainty_propagation.csv",
+    "physical_consistency/uncertainty_propagation_summary.csv",
+    "predictions/baseline_test_predictions.parquet",
+    "predictions/calibration_predictions.parquet",
+    "predictions/test_predictions.parquet",
+    "reproduction/hyperparameter_comparison.csv",
+    "reproduction/metrics_comparison.csv",
+    "reproduction/reproduction_summary.json",
+    "split/days.csv"
+  ]
+}

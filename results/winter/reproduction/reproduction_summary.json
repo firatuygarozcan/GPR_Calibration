@@ -1,0 +1,41 @@
+{
+  "checks": {
+    "original_training_days_equal": true,
+    "original_test_days_equal": true,
+    "bus_order_equal": true,
+    "measured_buses_equal": true,
+    "theta_offset_equal": true,
+    "input_columns_equal": true,
+    "train_inputs_identical_to_original_training_rows": true,
+    "calibration_inputs_identical_to_original_training_rows": true
+  },
+  "vm_pu": {
+    "reference_variant": "phi_v_busnoise",
+    "reference_predictions_sha256": "b72a4f68bdc3ac23beca556572ea162a7793040a397d0c23124e5ef20552c3c8",
+    "n_predictions": 251808,
+    "max_abs_diff_y_true": 2.3294699502685035e-12,
+    "max_abs_diff_mean": 1.6016077353242508e-12,
+    "max_abs_diff_std": 1.4521153376967355e-14,
+    "max_rel_diff_std": 3.312028429292013e-11,
+    "rmse_of_mean_difference": 3.9240874004694864e-14,
+    "fit_seconds": {
+      "shared_fit_seconds": 22.484889750019647,
+      "per_output_fit_seconds": 34.7165279170149
+    }
+  },
+  "va_rel_degree": {
+    "reference_variant": "phi_theta_busnoise",
+    "reference_predictions_sha256": "b5c7f245d1b69a521aead82bb5c4fc5163935c1c9edc32ebbe9d54471c586e4c",
+    "n_predictions": 251808,
+    "max_abs_diff_y_true": 8.924416761146858e-11,
+    "max_abs_diff_mean": 8.754263980392807e-11,
+    "max_abs_diff_std": 2.7642582667297688e-11,
+    "max_rel_diff_std": 3.7417424714192293e-10,
+    "rmse_of_mean_difference": 3.3845532798683445e-12,
+    "fit_seconds": {
+      "shared_fit_seconds": 23.66120841697557,
+      "per_output_fit_seconds": 28.96321562502999
+    }
+  },
+  "max_abs_metric_difference": 6.568551258467892e-12
+}
