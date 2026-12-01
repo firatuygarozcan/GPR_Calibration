@@ -1,0 +1,19 @@
+# Caches, checkpoints and large intermediate files (rebuilt by the pipeline)
+outputs/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.joblib
+
+# Local environments
+.venv/
+venv/
+.DS_Store
