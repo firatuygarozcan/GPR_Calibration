@@ -1,0 +1,53 @@
+{
+  "protocol_version": "seasonal-heteroscedasticity-protocol-v2",
+  "protocol_hash": "49d87cf3a08e49073333759094b3450b45ed2c4c28d6bff6650fa8d66e974051",
+  "seasons": {
+    "winter": {
+      "frozen_models": "results/heteroscedastic_seasonal/winter/development/frozen_models.json",
+      "sha256": "6098cafd26456b8e0af722c023e674fb21e1d26dfa4cafb0a7fb030c6eac3fac",
+      "committed_in": "69be3aa30a6800a6dd689dff493f12e906a3016b",
+      "B": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+      "D1": "partial|features=p_sum+v_mean+p_min+log_v_lat|lam_int=inf|lam_shared=1e-05|lam_dev=0.001"
+    },
+    "spring": {
+      "frozen_models": "results/heteroscedastic_seasonal/spring/development/frozen_models.json",
+      "sha256": "8837a5ef35ebee0efcf8255d807019a02e979ccf03706d5079c0b39761478f1b",
+      "committed_in": "69be3aa30a6800a6dd689dff493f12e906a3016b",
+      "B": "shared|features=p_sum+v_mean+log_v_lat|lam_int=inf|lam_shared=1e-05",
+      "D1": "partial|features=p_sum+v_mean+v_spread+log_v_lat|lam_int=inf|lam_shared=0.0001|lam_dev=0.1"
+    },
+    "summer": {
+      "frozen_models": "results/heteroscedastic_seasonal/summer/development/frozen_models.json",
+      "sha256": "d8dbe16fc7c9ab7c657d6258b8ad7d2aaf8740d5ecf7f9ef01965d072ebec634",
+      "committed_in": "69be3aa30a6800a6dd689dff493f12e906a3016b",
+      "B": "shared|features=q_sum+log_v_lat|lam_int=inf|lam_shared=0.1",
+      "D1": "partial|features=p_sum+q_sum+v_mean+log_v_lat|lam_int=inf|lam_shared=0.001|lam_dev=0.1"
+    },
+    "autumn": {
+      "frozen_models": "results/heteroscedastic_seasonal/autumn/development/frozen_models.json",
+      "sha256": "2e8c35de9ac6c2378dae15468d37d175bdfd066b98abdd3b522888c8670c03e3",
+      "committed_in": "69be3aa30a6800a6dd689dff493f12e906a3016b",
+      "B": "shared|features=q_sum|lam_int=inf|lam_shared=0.01",
+      "D1": "partial|features=q_sum+v_spread+p_min|lam_int=0|lam_shared=0.01|lam_dev=0.01"
+    }
+  },
+  "code_sha256": {
+    "heteroscedastic/seasonal/protocol.py": "2a272895162d9fa06f42dd50f182c3f2eff0ee673a78965d09f328731d1aa2d9",
+    "heteroscedastic/seasonal/selection.py": "1fa05bbeb0abeef47269d51c2c16eb02c92b5aa04ff6c6a1457be5344daf9eef",
+    "heteroscedastic/seasonal/development.py": "278539994cb944c15f7d9d10255d4bd8fea9d9f1db153e2abeaccfbcd40717b8",
+    "heteroscedastic/seasonal/data.py": "32523432ae76589a9e323c69938e9a426746786728e7651079b15474df4803e5",
+    "heteroscedastic/seasonal/isolation.py": "0575f4c713f0ee937af120b79f927ebe124dc677f4552a606200dfcb6a837af5",
+    "heteroscedastic/seasonal/frozen.py": "b441c477414e7b48d3158b57b24a70ffa00a69a71adff9dd95348761d7b48571",
+    "heteroscedastic/seasonal/freeze.py": "8151130001b01338fdcfbea691101065585d99a84a04d0818ce214f856e36ca7",
+    "heteroscedastic/variance_model.py": "bb0d48b958abd7fba8cb07c62237dc0b6757626227896cb5b866c1d8170bd6cd",
+    "heteroscedastic/zero_injection.py": "5c8d5dab0fafa5c1d4a7dadd79e87652d5af7616fcc05c876836e29fe1c1dd8d",
+    "heteroscedastic/gp_stage.py": "f850012b64183dc43f78e081d35a86f65127ef5dc18264a8c54d4599bcceb3ec",
+    "models/per_output_noise.py": "6dd694e5ec687e60a965ae725b247a2af58ad37b736f82e35400f96aa154239c",
+    "models/shared_kernel.py": "64ef3fc707ef9b28ca65107d3ba0f9c3ded74a2b7859a34f943df92cbd7829d5",
+    "pipeline.py": "00e96679778e493c92d8e550d8652c0468255ce44a6061d4d9b3e0c305a48d65",
+    "dataset.py": "bd020bf5e2a28ad7b6ccfce2c87ad83f2f1cff3bdc11d430579d88e1f953f3f6",
+    "timeline.py": "c899a7cca54e7b494119877b89395c1cf126b460e52068fa9210a9a70978a3c5",
+    "config.py": "ba3061ba3d707dec1c69a74e9176a857a2e6a85380fac704d737235b29b79d10"
+  },
+  "created_utc": "2026-12-05T19:08:01+00:00"
+}
