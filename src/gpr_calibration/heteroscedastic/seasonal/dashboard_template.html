@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seasonal heteroscedastic |V| uncertainty (corrected protocol v2): dashboard</title>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f9; --surface: #ffffff; --ink: #191919; --ink2: #666666; --grid: #e7e7e7; --axis: #c2c2c2;
+  --ring: rgba(11,11,11,0.10); --hover: rgba(11,11,11,0.05);
+  --cA: #257de0; --cB: #f47230; --cC: #00b894; --truth: #191919; --meanline: #666666;
+  --div0: #0f4a96; --div1: #519ced; --divm: #efefef; --div3: #f07a7b; --div4: #a32b2c;
+  --warn-bg: #fff4e0; --warn-ink: #6b4500;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+    --ring: rgba(255,255,255,0.10); --hover: rgba(255,255,255,0.06);
+    --cA: #338ced; --cB: #e76624; --cC: #00a888; --truth: #efefef; --meanline: #9c9c9c;
+    --div0: #9dc8f7; --div1: #2370cd; --divm: #383838; --div3: #c94a4b; --div4: #f4a3a3;
+    --warn-bg: #2e2412; --warn-ink: #f2c27a;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0b0b0b; --surface: #191919; --ink: #efefef; --ink2: #9c9c9c; --grid: #303030; --axis: #474747;
+  --ring: rgba(255,255,255,0.10); --hover: rgba(255,255,255,0.06);
+  --cA: #338ced; --cB: #e76624; --cC: #00a888; --truth: #efefef; --meanline: #9c9c9c;
+  --div0: #9dc8f7; --div1: #2370cd; --divm: #383838; --div3: #c94a4b; --div4: #f4a3a3;
+  --warn-bg: #2e2412; --warn-ink: #f2c27a;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1440px; margin: 0 auto; padding: 20px 24px 48px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+h2 { font-size: 16px; font-weight: 600; margin: 28px 0 10px; }
+p.lede { color: var(--ink2); margin: 0 0 10px; max-width: 1100px; }
+a { color: var(--cA); }
+.top { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.banner { background: var(--warn-bg); color: var(--warn-ink); border-radius: 8px; padding: 8px 12px; font-size: 13px; margin: 6px 0 10px; max-width: 1100px; }
+.seg { display: inline-flex; border: 1px solid var(--ring); border-radius: 8px; overflow: hidden; background: var(--surface); }
+.seg button { border: 0; background: transparent; color: var(--ink2); padding: 6px 12px; font: inherit; cursor: pointer; }
+.seg button[aria-pressed="true"] { color: var(--ink); background: var(--hover); font-weight: 600; }
+.filters { display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: flex-end; background: var(--surface); border: 1px solid var(--ring);
+  border-radius: 10px; padding: 12px 14px; margin: 10px 0 6px; position: sticky; top: 0; z-index: 5; }
+.filters label { display: flex; flex-direction: column; font-size: 12px; color: var(--ink2); gap: 3px; }
+select { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 6px; padding: 5px 8px; }
+.dayinfo { font-size: 12.5px; color: var(--ink2); margin: 4px 2px 10px; min-height: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(560px, 1fr)); gap: 14px; }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 10px; padding: 12px 14px 10px; position: relative; min-width: 0; }
+.card h3 { font-size: 14px; font-weight: 600; margin: 0; }
+.card .sub { font-size: 12px; color: var(--ink2); margin: 2px 0 6px; }
+.card .head { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.card .ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.card .ctl select { font-size: 12px; padding: 3px 6px; }
+.tbtn { font: inherit; font-size: 12px; color: var(--ink2); background: transparent; border: 1px solid var(--ring); border-radius: 6px; padding: 3px 8px; cursor: pointer; white-space: nowrap; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--ink2); margin: 0 0 4px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+svg.chart { display: block; width: 100%; overflow: visible; }
+svg text { fill: var(--ink2); font-size: 11px; font-variant-numeric: tabular-nums; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); color: var(--ink); border: 1px solid var(--ring);
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12); border-radius: 8px; padding: 7px 9px; font-size: 12px; line-height: 1.4; z-index: 10;
+  display: none; min-width: 160px; max-width: 340px; }
+.tip .t { font-weight: 600; margin-bottom: 3px; }
+.tip .r { display: flex; justify-content: space-between; gap: 12px; }
+.tip .r .k { display: inline-flex; align-items: center; gap: 6px; color: var(--ink2); }
+.tip .r .v { font-variant-numeric: tabular-nums; }
+.tip .sw { width: 10px; height: 3px; border-radius: 2px; display: inline-block; }
+.tablewrap { display: none; max-height: 340px; overflow: auto; margin-top: 8px; border-top: 1px solid var(--grid); }
+.tablewrap.open { display: block; }
+.static { max-height: none; display: block; border-top: 0; margin-top: 4px; overflow-x: auto; }
+table { border-collapse: collapse; font-size: 12px; width: 100%; }
+th, td { padding: 4px 8px; text-align: right; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; white-space: nowrap; }
+th { position: sticky; top: 0; background: var(--surface); color: var(--ink2); font-weight: 600; }
+td:first-child, th:first-child { text-align: left; }
+.note { font-size: 12px; color: var(--ink2); margin-top: 6px; }
+.notes { font-size: 12.5px; color: var(--ink2); max-width: 1100px; }
+.notes li { margin: 3px 0; }
+button:focus-visible, select:focus-visible { outline: 2px solid var(--cA); outline-offset: 2px; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <div>
+      <h1>Input-dependent residual variance for |V|, four seasons: corrected protocol v2</h1>
+      <p class="lede">One per-output-noise GP per season, with zero-injection inputs. Configurations differ only in the
+        residual variance w; all share the GP mean and latent variance v<sub>lat</sub>, so the predictive variance is
+        v<sub>lat</sub> + w. <b>A</b> keeps the GP's learned constant w<sub>i</sub>. <b>B</b> replaces it by the
+        selected w<sub>i</sub>(x) = w<sub>i</sub>·exp(c<sub>i</sub> + z(x)ᵀ(γ + δ<sub>i</sub>)), learned on the 5
+        variance-model days of the season. <b>C</b> is a constant re-estimated on those days (control).
+        Diagnostics: <b>D1</b> is the CV-best class, and <b>D2</b> is B rescaled to A's mean predictive variance. All models
+        were frozen and committed before any test day of any season was read.</p>
+      <div class="banner" id="banner"></div>
+      <p class="note">Other experiment: <a href="../../heteroscedastic/winter/dashboard.html">original winter experiment
+        (protocol deviation; unchanged)</a>. Protocol: <code>docs/seasonal_heteroscedasticity_protocol.md</code>;
+        deviation: <code>docs/heteroscedasticity_protocol_deviation.md</code>.</p>
+    </div>
+    <div class="seg" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="auto" aria-pressed="true">Auto</button>
+      <button type="button" data-theme-set="light" aria-pressed="false">Light</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark</button>
+    </div>
+  </div>
+
+  <h2>All seasons</h2>
+  <div class="grid">
+    <div class="card" id="c-forest">
+      <div class="head"><div><h3>Test-day contrasts by season</h3>
+        <div class="sub">Mean daily difference over all 43 buses, 95 % moving-block bootstrap interval; negative = first configuration better.</div></div>
+        <div class="ctl"><select id="ov-contrast" aria-label="contrast"></select><select id="ov-score" aria-label="score">
+          <option value="nlpd">NLPD</option><option value="crps">CRPS</option><option value="coverage_95">95 % coverage</option>
+          <option value="mean_interval_width_95">95 % width</option></select>
+          <button class="tbtn" data-table="forest">Table</button></div></div>
+      <div class="plot"></div><div class="tablewrap"></div>
+    </div>
+    <div class="card" id="c-primary">
+      <div class="head"><div><h3>Primary endpoint: B − A NLPD (pre-registered)</h3>
+        <div class="sub">HAC (Newey–West) t-test on date-ordered daily differences, Holm-adjusted over the four seasons.</div></div></div>
+      <div class="tablewrap static" id="primary-table"></div>
+      <div class="tablewrap static" id="pooled-table"></div>
+    </div>
+  </div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card" id="c-models">
+      <div class="head"><div><h3>Selected models per season (development data only)</h3>
+        <div class="sub">Each season ran the identical protocol on its own 5 variance-model days; nothing is shared across seasons.</div></div></div>
+      <div class="tablewrap static" id="models-table"></div>
+    </div>
+  </div>
+
+  <h2>Season</h2>
+  <div class="filters">
+    <label>Season<select id="season"></select></label>
+    <label>Test day<select id="day"></select></label>
+    <label>Bus<select id="bus"></select></label>
+    <label>Third configuration<select id="third"><option value="C_constant_refit">C constant refit</option>
+      <option value="D2_variance_matched_B">D2 variance-matched B</option></select></label>
+    <label>Scope<select id="scope"><option value="all_predicted_buses">all 43 buses</option><option value="measured">measured</option>
+      <option value="unmeasured">unmeasured</option></select></label>
+    <label>Contrast<select id="contrast"></select></label>
+  </div>
+  <div class="dayinfo" id="dayinfo">Loading…</div>
+
+  <div class="grid">
+    <div class="card" id="c-daily"><div class="head"><div><h3>Daily prediction and 95 % intervals</h3>
+      <div class="sub">Truth, GP mean (shared) and mean ± 1.96σ of A, B and the third configuration.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="daily">Table</button></div></div>
+      <div class="legend" id="lg-daily"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-resid"><div class="head"><div><h3>Error and ±1.96σ</h3>
+      <div class="sub">Truth − mean against the interval half-widths; same day and bus.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="resid">Table</button></div></div>
+      <div class="legend" id="lg-resid"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-comp"><div class="head"><div><h3>Variance components</h3>
+      <div class="sub">Latent variance v<sub>lat</sub> and residual variance w of each configuration (10⁻⁸ p.u.²).</div></div>
+      <div class="ctl"><button class="tbtn" data-table="comp">Table</button></div></div>
+      <div class="legend" id="lg-comp"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-days"><div class="head"><div><h3>Daily score difference over the season</h3>
+      <div class="sub">Daily mean NLPD difference of the selected contrast and scope. Click a bar to select the day.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="days">Table</button></div></div>
+      <div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-heat"><div class="head"><div><h3>B / A residual-variance multiplier, selected bus</h3>
+      <div class="sub">log₂(w<sub>B</sub>/w<sub>A</sub>) by test day (rows) and hour (columns); blue = narrower, red = wider. Click a row to select the day.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="heat">Table</button></div></div>
+      <div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-mult"><div class="head"><div><h3>Multiplier distribution and daily profile</h3>
+      <div class="sub">All test steps and buses of the season; right: mean multiplier by hour (A = 1).</div></div>
+      <div class="ctl"><button class="tbtn" data-table="mult">Table</button></div></div>
+      <div class="legend" id="lg-mult"></div><div class="plot"></div><div class="tablewrap"></div></div>
+  </div>
+
+  <h2>Operating conditions, buses and calibration</h2>
+  <div class="grid">
+    <div class="card" id="c-cond"><div class="head"><div><h3>Contrast by operating condition</h3>
+      <div class="sub">Mean NLPD difference per stratum (thresholds from development days), 95 % block-bootstrap interval over days; n = time steps.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="cond">Table</button></div></div>
+      <div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-bus"><div class="head"><div><h3>Contrast by bus</h3>
+      <div class="sub">Mean daily NLPD difference per bus with 95 % interval; ● measured, ▲ unmeasured. Click a bus to select it.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="bus">Table</button></div></div>
+      <div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-rel"><div class="head"><div><h3>Interval reliability</h3>
+      <div class="sub">Observed minus nominal coverage of central intervals (percentage points), selected scope.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="rel">Table</button></div></div>
+      <div class="legend" id="lg-rel"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-eu"><div class="head"><div><h3>Error against predicted uncertainty</h3>
+      <div class="sub">Equal-count bins of predicted σ: observed RMSE vs root mean variance (10⁻⁴ p.u.); diagonal = calibrated.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="eu">Table</button></div></div>
+      <div class="legend" id="lg-eu"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-dep"><div class="head"><div><h3>Input dependence or global width?</h3>
+      <div class="sub">Deciles of B's predicted variance ratio: mean z² under A rises along the dashed line if w<sub>B</sub>(x) captures real input dependence.</div></div>
+      <div class="ctl"><button class="tbtn" data-table="dep">Table</button></div></div>
+      <div class="legend" id="lg-dep"></div><div class="plot"></div><div class="tablewrap"></div></div>
+    <div class="card" id="c-pooled"><div class="head"><div><h3>Season summary</h3>
+      <div class="sub">Pooled test-day metrics of all configurations, selected scope.</div></div></div>
+      <div class="tablewrap static" id="season-table"></div>
+      <div class="tablewrap static" id="winter-table"></div></div>
+  </div>
+
+  <h2>Reading notes</h2>
+  <ul class="notes" id="notes">
+    <li>Winter test days were inspected during the original winter experiment (protocol deviation). Winter results here are a
+      re-analysis of previously inspected data, not independent validation. Spring, summer and autumn test days were never read
+      before the freeze.</li>
+    <li>All operating-condition thresholds come from the development days; reverse power flow is the transformer HV-side active
+      power below zero (the aggregated-injection definition is compared in the result tables).</li>
+    <li>Per-step arrays: v<sub>lat</sub> and the B multiplier are stored quantized (1.7·10⁻⁴ decades, 1.2·10⁻⁴ nats); all tables are exact.</li>
+  </ul>
+  <div class="tip" id="tip" role="tooltip"></div>
+</main>
+<script src="data/overview.js"></script>
+<script>
+"use strict";
+const SEASONS = ["winter", "spring", "summer", "autumn"];
+const A = "A_homoscedastic", B = "B_heteroscedastic", C = "C_constant_refit", D1 = "D1_cv_best", D2 = "D2_variance_matched_B";
+const SHORT = {A_homoscedastic: "A", B_heteroscedastic: "B", C_constant_refit: "C", D1_cv_best: "D1", D2_variance_matched_B: "D2"};
+const VAR = {A_homoscedastic: "--cA", B_heteroscedastic: "--cB", C_constant_refit: "--cC", D2_variance_matched_B: "--cC", D1_cv_best: "--cC"};
+const CONTRASTS = [[B, A], [C, A], [D2, A], [B, D2], [B, C], [D1, A]];
+const CONTRAST_NOTE = {"B_heteroscedastic|A_homoscedastic": "primary", "D2_variance_matched_B|A_homoscedastic": "redistribution at A's width",
+  "B_heteroscedastic|D2_variance_matched_B": "global width change of B", "C_constant_refit|A_homoscedastic": "level re-estimate",
+  "D1_cv_best|A_homoscedastic": "CV-best class", "B_heteroscedastic|C_constant_refit": "input dependence vs refitted level"};
+const COND_LABEL = {load_level: "load", min_voltage_level: "min. voltage", pv_level: "PV", reverse_flow_trafo: "reverse flow (trafo)",
+  reverse_flow_aggregated: "reverse flow (aggr.)", time_of_day: "time of day"};
+const Z95 = 1.959963984540054, SVGNS = "http://www.w3.org/2000/svg";
+const OV = window.SEASONAL.overview;
+const state = {season: "spring", day: 0, bus: 0, third: C, scope: "all_predicted_buses", contrast: 0};
+let S = null;
+
+function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+function col(cfg) { return css(VAR[cfg]); }
+function el(tag, attrs, parent) { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+function h(tag, text, parent, cls) { const e = document.createElement(tag); if (text !== undefined && text !== null) e.textContent = text; if (cls) e.className = cls; if (parent) parent.appendChild(e); return e; }
+function fmt(v, d) { return v === null || v === undefined || !isFinite(v) ? "–" : Number(v).toFixed(d); }
+function sig(v, s) { return v === null || v === undefined || !isFinite(v) ? "–" : Number(v).toPrecision(s || 3); }
+function pairKey(p) { return p[0] + "|" + p[1]; }
+function pairLabel(p) { return SHORT[p[0]] + " − " + SHORT[p[1]] + (CONTRAST_NOTE[pairKey(p)] ? " (" + CONTRAST_NOTE[pairKey(p)] + ")" : ""); }
+function shortLabel(l) { return String(l).replace("features=", "").replace(/lam_int=inf/, "anchored").replace(/lam_int=0(?![.\d])/, "direct").replace(/lam_/g, "λ_"); }
+function seasonLabel(s) { return s === "winter" ? "winter (re-analysis)" : s; }
+
+// ---------------------------------------------------------------- decoding
+function b64bytes(b64) { const s = atob(b64), u = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u.buffer; }
+function f32(b64) { return new Float32Array(b64bytes(b64)); }
+function u16(b64, lo, hi) { const q = new Uint16Array(b64bytes(b64)), out = new Float32Array(q.length); for (let i = 0; i < q.length; i++) out[i] = lo + q[i] / 65535 * (hi - lo); return out; }
+function prepare(d) {
+  if (d.M) return d;
+  d.M = f32(d.arrays.mean_minus_1); d.E = f32(d.arrays.err);
+  d.LV = u16(d.arrays.log10_vlat, d.quantization.log10_vlat[0], d.quantization.log10_vlat[1]);
+  d.LM = u16(d.arrays.logm_b, d.quantization.logm_b[0], d.quantization.logm_b[1]);
+  d.NB = d.buses.length;
+  return d;
+}
+function loadSeason(s, cb) {
+  if (window.SEASONAL[s]) { cb(prepare(window.SEASONAL[s])); return; }
+  document.getElementById("dayinfo").textContent = "Loading " + s + "…";
+  const sc = document.createElement("script"); sc.src = "data/" + s + ".js";
+  sc.onload = () => cb(prepare(window.SEASONAL[s]));
+  sc.onerror = () => { document.getElementById("dayinfo").textContent = "Could not load data/" + s + ".js"; };
+  document.body.appendChild(sc);
+}
+function rec(dayIdx, step, pos) {
+  const d = S.days[dayIdx], t = d.offset + step, i = t * S.NB + pos;
+  const mean = 1 + S.M[i], e = S.E[i], vl = Math.pow(10, S.LV[i]), mB = Math.exp(S.LM[i]);
+  const wa = S.w_a[pos], wb = wa * mB, wc = S.w_c[pos], wd2 = S.kappa * wb;
+  const w = {A_homoscedastic: wa, B_heteroscedastic: wb, C_constant_refit: wc, D2_variance_matched_B: wd2};
+  const sd = {}; for (const k in w) sd[k] = Math.sqrt(vl + w[k]);
+  return {t, mean, truth: mean + e, e, vl, w, sd, hour: S.step.hour[t]};
+}
+
+// ---------------------------------------------------------------- chart helpers
+function niceTicks(lo, hi, n) {
+  if (!(hi > lo)) hi = lo + 1;
+  const span = hi - lo, step0 = span / Math.max(1, n), mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const err = step0 / mag, step = (err >= 7.5 ? 10 : err >= 3.5 ? 5 : err >= 1.5 ? 2 : 1) * mag;
+  const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + step * 1e-9; v += step) out.push(Math.abs(v) < step * 1e-9 ? 0 : v);
+  return {ticks: out, step};
+}
+function decimals(step) { return Math.max(0, -Math.floor(Math.log10(step) + 1e-9)); }
+function frame(container, opt) {
+  container.textContent = "";
+  const W = Math.max(320, container.clientWidth || 560), H = opt.height || 260;
+  const m = Object.assign({l: 56, r: 14, t: 10, b: 34}, opt.margin || {});
+  const svg = el("svg", {class: "chart", viewBox: "0 0 " + W + " " + H, height: H, role: "img", "aria-label": opt.aria || ""}, container);
+  return {svg, W, H, m, iw: W - m.l - m.r, ih: H - m.t - m.b};
+}
+function linear(d0, d1, r0, r1) { const k = (r1 - r0) / ((d1 - d0) || 1); const f = v => r0 + (v - d0) * k; f.inv = p => d0 + (p - r0) / k; return f; }
+function yAxis(f, y, lo, hi, label, nt, dfix, labeler) {
+  const {svg, m, iw} = f, t = niceTicks(lo, hi, nt || 5), dd = dfix !== undefined ? dfix : decimals(t.step);
+  for (const v of t.ticks) { const py = y(v); el("line", {x1: m.l, x2: m.l + iw, y1: py, y2: py, stroke: css("--grid")}, svg);
+    const tx = el("text", {x: m.l - 6, y: py + 3.5, "text-anchor": "end"}, svg); tx.textContent = labeler ? labeler(v) : v.toFixed(dd); }
+  if (label) { const tl = el("text", {x: 12, y: m.t + f.ih / 2, transform: "rotate(-90 12 " + (m.t + f.ih / 2) + ")", "text-anchor": "middle"}, svg); tl.textContent = label; }
+}
+function xAxis(f, x, ticks, label, labeler, grid) {
+  const {svg, m, ih} = f;
+  el("line", {x1: m.l, x2: m.l + f.iw, y1: m.t + ih, y2: m.t + ih, stroke: css("--axis")}, svg);
+  for (const v of ticks) { const px = x(v);
+    if (grid) el("line", {x1: px, x2: px, y1: m.t, y2: m.t + ih, stroke: css("--grid")}, svg);
+    el("line", {x1: px, x2: px, y1: m.t + ih, y2: m.t + ih + 4, stroke: css("--axis")}, svg);
+    const tx = el("text", {x: px, y: m.t + ih + 16, "text-anchor": "middle"}, svg); tx.textContent = labeler ? labeler(v) : String(v); }
+  if (label) { const tl = el("text", {x: m.l + f.iw / 2, y: f.H - 3, "text-anchor": "middle"}, svg); tl.textContent = label; }
+}
+function pathD(xs, ys) { let d = ""; for (let i = 0; i < xs.length; i++) d += (i ? "L" : "M") + xs[i].toFixed(1) + "," + ys[i].toFixed(1); return d; }
+const TIP = document.getElementById("tip");
+function showTip(evt, title, rows) {
+  TIP.textContent = ""; h("div", title, TIP, "t");
+  for (const r of rows) { const row = h("div", null, TIP, "r"), k = h("span", null, row, "k");
+    if (r.color) { const sw = h("span", null, k, "sw"); sw.style.background = r.color; }
+    k.appendChild(document.createTextNode(r.k)); h("span", r.v, row, "v"); }
+  TIP.style.display = "block";
+  const pad = 14, tw = TIP.offsetWidth, th = TIP.offsetHeight;
+  let x = evt.clientX + pad, y = evt.clientY + pad;
+  if (x + tw > window.innerWidth - 8) x = evt.clientX - tw - pad;
+  if (y + th > window.innerHeight - 8) y = evt.clientY - th - pad;
+  TIP.style.left = (x + window.scrollX) + "px"; TIP.style.top = (y + window.scrollY) + "px";
+}
+function hideTip() { TIP.style.display = "none"; }
+function legend(id, items) {
+  const box = document.getElementById(id); box.textContent = "";
+  for (const it of items) { const s = h("span", null, box), sv = el("svg", {width: 22, height: 10}, s);
+    if (it.kind === "band") el("rect", {x: 0, y: 1, width: 22, height: 8, rx: 2, fill: it.color, "fill-opacity": 0.18, stroke: it.color}, sv);
+    else if (it.kind === "dot") el("circle", {cx: 11, cy: 5, r: 4, fill: it.color}, sv);
+    else if (it.kind === "bar") el("rect", {x: 6, y: 0, width: 10, height: 10, rx: 2, fill: it.color}, sv);
+    else el("line", {x1: 1, x2: 21, y1: 5, y2: 5, stroke: it.color, "stroke-width": it.width || 2, "stroke-dasharray": it.dash || "", "stroke-linecap": "round"}, sv);
+    s.appendChild(document.createTextNode(it.label)); }
+}
+const TABLES = {};
+function fillTable(wrap, cols, rows) {
+  wrap.textContent = ""; const t = h("table", null, wrap), hr = h("tr", null, h("thead", null, t));
+  for (const c of cols) h("th", c, hr); const tb = h("tbody", null, t);
+  for (const r of rows) { const tr = h("tr", null, tb); for (const v of r) h("td", v, tr); }
+}
+function renderTable(key) {
+  const btn = document.querySelector('[data-table="' + key + '"]'); if (!btn) return;
+  const wrap = btn.closest(".card").querySelector(".tablewrap");
+  if (!wrap.classList.contains("open") || !TABLES[key]) return;
+  const {cols, rows} = TABLES[key](); fillTable(wrap, cols, rows);
+}
+document.querySelectorAll(".tbtn[data-table]").forEach(btn => {
+  btn.setAttribute("aria-expanded", "false");
+  btn.addEventListener("click", () => { const wrap = btn.closest(".card").querySelector(".tablewrap");
+    const open = !wrap.classList.contains("open"); wrap.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", String(open)); btn.textContent = open ? "Hide table" : "Table"; renderTable(btn.dataset.table); });
+});
+function refreshTables() { Object.keys(TABLES).forEach(renderTable); }
+
+// line chart over the hours of one day, shared crosshair
+const CROSS = [];
+function hourChart(sel, opt) {
+  const plot = document.querySelector(sel + " .plot"), f = frame(plot, {height: opt.height || 260, aria: opt.aria});
+  const {svg, m, iw, ih} = f, xs = opt.x, x = linear(0, 24, m.l, m.l + iw);
+  let lo = Infinity, hi = -Infinity;
+  for (const s of opt.series) for (const v of s.y) { if (v < lo) lo = v; if (v > hi) hi = v; }
+  for (const b of (opt.bands || [])) for (let i = 0; i < xs.length; i++) { lo = Math.min(lo, b.lo[i]); hi = Math.max(hi, b.hi[i]); }
+  if (opt.zero) { lo = Math.min(lo, 0); hi = Math.max(hi, 0); }
+  const pad = (hi - lo) * 0.06 || 1; lo -= pad; hi += pad; if (opt.floor0 && lo < 0) lo = 0;
+  const y = linear(lo, hi, m.t + ih, m.t);
+  yAxis(f, y, lo, hi, opt.yLabel, 5, opt.yDec);
+  xAxis(f, x, [0, 3, 6, 9, 12, 15, 18, 21, 24], "hour of day", v => String(v).padStart(2, "0"));
+  if (opt.zero) el("line", {x1: m.l, x2: m.l + iw, y1: y(0), y2: y(0), stroke: css("--axis")}, svg);
+  const px = xs.map(x);
+  for (const b of (opt.bands || [])) {
+    const top = px.map((p, i) => p.toFixed(1) + "," + y(b.hi[i]).toFixed(1)), bot = px.map((p, i) => p.toFixed(1) + "," + y(b.lo[i]).toFixed(1)).reverse();
+    if (b.fill !== false) el("polygon", {points: top.concat(bot).join(" "), fill: b.color, "fill-opacity": 0.12, stroke: "none"}, svg);
+    el("path", {d: pathD(px, b.hi.map(y)), fill: "none", stroke: b.color, "stroke-width": 1.5, "stroke-dasharray": b.dash || ""}, svg);
+    el("path", {d: pathD(px, b.lo.map(y)), fill: "none", stroke: b.color, "stroke-width": 1.5, "stroke-dasharray": b.dash || ""}, svg);
+  }
+  for (const s of opt.series) el("path", {d: pathD(px, s.y.map(y)), fill: "none", stroke: s.color, "stroke-width": s.width || 2,
+    "stroke-dasharray": s.dash || "", "stroke-linejoin": "round", "stroke-linecap": "round"}, svg);
+  const g = el("g", {"pointer-events": "none", visibility: "hidden"}, svg);
+  const vline = el("line", {y1: m.t, y2: m.t + ih, stroke: css("--ink2"), "stroke-dasharray": "3 3"}, g);
+  const marks = opt.series.map(s => el("circle", {r: 3.5, fill: s.color, stroke: css("--surface"), "stroke-width": 2}, g));
+  CROSS.push(i => { if (i === null || i >= xs.length) { g.setAttribute("visibility", "hidden"); return; }
+    g.setAttribute("visibility", "visible"); vline.setAttribute("x1", px[i]); vline.setAttribute("x2", px[i]);
+    opt.series.forEach((s, k) => { marks[k].setAttribute("cx", px[i]); marks[k].setAttribute("cy", y(s.y[i])); }); });
+  const hit = el("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", evt => { const r = svg.getBoundingClientRect(), sx = (evt.clientX - r.left) * f.W / r.width;
+    const hr = x.inv(sx); let i = 0, best = Infinity; xs.forEach((v, k) => { const dd = Math.abs(v - hr); if (dd < best) { best = dd; i = k; } });
+    CROSS.forEach(c => c(i)); showTip(evt, opt.tipTitle(i), opt.tipRows(i)); });
+  hit.addEventListener("mouseleave", () => { CROSS.forEach(c => c(null)); hideTip(); });
+}
+
+// horizontal estimate-and-interval chart
+function ciChart(sel, rows, opt) {
+  const plot = document.querySelector(sel + " .plot");
+  const rowH = opt.rowH || 18, H = Math.max(120, rows.length * rowH + 48);
+  const f = frame(plot, {height: H, margin: {l: opt.left || 170, r: 16, t: 8, b: 34}, aria: opt.aria});
+  const {svg, m, iw, ih} = f;
+  let lo = 0, hi = 0; for (const r of rows) { if (isFinite(r.lo)) lo = Math.min(lo, r.lo); if (isFinite(r.hi)) hi = Math.max(hi, r.hi); }
+  const pad = (hi - lo) * 0.06 || 1e-9; lo -= pad; hi += pad;
+  const x = linear(lo, hi, m.l, m.l + iw), t = niceTicks(lo, hi, 5), dd = decimals(t.step);
+  xAxis(f, x, t.ticks, opt.xLabel, v => (opt.xfmt ? opt.xfmt(v) : v.toFixed(dd)), true);
+  el("line", {x1: x(0), x2: x(0), y1: m.t, y2: m.t + ih, stroke: css("--ink2"), "stroke-width": 1}, svg);
+  rows.forEach((r, i) => {
+    const cy = m.t + (i + 0.5) * (ih / rows.length);
+    if (r.header) { const tx = el("text", {x: 4, y: cy + 4, "font-weight": 600}, svg); tx.style.fill = css("--ink"); tx.textContent = r.label; return; }
+    const tx = el("text", {x: m.l - 8, y: cy + 3.5, "text-anchor": "end"}, svg); tx.textContent = r.label;
+    if (isFinite(r.lo) && isFinite(r.hi)) el("line", {x1: x(r.lo), x2: x(r.hi), y1: cy, y2: cy, stroke: css("--ink2"), "stroke-width": 1.6, "stroke-linecap": "round"}, svg);
+    if (r.shape === "tri") el("path", {d: "M" + x(r.m) + "," + (cy - 5) + "L" + (x(r.m) + 5) + "," + (cy + 4) + "L" + (x(r.m) - 5) + "," + (cy + 4) + "Z",
+      fill: r.color || css("--ink"), stroke: css("--surface"), "stroke-width": 1.5}, svg);
+    else el("circle", {cx: x(r.m), cy, r: r.big ? 5.5 : 4.5, fill: r.color || css("--ink"), stroke: css("--surface"), "stroke-width": 2}, svg);
+    const hit = el("rect", {x: 0, y: cy - rowH / 2, width: f.W, height: rowH, fill: "transparent", style: r.onclick ? "cursor:pointer" : ""}, svg);
+    hit.addEventListener("mousemove", evt => showTip(evt, r.label, r.tip || [{k: "estimate", v: sig(r.m, 3)}, {k: "95 % interval", v: sig(r.lo, 3) + " … " + sig(r.hi, 3)}]));
+    hit.addEventListener("mouseleave", hideTip);
+    if (r.onclick) hit.addEventListener("click", r.onclick);
+  });
+}
+
+// generic x/y chart
+function xyChart(sel, series, opt) {
+  const plot = document.querySelector(sel + " .plot"), f = frame(plot, {height: opt.height || 260, aria: opt.aria, margin: opt.margin});
+  const {svg, m, iw, ih} = f, tx = opt.logx ? Math.log10 : v => v, ty = opt.logy ? Math.log10 : v => v;
+  let xl = Infinity, xh = -Infinity, yl = Infinity, yh = -Infinity;
+  for (const s of series) s.x.forEach((v, i) => { xl = Math.min(xl, tx(v)); xh = Math.max(xh, tx(v)); yl = Math.min(yl, ty(s.y[i])); yh = Math.max(yh, ty(s.y[i])); });
+  if (opt.diag) { xl = yl = Math.min(xl, yl); xh = yh = Math.max(xh, yh); }
+  if (opt.zeroY) { yl = Math.min(yl, 0); yh = Math.max(yh, 0); }
+  const px = (xh - xl) * 0.05 || 0.1, py = (yh - yl) * 0.08 || 0.1; xl -= px; xh += px; yl -= py; yh += py;
+  const x = linear(xl, xh, m.l, m.l + iw), y = linear(yl, yh, m.t + ih, m.t);
+  yAxis(f, y, yl, yh, opt.yLabel, 5, opt.yDec, opt.logy ? (v => sig(Math.pow(10, v), 2)) : null);
+  const t = niceTicks(xl, xh, 6);
+  xAxis(f, x, t.ticks, opt.xLabel, v => opt.logx ? sig(Math.pow(10, v), 2) : v.toFixed(decimals(t.step)));
+  if (opt.diag) el("line", {x1: x(xl), y1: y(xl), x2: x(xh), y2: y(xh), stroke: css("--ink2"), "stroke-dasharray": "4 4"}, svg);
+  if (opt.zeroY) el("line", {x1: m.l, x2: m.l + iw, y1: y(0), y2: y(0), stroke: css("--ink2")}, svg);
+  const pts = [];
+  for (const s of series) {
+    const X = s.x.map(v => x(tx(v))), Y = s.y.map(v => y(ty(v)));
+    if (s.line !== false) el("path", {d: pathD(X, Y), fill: "none", stroke: s.color, "stroke-width": 2, "stroke-dasharray": s.dash || ""}, svg);
+    X.forEach((xx, i) => { el("circle", {cx: xx, cy: Y[i], r: 4, fill: s.color, stroke: css("--surface"), "stroke-width": 2}, svg); pts.push({xx, yy: Y[i], s, i}); });
+  }
+  const hit = el("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent"}, svg);
+  hit.addEventListener("mousemove", evt => { const r = svg.getBoundingClientRect(), sx = (evt.clientX - r.left) * f.W / r.width, sy = (evt.clientY - r.top) * f.H / r.height;
+    let best = null, bd = Infinity; for (const p of pts) { const dd = (p.xx - sx) ** 2 + (p.yy - sy) ** 2; if (dd < bd) { bd = dd; best = p; } }
+    if (best && bd < 900) showTip(evt, best.s.label, opt.tip(best.s, best.i)); else hideTip(); });
+  hit.addEventListener("mouseleave", hideTip);
+}
+
+// ---------------------------------------------------------------- overview
+function fillOverviewControls() {
+  const sel = document.getElementById("ov-contrast");
+  CONTRASTS.forEach((p, i) => { const o = h("option", pairLabel(p), sel); o.value = String(i); });
+  const c2 = document.getElementById("contrast");
+  CONTRASTS.forEach((p, i) => { const o = h("option", pairLabel(p), c2); o.value = String(i); });
+}
+function renderForest() {
+  const p = CONTRASTS[+document.getElementById("ov-contrast").value], score = document.getElementById("ov-score").value;
+  const scale = score === "crps" ? 1e6 : score.startsWith("coverage") ? 100 : score.startsWith("mean_interval") ? 1e4 : 1;
+  const unit = score === "crps" ? "10⁻⁶ p.u." : score.startsWith("coverage") ? "percentage points" : score.startsWith("mean_interval") ? "10⁻⁴ p.u." : "nats";
+  const rows = SEASONS.map(s => { const r = OV.contrasts.find(c => c.season === s && c.configuration_a === p[0] && c.configuration_b === p[1] && c.score === score);
+    return {label: seasonLabel(s), m: r.mean_difference * scale, lo: r.ci95_low * scale, hi: r.ci95_high * scale,
+      tip: [{k: "mean daily difference", v: sig(r.mean_difference * scale, 3) + " " + unit}, {k: "95 % interval", v: sig(r.ci95_low * scale, 3) + " … " + sig(r.ci95_high * scale, 3)},
+            {k: "HAC p (unadjusted)", v: sig(r.p_value, 2)}],
+      onclick: () => setSeason(s)}; });
+  if (pairKey(p) === pairKey([B, A]) && (score === "nlpd" || score === "crps")) for (const r of OV.pooled.filter(q => q.score === score))
+    rows.push({label: "pooled: " + r.pool, m: r.mean_difference_B_minus_A * scale, lo: r.ci95_low * scale, hi: r.ci95_high * scale, big: true});
+  ciChart("#c-forest", rows, {xLabel: SHORT[p[0]] + " − " + SHORT[p[1]] + " " + score + " (" + unit + ")", left: 210, rowH: 26});
+  TABLES.forest = () => ({cols: ["row", "estimate", "low", "high"], rows: rows.map(r => [r.label, sig(r.m, 4), sig(r.lo, 4), sig(r.hi, 4)])});
+}
+function renderPrimaryTables() {
+  fillTable(document.getElementById("primary-table"), ["season", "test data", "B", "days", "B − A NLPD", "HAC SE", "95 % CI", "p", "p Holm", "days B better"],
+    OV.primary.map(r => [r.season, r.test_data_status, shortLabel(r.B_label), r.n_days, sig(r.mean_difference, 3), sig(r.hac_se, 2),
+      sig(r.ci95_low, 3) + " … " + sig(r.ci95_high, 3), sig(r.p_value, 2), sig(r.p_holm, 2), r.days_negative + "/" + r.n_days]));
+  fillTable(document.getElementById("pooled-table"), ["pool", "score", "days", "B − A", "SE", "95 % CI", "p"],
+    OV.pooled.map(r => [r.pool, r.score, r.n_days, sig(r.mean_difference_B_minus_A, 3), sig(r.hac_se, 2), sig(r.ci95_low, 3) + " … " + sig(r.ci95_high, 3), sig(r.p_value, 2)]));
+  fillTable(document.getElementById("models-table"), ["season", "configuration", "structure", "features", "λ_int", "λ_shared", "λ_dev", "shared slopes"],
+    OV.models.filter(r => r.configuration !== "development_verdict").map(r => [r.season, SHORT[r.configuration] || r.configuration, r.structure, r.features,
+      r.lam_int, r.lam_shared, r.lam_dev, r.shared_slopes]));
+  const fc = OV.freeze_commit ? " Frozen at commit " + OV.freeze_commit.slice(0, 10) + "." : "";
+  document.getElementById("banner").textContent = "Winter test days were inspected in the original winter experiment; winter rows are a re-analysis. " +
+    "Spring, summer and autumn are the untouched test seasons. Protocol " + OV.protocol.version + " (hash " + OV.protocol.hash.slice(0, 12) + ")." + fc;
+}
+
+// ---------------------------------------------------------------- season views
+function third() { return state.third; }
+function dayRecs() { const n = S.days[state.day].n, out = []; for (let s = 0; s < n; s++) out.push(rec(state.day, s, state.bus)); return out; }
+function busName(pos) { const b = S.buses[pos]; return b.bus + " | " + b.name + " | " + (b.measured ? "measured" : "unmeasured") + (b.zi ? ", zero-injection" : ""); }
+function renderDaily() {
+  CROSS.length = 0;
+  const R = dayRecs(), xs = R.map(r => r.hour), T = third();
+  legend("lg-daily", [{label: "truth", color: css("--truth")}, {label: "GP mean", color: css("--meanline"), dash: "5 4"},
+    {label: "95 % A", color: col(A), kind: "band"}, {label: "95 % B", color: col(B), kind: "band"}, {label: "95 % " + SHORT[T], color: col(T), dash: "4 3"}]);
+  const bands = [A, B, T].map(c => ({color: col(c), lo: R.map(r => r.mean - Z95 * r.sd[c]), hi: R.map(r => r.mean + Z95 * r.sd[c]), fill: c !== T, dash: c === T ? "4 3" : ""}));
+  hourChart("#c-daily", {x: xs, bands, series: [{y: R.map(r => r.mean), color: css("--meanline"), dash: "5 4", width: 1.5}, {y: R.map(r => r.truth), color: css("--truth")}],
+    yLabel: "|V| (p.u.)", yDec: 4, aria: "daily prediction",
+    tipTitle: i => "hour " + fmt(xs[i], 2) + ", load " + fmt(S.step.load[R[i].t], 3) + " MW, PV " + fmt(S.step.pv[R[i].t], 3) + " MW",
+    tipRows: i => [{k: "truth", v: fmt(R[i].truth, 5)}, {k: "mean", v: fmt(R[i].mean, 5)}].concat([A, B, T].map(c => ({k: "±1.96σ " + SHORT[c], color: col(c), v: fmt(Z95 * R[i].sd[c] * 1e4, 2) + "·10⁻⁴"})))});
+  TABLES.daily = () => ({cols: ["hour", "truth", "mean", "σ A", "σ B", "σ " + SHORT[T]], rows: R.map(r => [fmt(r.hour, 2), fmt(r.truth, 6), fmt(r.mean, 6), sig(r.sd[A], 4), sig(r.sd[B], 4), sig(r.sd[T], 4)])});
+  legend("lg-resid", [{label: "truth − mean", color: css("--truth")}].concat([A, B, T].map(c => ({label: "±1.96σ " + SHORT[c], color: col(c), dash: c === T ? "4 3" : ""}))));
+  hourChart("#c-resid", {x: xs, zero: true, bands: [A, B, T].map(c => ({color: col(c), lo: R.map(r => -Z95 * r.sd[c] * 1e4), hi: R.map(r => Z95 * r.sd[c] * 1e4), fill: false, dash: c === T ? "4 3" : ""})),
+    series: [{y: R.map(r => r.e * 1e4), color: css("--truth")}], yLabel: "10⁻⁴ p.u.", aria: "error and interval",
+    tipTitle: i => "hour " + fmt(xs[i], 2), tipRows: i => [{k: "error", v: fmt(R[i].e * 1e4, 3)}].concat([A, B, T].map(c => ({k: "z " + SHORT[c], color: col(c), v: fmt(R[i].e / R[i].sd[c], 2)})))});
+  TABLES.resid = () => ({cols: ["hour", "error (1e-4)", "z A", "z B", "z " + SHORT[T]], rows: R.map(r => [fmt(r.hour, 2), fmt(r.e * 1e4, 3), fmt(r.e / r.sd[A], 2), fmt(r.e / r.sd[B], 2), fmt(r.e / r.sd[T], 2)])});
+  legend("lg-comp", [{label: "v_lat", color: css("--ink2"), dash: "2 3"}].concat([A, B, T].map(c => ({label: "w " + SHORT[c], color: col(c), dash: c === T ? "4 3" : ""}))));
+  hourChart("#c-comp", {x: xs, floor0: true, series: [{y: R.map(r => r.vl * 1e8), color: css("--ink2"), dash: "2 3"}].concat([A, B, T].map(c => ({y: R.map(r => r.w[c] * 1e8), color: col(c), dash: c === T ? "4 3" : ""}))),
+    yLabel: "10⁻⁸ p.u.²", aria: "variance components", tipTitle: i => "hour " + fmt(xs[i], 2),
+    tipRows: i => [{k: "v_lat", v: sig(R[i].vl * 1e8, 3)}].concat([A, B, T].map(c => ({k: "w " + SHORT[c], color: col(c), v: sig(R[i].w[c] * 1e8, 3)})), [{k: "latent share A", v: fmt(100 * R[i].vl / (R[i].vl + R[i].w[A]), 1) + " %"}])});
+  TABLES.comp = () => ({cols: ["hour", "v_lat", "w A", "w B", "w " + SHORT[T]], rows: R.map(r => [fmt(r.hour, 2), sig(r.vl * 1e8, 4), sig(r.w[A] * 1e8, 4), sig(r.w[B] * 1e8, 4), sig(r.w[T] * 1e8, 4)])});
+}
+function dailyDiff(p, scope) {
+  const ga = {}, gb = {};
+  for (const r of S.tables.daily) if (r.scope === scope) { if (r.configuration === p[0]) ga[r.day_of_year] = r; if (r.configuration === p[1]) gb[r.day_of_year] = r; }
+  return S.days.map(d => ({day: d.day, nlpd: ga[d.day].nlpd - gb[d.day].nlpd, crps: ga[d.day].crps - gb[d.day].crps, cov: ga[d.day].coverage_95 - gb[d.day].coverage_95}));
+}
+function renderDays() {
+  const p = CONTRASTS[state.contrast], D = dailyDiff(p, state.scope);
+  const plot = document.querySelector("#c-days .plot"), f = frame(plot, {height: 240, aria: "daily differences"});
+  const {svg, m, iw, ih} = f;
+  let lo = 0, hi = 0; D.forEach(d => { lo = Math.min(lo, d.nlpd); hi = Math.max(hi, d.nlpd); }); const pad = (hi - lo) * 0.06 || 0.01; lo -= pad; hi += pad;
+  const y = linear(lo, hi, m.t + ih, m.t), bw = iw / D.length;
+  yAxis(f, y, lo, hi, SHORT[p[0]] + " − " + SHORT[p[1]] + " NLPD");
+  xAxis(f, i => m.l + (i + 0.5) * bw, D.map((_, i) => i).filter(i => i % 7 === 0), "test day of year", i => String(D[i].day));
+  D.forEach((d, i) => { const y0 = y(0), y1 = y(d.nlpd);
+    const r = el("rect", {x: m.l + i * bw + 1, y: Math.min(y0, y1), width: Math.max(1, bw - 2), height: Math.max(1, Math.abs(y1 - y0)), rx: 2,
+      fill: d.nlpd < 0 ? col(p[0]) : css("--axis"), stroke: i === state.day ? css("--ink") : "none", "stroke-width": 1.5, style: "cursor:pointer"}, svg);
+    r.addEventListener("mousemove", evt => showTip(evt, "day " + d.day + " (" + S.days[i].date + ")", [{k: "NLPD difference", v: sig(d.nlpd, 3)},
+      {k: "CRPS difference", v: sig(d.crps * 1e6, 3) + "·10⁻⁶"}, {k: "95 % coverage difference", v: fmt(d.cov * 100, 2) + " pp"}]));
+    r.addEventListener("mouseleave", hideTip); r.addEventListener("click", () => setDay(i)); });
+  el("line", {x1: m.l, x2: m.l + iw, y1: y(0), y2: y(0), stroke: css("--ink2")}, svg);
+  TABLES.days = () => ({cols: ["day", "NLPD diff", "CRPS diff (1e-6)", "cov95 diff (pp)"], rows: D.map(d => [d.day, sig(d.nlpd, 4), sig(d.crps * 1e6, 4), fmt(d.cov * 100, 2)])});
+}
+function divColor(t) {
+  const stops = [css("--div0"), css("--div1"), css("--divm"), css("--div3"), css("--div4")];
+  const u = (Math.max(-1, Math.min(1, t)) + 1) / 2 * 4, k = Math.min(3, Math.floor(u)), r = u - k;
+  const a = stops[k].match(/\w\w/g).map(v => parseInt(v, 16)), b = stops[k + 1].match(/\w\w/g).map(v => parseInt(v, 16));
+  return "rgb(" + a.map((v, i) => Math.round(v + (b[i] - v) * r)).join(",") + ")";
+}
+function renderHeat() {
+  const plot = document.querySelector("#c-heat .plot"), nd = S.days.length, f = frame(plot, {height: Math.max(220, nd * 5 + 50), margin: {l: 56, r: 14, t: 8, b: 34}, aria: "multiplier heat map"});
+  const {svg, m, iw, ih} = f, rh = ih / nd, x = linear(0, 24, m.l, m.l + iw);
+  let amax = 0.25; const vals = [];
+  S.days.forEach((d, di) => { const row = []; for (let s = 0; s < d.n; s++) { const v = S.LM[(d.offset + s) * S.NB + state.bus] / Math.LN2; row.push(v); amax = Math.max(amax, Math.abs(v)); } vals.push(row); });
+  S.days.forEach((d, di) => { const row = vals[di], cw = iw / row.length;
+    row.forEach((v, s) => el("rect", {x: m.l + s * cw, y: m.t + di * rh, width: cw + 0.5, height: rh + 0.5, fill: divColor(v / amax)}, svg));
+    if (di === state.day) el("rect", {x: m.l - 1, y: m.t + di * rh, width: iw + 2, height: rh, fill: "none", stroke: css("--ink"), "stroke-width": 1.5}, svg);
+    if (di % 7 === 0) { const t = el("text", {x: m.l - 6, y: m.t + di * rh + rh / 2 + 3.5, "text-anchor": "end"}, svg); t.textContent = String(d.day); } });
+  xAxis(f, x, [0, 6, 12, 18, 24], "hour of day", v => String(v).padStart(2, "0"));
+  const hit = el("rect", {x: m.l, y: m.t, width: iw, height: ih, fill: "transparent", style: "cursor:pointer"}, svg);
+  const pick = evt => { const r = svg.getBoundingClientRect(), sx = (evt.clientX - r.left) * f.W / r.width, sy = (evt.clientY - r.top) * f.H / r.height;
+    const di = Math.max(0, Math.min(nd - 1, Math.floor((sy - m.t) / rh))), row = vals[di], s = Math.max(0, Math.min(row.length - 1, Math.floor((sx - m.l) / (iw / row.length)))); return {di, s, v: row[s]}; };
+  hit.addEventListener("mousemove", evt => { const p = pick(evt); showTip(evt, "day " + S.days[p.di].day + ", hour " + fmt(S.step.hour[S.days[p.di].offset + p.s], 2),
+    [{k: "w_B / w_A", v: fmt(Math.pow(2, p.v), 3)}, {k: "σ_B / σ_A (residual part)", v: fmt(Math.pow(2, p.v / 2), 3)}]); });
+  hit.addEventListener("mouseleave", hideTip); hit.addEventListener("click", evt => setDay(pick(evt).di));
+  TABLES.heat = () => ({cols: ["day", "mean w_B/w_A", "min", "max"], rows: S.days.map((d, di) => { const r = vals[di].map(v => Math.pow(2, v));
+    return [d.day, fmt(r.reduce((a, b) => a + b, 0) / r.length, 3), fmt(Math.min(...r), 3), fmt(Math.max(...r), 3)]; })});
+}
+function renderMult() {
+  const plot = document.querySelector("#c-mult .plot"); plot.textContent = "";
+  const wrap = h("div", null, plot); wrap.style.display = "grid"; wrap.style.gridTemplateColumns = "1fr 1fr"; wrap.style.gap = "8px";
+  const left = h("div", null, wrap), right = h("div", null, wrap);
+  const H = S.tables.mult_hist, f = frame(left, {height: 230, margin: {l: 48, r: 8, t: 8, b: 34}, aria: "multiplier histogram"});
+  const total = H.counts.reduce((a, b) => a + b, 0), mx = Math.max(...H.counts) / total;
+  const x = linear(-2, 2, f.m.l, f.m.l + f.iw), y = linear(0, mx * 1.08, f.m.t + f.ih, f.m.t);
+  yAxis(f, y, 0, mx * 1.08, "share", 4, 2); xAxis(f, x, [-2, -1, 0, 1, 2], "log₂(w_B/w_A)");
+  H.counts.forEach((c, k) => { const x0 = x(H.edges[k]), x1 = x(H.edges[k + 1]);
+    const r = el("rect", {x: x0 + 1, y: y(c / total), width: Math.max(1, x1 - x0 - 2), height: f.m.t + f.ih - y(c / total), rx: 2, fill: col(B)}, f.svg);
+    r.addEventListener("mousemove", evt => showTip(evt, "log₂ multiplier " + fmt(H.edges[k], 1) + " … " + fmt(H.edges[k + 1], 1), [{k: "share of predictions", v: fmt(100 * c / total, 2) + " %"}]));
+    r.addEventListener("mouseleave", hideTip); });
+  const P = S.tables.mult_hour, g = frame(right, {height: 230, margin: {l: 48, r: 8, t: 8, b: 34}, aria: "multiplier by hour"});
+  const keys = [[B, "multiplier_B_heteroscedastic"], [third(), "multiplier_" + third()]];
+  let lo = 1, hi = 1; for (const r of P) for (const [, k] of keys) { lo = Math.min(lo, r[k]); hi = Math.max(hi, r[k]); }
+  const pad = (hi - lo) * 0.1 || 0.05; lo -= pad; hi += pad;
+  const xh = linear(0, 23, g.m.l, g.m.l + g.iw), yh = linear(lo, hi, g.m.t + g.ih, g.m.t);
+  yAxis(g, yh, lo, hi, "mean multiplier", 4); xAxis(g, xh, [0, 6, 12, 18, 23], "hour");
+  el("line", {x1: g.m.l, x2: g.m.l + g.iw, y1: yh(1), y2: yh(1), stroke: col(A), "stroke-width": 1.5}, g.svg);
+  for (const [c, k] of keys) el("path", {d: pathD(P.map(r => xh(r.hour)), P.map(r => yh(r[k]))), fill: "none", stroke: col(c), "stroke-width": 2, "stroke-dasharray": c === third() ? "4 3" : ""}, g.svg);
+  legend("lg-mult", [{label: "B", color: col(B)}, {label: SHORT[third()], color: col(third()), dash: "4 3"}, {label: "A (= 1)", color: col(A)}]);
+  const stats = S.tables.multipliers.filter(r => r.scope === "all");
+  TABLES.mult = () => ({cols: ["configuration", "mean", "q05", "q50", "q95", "sd log"], rows: stats.map(r => [SHORT[r.configuration], fmt(r.mean, 3), fmt(r.q05, 3), fmt(r.q50, 3), fmt(r.q95, 3), fmt(r.sd_log, 3)])});
+}
+function renderCond() {
+  const p = CONTRASTS[state.contrast], rows = [];
+  const T = S.tables.cond_contrasts.filter(r => r.scope === state.scope && r.score === "nlpd" && r.configuration_a === p[0] && r.configuration_b === p[1]);
+  for (const c of Object.keys(COND_LABEL)) { rows.push({header: true, label: COND_LABEL[c]});
+    for (const r of T.filter(q => q.condition === c)) rows.push({label: r.bin + " (n=" + r.n_timesteps + ", " + r.n_days_with_steps + " d)", m: r.mean_difference, lo: r.ci95_low, hi: r.ci95_high}); }
+  ciChart("#c-cond", rows, {xLabel: SHORT[p[0]] + " − " + SHORT[p[1]] + " NLPD", left: 190, rowH: 17});
+  TABLES.cond = () => { const M = S.tables.cond_metrics.filter(r => r.scope === state.scope);
+    return {cols: ["condition", "bin", "config", "steps", "days", "NLPD", "cov95", "width95 (1e-4)", "z rms", "mean log mult."], rows: M.map(r => [COND_LABEL[r.condition], r.bin, SHORT[r.configuration],
+      r.n_timesteps, r.n_days, fmt(r.nlpd, 4), fmt(r.coverage_95 * 100, 1), fmt(r.mean_interval_width_95 * 1e4, 3), fmt(r.z_rms, 3), fmt(r.mean_log_multiplier_vs_A, 3)])}; };
+}
+function renderBus() {
+  const p = CONTRASTS[state.contrast], pk = pairKey(p);
+  const avail = S.tables.bus_contrasts.filter(r => r.score === "nlpd" && pairKey([r.configuration_a, r.configuration_b]) === pk);
+  const note = document.querySelector("#c-bus .sub");
+  const T = avail.length ? avail : S.tables.bus_contrasts.filter(r => r.score === "nlpd" && r.configuration_a === B && r.configuration_b === A);
+  note.textContent = (avail.length ? "" : "Per-bus tests are available for B − A, C − A, D2 − A and B − D2; showing B − A. ") + "Mean daily NLPD difference per bus with 95 % interval; ● measured, ▲ unmeasured. Click a bus to select it.";
+  const rows = T.map(r => { const pos = S.buses.findIndex(b => b.bus === r.bus);
+    return {label: busName(pos), m: r.mean_difference, lo: r.ci95_low, hi: r.ci95_high, shape: r.measured_flag ? "dot" : "tri", color: pos === state.bus ? col(B) : css("--ink"),
+      onclick: () => setBus(pos), tip: [{k: "mean difference", v: sig(r.mean_difference, 3)}, {k: "95 % interval", v: sig(r.ci95_low, 3) + " … " + sig(r.ci95_high, 3)}, {k: "HAC p", v: sig(r.p_value, 2)}]}; });
+  ciChart("#c-bus", rows, {xLabel: SHORT[T[0].configuration_a] + " − " + SHORT[T[0].configuration_b] + " NLPD", left: 230, rowH: 15});
+  TABLES.bus = () => { const M = S.tables.bus_metrics; return {cols: ["bus", "config", "NLPD", "CRPS (1e-6)", "cov95", "z rms", "RMSE (1e-4)"],
+    rows: M.map(r => [r.bus, SHORT[r.configuration], fmt(r.nlpd, 4), fmt(r.crps * 1e6, 3), fmt(r.coverage_95 * 100, 1), fmt(r.z_rms, 3), fmt(r.rmse * 1e4, 3)])}; };
+}
+function renderCal() {
+  const cfgs = [A, B, third()], dash = c => c === third() ? "4 3" : "";
+  legend("lg-rel", cfgs.map(c => ({label: SHORT[c], color: col(c), dash: dash(c)})));
+  const R = S.tables.reliability.filter(r => r.scope === state.scope);
+  xyChart("#c-rel", cfgs.map(c => { const q = R.filter(r => r.configuration === c); return {label: SHORT[c], color: col(c), dash: dash(c), x: q.map(r => r.nominal * 100), y: q.map(r => (r.observed - r.nominal) * 100)}; }),
+    {xLabel: "nominal coverage (%)", yLabel: "observed − nominal (pp)", zeroY: true, tip: (s, i) => [{k: "nominal", v: fmt(s.x[i], 0) + " %"}, {k: "observed − nominal", v: fmt(s.y[i], 2) + " pp"}]});
+  TABLES.rel = () => ({cols: ["config", "nominal", "observed"], rows: R.filter(r => cfgs.includes(r.configuration)).map(r => [SHORT[r.configuration], fmt(r.nominal, 2), fmt(r.observed, 4)])});
+  legend("lg-eu", cfgs.map(c => ({label: SHORT[c], color: col(c), dash: dash(c)})).concat([{label: "calibrated", color: css("--ink2"), dash: "4 4"}]));
+  const E = S.tables.eu_binned.filter(r => r.scope === state.scope);
+  xyChart("#c-eu", cfgs.map(c => { const q = E.filter(r => r.configuration === c); return {label: SHORT[c], color: col(c), dash: dash(c), x: q.map(r => r.rmv * 1e4), y: q.map(r => r.rmse * 1e4)}; }),
+    {xLabel: "root mean predicted variance (10⁻⁴ p.u.)", yLabel: "observed RMSE (10⁻⁴ p.u.)", diag: true, tip: (s, i) => [{k: "RMV", v: fmt(s.x[i], 3)}, {k: "RMSE", v: fmt(s.y[i], 3)}]});
+  const corr = S.tables.eu_corr.filter(r => r.scope === state.scope);
+  TABLES.eu = () => ({cols: ["config", "ENCE", "Spearman |e|–σ within bus", "within day", "daily RMSE–RMV across days"], rows: corr.map(r => [SHORT[r.configuration], fmt(r.ence, 3),
+    fmt(r.spearman_abs_error_sd_within_bus_median, 3), fmt(r.spearman_abs_error_sd_within_day_median, 3), fmt(r.spearman_daily_rmse_rmv_across_days_median, 3)])});
+  const Q = S.tables.input_dependence;
+  legend("lg-dep", [{label: "mean z² under A", color: col(A)}, {label: "mean z² under B", color: col(B)}, {label: "z²_A = predicted ratio", color: css("--ink2"), dash: "4 4"}]);
+  xyChart("#c-dep", [{label: "z² under A", color: col(A), x: Q.map(r => r.predicted_variance_ratio_B_over_A), y: Q.map(r => r.observed_mean_z2_under_A)},
+    {label: "z² under B", color: col(B), x: Q.map(r => r.predicted_variance_ratio_B_over_A), y: Q.map(r => r.observed_mean_z2_under_B)}],
+    {xLabel: "predicted variance ratio B/A (decile mean, log)", yLabel: "mean z² (log)", logx: true, logy: true, diag: true,
+     tip: (s, i) => [{k: "predicted ratio", v: fmt(s.x[i], 3)}, {k: "mean z²", v: fmt(s.y[i], 3)}]});
+  const dep = S.summary.input_dependence;
+  TABLES.dep = () => ({cols: ["decile", "predicted ratio", "z² A", "z² B"], rows: Q.map(r => [r.decile, fmt(r.predicted_variance_ratio_B_over_A, 3), fmt(r.observed_mean_z2_under_A, 3), fmt(r.observed_mean_z2_under_B, 3)])
+    .concat([["Spearman (rows)", fmt(dep.spearman_rho_ratio_vs_z2_A_rows, 3), "", ""], ["log–log slope", fmt(dep.log_log_slope_decile_z2_A_on_predicted_ratio, 3), "", ""]])});
+}
+function renderSeasonTables() {
+  const P = S.tables.pooled.filter(r => r.scope === state.scope);
+  fillTable(document.getElementById("season-table"), ["config", "NLPD", "CRPS (1e-6)", "cov50", "cov90", "cov95", "width95 (1e-4)", "z rms", "RMSE (1e-4)"],
+    P.map(r => [SHORT[r.configuration], fmt(r.nlpd, 4), fmt(r.crps * 1e6, 3), fmt(r.coverage_50 * 100, 1), fmt(r.coverage_90 * 100, 1), fmt(r.coverage_95 * 100, 1),
+      fmt(r.mean_interval_width_95 * 1e4, 3), fmt(r.z_rms, 3), fmt(r.rmse * 1e4, 3)]));
+  const w = document.getElementById("winter-table"); w.textContent = "";
+  if (state.season === "winter" && OV.winter_metrics) {
+    h("div", "Original (protocol-deviating) vs corrected winter models on the same, previously inspected test steps:", w, "note");
+    const t = h("div", null, w);
+    fillTable(t, ["variant", "NLPD", "CRPS (1e-6)", "cov95", "width95 (1e-4)", "z rms"], OV.winter_metrics.map(r => [r.variant, fmt(r.nlpd, 4), fmt(r.crps * 1e6, 3),
+      fmt(r.coverage_95 * 100, 1), fmt(r.mean_interval_width_95 * 1e4, 3), fmt(r.z_rms, 3)]));
+  }
+}
+function updateInfo() {
+  const d = S.days[state.day], m = S.models[B];
+  document.getElementById("dayinfo").textContent = seasonLabel(state.season) + " · day " + d.day + " (" + d.date + ", " + d.n + " steps) · " + busName(state.bus) +
+    " · B = " + shortLabel(m.label) + " · D2 scale κ = " + fmt(S.kappa, 3) + " · " + S.development.n_within_one_se + " of " + S.development.n_classes + " classes within one SE on the development days";
+}
+function renderSeason() { updateInfo(); renderDaily(); renderDays(); renderHeat(); renderMult(); renderCond(); renderBus(); renderCal(); renderSeasonTables(); refreshTables(); }
+function fillSeasonControls() {
+  const ds = document.getElementById("day"); ds.textContent = "";
+  S.days.forEach((d, i) => { const o = h("option", "day " + d.day + " (" + d.date + ")" + (d.n !== 96 ? " · " + d.n + " steps" : ""), ds); o.value = String(i); });
+  const bs = document.getElementById("bus"); bs.textContent = "";
+  S.buses.forEach((b, i) => { const o = h("option", busName(i), bs); o.value = String(i); });
+  ds.value = String(state.day); bs.value = String(state.bus);
+}
+function setSeason(s) {
+  state.season = s; document.getElementById("season").value = s;
+  loadSeason(s, d => { S = d; const rep = d.summary.representative_days.median_B_minus_A_nlpd;
+    state.day = Math.max(0, d.days.findIndex(x => x.day === rep)); state.bus = Math.min(state.bus, d.buses.length - 1);
+    fillSeasonControls(); renderSeason(); });
+}
+function setDay(i) { state.day = i; document.getElementById("day").value = String(i); updateInfo(); renderDaily(); renderDays(); renderHeat(); refreshTables(); }
+function setBus(i) { state.bus = i; document.getElementById("bus").value = String(i); updateInfo(); renderDaily(); renderHeat(); renderBus(); refreshTables(); }
+
+// ---------------------------------------------------------------- wiring
+const ss = document.getElementById("season");
+SEASONS.forEach(s => { const o = h("option", seasonLabel(s), ss); o.value = s; });
+fillOverviewControls(); renderPrimaryTables();
+ss.addEventListener("change", () => setSeason(ss.value));
+document.getElementById("day").addEventListener("change", e => setDay(+e.target.value));
+document.getElementById("bus").addEventListener("change", e => setBus(+e.target.value));
+document.getElementById("third").addEventListener("change", e => { state.third = e.target.value; renderSeason(); });
+document.getElementById("scope").addEventListener("change", e => { state.scope = e.target.value; renderSeason(); });
+document.getElementById("contrast").addEventListener("change", e => { state.contrast = +e.target.value; renderSeason(); });
+["ov-contrast", "ov-score"].forEach(id => document.getElementById(id).addEventListener("change", () => { renderForest(); refreshTables(); }));
+document.querySelectorAll("[data-theme-set]").forEach(b => b.addEventListener("click", () => {
+  const t = b.dataset.themeSet; if (t === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+  document.querySelectorAll("[data-theme-set]").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  renderForest(); if (S) renderSeason(); }));
+renderForest(); setSeason(state.season);
+let rt = null; window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { renderForest(); if (S) renderSeason(); }, 150); });
+</script>
+</body>
+</html>
