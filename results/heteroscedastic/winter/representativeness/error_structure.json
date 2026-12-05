@@ -1,0 +1,26 @@
+{
+  "variance_model_days": {
+    "mse": 1.4061178756489404e-07,
+    "share_daily_mean_error_per_bus": 0.07893754341451924,
+    "share_cross_bus_common_component": 0.6868524141877833,
+    "mean_error": 2.489442726706989e-05
+  },
+  "test_days": {
+    "mse": 1.641057764693859e-07,
+    "share_daily_mean_error_per_bus": 0.09141627774876313,
+    "share_cross_bus_common_component": 0.6728014276609819,
+    "mean_error": -7.0124807819159575e-06
+  },
+  "B_feature_clipped_fraction": {
+    "features": [
+      "v_mean"
+    ],
+    "calibration": [
+      0.0
+    ],
+    "test": [
+      0.009050546448087431
+    ]
+  },
+  "test_post_hoc_in_sample_share_explained_by_linear_conditional_mean": 0.011415165839731012
+}

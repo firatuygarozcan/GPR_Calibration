@@ -1,0 +1,34 @@
+{
+  "buses": [
+    [
+      "measured (median RMSE)",
+      27
+    ],
+    [
+      "unmeasured (largest RMSE)",
+      39
+    ],
+    [
+      "zero-injection, measured",
+      2
+    ],
+    [
+      "zero-injection, unmeasured",
+      18
+    ]
+  ],
+  "days": [
+    [
+      "highest mean load",
+      28
+    ],
+    [
+      "lowest mean load; also most reverse-power-flow steps",
+      37
+    ]
+  ],
+  "rules": {
+    "buses": "measured non-ZI bus with median A-RMSE; unmeasured non-ZI bus with the largest A-RMSE; first measured ZI bus; first unmeasured ZI bus",
+    "days": "test day with the highest / lowest mean true total load; test day with the most reverse-power-flow steps"
+  }
+}

@@ -1,0 +1,756 @@
+{
+  "result_format_version": "gpr_calibration_heteroscedastic_v1",
+  "package_version": "0.1.0",
+  "season": "winter",
+  "quantity": "vm_pu",
+  "unit": "p.u.",
+  "network": "1-LV-semiurb4--2-sw",
+  "split": {
+    "training_days": [
+      1,
+      4,
+      10,
+      13,
+      17,
+      20,
+      23,
+      29,
+      32,
+      35,
+      38,
+      41,
+      48,
+      51,
+      54,
+      57,
+      60,
+      341,
+      344,
+      347,
+      350,
+      354,
+      360,
+      363,
+      366
+    ],
+    "variance_model_days": [
+      7,
+      26,
+      44,
+      338,
+      357
+    ],
+    "test_days": [
+      2,
+      3,
+      5,
+      6,
+      8,
+      9,
+      11,
+      12,
+      14,
+      15,
+      16,
+      18,
+      19,
+      21,
+      22,
+      24,
+      25,
+      27,
+      28,
+      30,
+      31,
+      33,
+      34,
+      36,
+      37,
+      39,
+      40,
+      42,
+      43,
+      45,
+      46,
+      47,
+      49,
+      50,
+      52,
+      53,
+      55,
+      56,
+      58,
+      59,
+      336,
+      337,
+      339,
+      340,
+      342,
+      343,
+      345,
+      346,
+      348,
+      349,
+      351,
+      352,
+      353,
+      355,
+      356,
+      358,
+      359,
+      361,
+      362,
+      364,
+      365
+    ],
+    "note": "identical to the calibration pilot; the 5 'calibration' days are used only for the variance model"
+  },
+  "zero_injection_buses": [
+    {
+      "bus": 2,
+      "simbench_name": "LV4.101 Bus 35",
+      "measured": true
+    },
+    {
+      "bus": 15,
+      "simbench_name": "LV4.101 Bus 32",
+      "measured": true
+    },
+    {
+      "bus": 18,
+      "simbench_name": "LV4.101 Bus 28",
+      "measured": false
+    },
+    {
+      "bus": 38,
+      "simbench_name": "LV4.101 Bus 39",
+      "measured": false
+    }
+  ],
+  "measured_buses": [
+    2,
+    3,
+    8,
+    15,
+    22,
+    25,
+    27,
+    31,
+    32,
+    35,
+    40,
+    41,
+    42
+  ],
+  "bus_order": [
+    {
+      "position": 0,
+      "bus": 1,
+      "simbench_name": "LV4.101 Bus 1",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 1,
+      "bus": 2,
+      "simbench_name": "LV4.101 Bus 35",
+      "measured": true,
+      "zero_injection": true
+    },
+    {
+      "position": 2,
+      "bus": 3,
+      "simbench_name": "LV4.101 Bus 14",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 3,
+      "bus": 4,
+      "simbench_name": "LV4.101 Bus 22",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 4,
+      "bus": 5,
+      "simbench_name": "LV4.101 Bus 4",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 5,
+      "bus": 6,
+      "simbench_name": "LV4.101 Bus 16",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 6,
+      "bus": 7,
+      "simbench_name": "LV4.101 Bus 25",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 7,
+      "bus": 8,
+      "simbench_name": "LV4.101 Bus 26",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 8,
+      "bus": 9,
+      "simbench_name": "LV4.101 Bus 9",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 9,
+      "bus": 10,
+      "simbench_name": "LV4.101 Bus 21",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 10,
+      "bus": 11,
+      "simbench_name": "LV4.101 Bus 29",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 11,
+      "bus": 12,
+      "simbench_name": "LV4.101 Bus 12",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 12,
+      "bus": 13,
+      "simbench_name": "LV4.101 Bus 23",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 13,
+      "bus": 14,
+      "simbench_name": "LV4.101 Bus 31",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 14,
+      "bus": 15,
+      "simbench_name": "LV4.101 Bus 32",
+      "measured": true,
+      "zero_injection": true
+    },
+    {
+      "position": 15,
+      "bus": 16,
+      "simbench_name": "LV4.101 Bus 33",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 16,
+      "bus": 17,
+      "simbench_name": "LV4.101 Bus 17",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 17,
+      "bus": 18,
+      "simbench_name": "LV4.101 Bus 28",
+      "measured": false,
+      "zero_injection": true
+    },
+    {
+      "position": 18,
+      "bus": 19,
+      "simbench_name": "LV4.101 Bus 2",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 19,
+      "bus": 20,
+      "simbench_name": "LV4.101 Bus 3",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 20,
+      "bus": 21,
+      "simbench_name": "LV4.101 Bus 5",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 21,
+      "bus": 22,
+      "simbench_name": "LV4.101 Bus 6",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 22,
+      "bus": 23,
+      "simbench_name": "LV4.101 Bus 7",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 23,
+      "bus": 24,
+      "simbench_name": "LV4.101 Bus 24",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 24,
+      "bus": 25,
+      "simbench_name": "LV4.101 Bus 34",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 25,
+      "bus": 26,
+      "simbench_name": "LV4.101 Bus 10",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 26,
+      "bus": 27,
+      "simbench_name": "LV4.101 Bus 11",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 27,
+      "bus": 28,
+      "simbench_name": "LV4.101 Bus 13",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 28,
+      "bus": 29,
+      "simbench_name": "LV4.101 Bus 15",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 29,
+      "bus": 30,
+      "simbench_name": "LV4.101 Bus 30",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 30,
+      "bus": 31,
+      "simbench_name": "LV4.101 Bus 8",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 31,
+      "bus": 32,
+      "simbench_name": "LV4.101 Bus 18",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 32,
+      "bus": 33,
+      "simbench_name": "LV4.101 Bus 19",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 33,
+      "bus": 34,
+      "simbench_name": "LV4.101 Bus 20",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 34,
+      "bus": 35,
+      "simbench_name": "LV4.101 Bus 36",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 35,
+      "bus": 36,
+      "simbench_name": "LV4.101 Bus 37",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 36,
+      "bus": 37,
+      "simbench_name": "LV4.101 Bus 38",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 37,
+      "bus": 38,
+      "simbench_name": "LV4.101 Bus 39",
+      "measured": false,
+      "zero_injection": true
+    },
+    {
+      "position": 38,
+      "bus": 39,
+      "simbench_name": "LV4.101 Bus 40",
+      "measured": false,
+      "zero_injection": false
+    },
+    {
+      "position": 39,
+      "bus": 40,
+      "simbench_name": "LV4.101 Bus 41",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 40,
+      "bus": 41,
+      "simbench_name": "LV4.101 Bus 42",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 41,
+      "bus": 42,
+      "simbench_name": "LV4.101 Bus 43",
+      "measured": true,
+      "zero_injection": false
+    },
+    {
+      "position": 42,
+      "bus": 43,
+      "simbench_name": "LV4.101 Bus 44",
+      "measured": false,
+      "zero_injection": false
+    }
+  ],
+  "configurations": {
+    "A0_homoscedastic_original_inputs": "Original 39 inputs (historical pilot GP, retrained identically), constant learned w_i",
+    "A_homoscedastic": "Zero-injection inputs, constant learned w_i (homoscedastic GP)",
+    "B_heteroscedastic": "Zero-injection inputs, input-dependent w_i(x) selected by LODO CV on the 5 variance-model days",
+    "C_constant_refit": "Zero-injection inputs, constant w_i re-estimated by Gaussian ML on the 5 variance-model days (diagnostic control)",
+    "S1_B_with_direct_intercept": "Sensitivity: B's features and structure with an unpenalized (direct) intercept",
+    "S2_cv_best_specification": "Sensitivity: the specification with the best mean LODO NLPD (before the one-SE rule)",
+    "S3_B_without_feature_clipping": "Sensitivity: B without clipping the features to the variance-model range"
+  },
+  "primary_configurations": [
+    "A0_homoscedastic_original_inputs",
+    "A_homoscedastic",
+    "B_heteroscedastic",
+    "C_constant_refit"
+  ],
+  "frozen_specification": {
+    "B": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "shared",
+      "lam_int": Infinity,
+      "lam_shared": 0.1,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "anchored_fixed_level",
+      "label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1"
+    },
+    "C": {
+      "features": [],
+      "structure": "constant",
+      "lam_int": 0.0,
+      "lam_shared": 0.0,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "direct",
+      "label": "constant|features=none|lam_int=0"
+    },
+    "C_matched_intercept": {
+      "features": [],
+      "structure": "constant",
+      "lam_int": Infinity,
+      "lam_shared": 0.0,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "anchored_fixed_level",
+      "label": "constant|features=none|lam_int=inf"
+    },
+    "S1_direct": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "shared",
+      "lam_int": 0.0,
+      "lam_shared": 0.1,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "direct",
+      "label": "shared|features=v_mean|lam_int=0|lam_shared=0.1"
+    },
+    "S2_cv_best": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "independent",
+      "lam_int": Infinity,
+      "lam_shared": 0.0,
+      "lam_dev": 0.1,
+      "clip": true,
+      "intercept_mode": "anchored_fixed_level",
+      "label": "independent|features=v_mean|lam_int=inf|lam_dev=0.1"
+    },
+    "variance_model_days": [
+      7,
+      26,
+      44,
+      338,
+      357
+    ],
+    "frozen_before_test_evaluation": true,
+    "frozen_at_runtime_seconds": 129.11102478400016,
+    "sha256_16": "49b85d7e643088e6"
+  },
+  "gp": {
+    "original_inputs": {
+      "hyperparameters": {
+        "constant_value": 10.759846017014013,
+        "length_scale": 39.57752094980696,
+        "noise_level": 0.02393151402191005,
+        "noise_levels": [
+          0.024714729263826157,
+          0.026212903181615788,
+          0.02562562668844988,
+          0.04739539678478415,
+          0.01997853763979535,
+          0.036955897303628804,
+          0.019799910724313825,
+          0.024175972858720786,
+          0.02592825202187756,
+          0.030353923831470137,
+          0.024094596101780493,
+          0.025445015244555825,
+          0.045860000502251974,
+          0.023954331387144874,
+          0.02391712536140634,
+          0.022993724276222212,
+          0.020405842792132686,
+          0.021775858066619046,
+          0.025586740146354734,
+          0.021192244872232462,
+          0.023827797424380293,
+          0.019925089382240878,
+          0.023452454346795524,
+          0.04509275114457464,
+          0.02135558755801206,
+          0.020906279764435216,
+          0.021650135010046465,
+          0.01982262064149195,
+          0.02393151402191005,
+          0.04529793507074926,
+          0.021622753604651507,
+          0.02471317349475072,
+          0.0218651502567307,
+          0.025674129424529808,
+          0.025055857021365823,
+          0.02760154477492863,
+          0.02573474515583039,
+          0.024006885639027257,
+          0.022512452361473125,
+          0.020226667100608168,
+          0.023336691579937584,
+          0.02334651690697267,
+          0.023839019054377054
+        ]
+      },
+      "log_marginal_likelihood": 35537.26756543097,
+      "n_inputs": 39,
+      "optimizer_result": {
+        "success": true,
+        "status": 0,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "n_iterations": 14,
+        "n_function_evaluations": 20,
+        "final_negative_lml": -35537.26756543097,
+        "log_marginal_likelihood_at_warm_start": 34186.96808369037
+      }
+    },
+    "zi_inputs": {
+      "hyperparameters": {
+        "constant_value": 11.610070370303246,
+        "length_scale": 37.13207865400038,
+        "noise_level": 0.024153568768670024,
+        "noise_levels": [
+          0.024946527875842943,
+          0.026464607721043774,
+          0.02587293095750253,
+          0.04761575929460067,
+          0.02016597822839572,
+          0.03720839529065101,
+          0.019986566515797666,
+          0.024424880333813775,
+          0.02626086325652163,
+          0.03060942154742563,
+          0.024312493347955128,
+          0.025688857199155826,
+          0.046102806385361565,
+          0.02419843107479902,
+          0.024153568768670024,
+          0.023198848437660742,
+          0.02059525055693605,
+          0.02197112057407306,
+          0.02591760531495276,
+          0.02137323391022214,
+          0.024066365168601677,
+          0.020112289181637325,
+          0.023663224768439076,
+          0.04533722955597917,
+          0.021537202422131235,
+          0.021086079953950863,
+          0.021838359656890533,
+          0.020009371606618448,
+          0.024169982392689277,
+          0.04554236458419525,
+          0.021813306030297085,
+          0.024964161360114166,
+          0.022048630017706912,
+          0.02599736516801927,
+          0.024896421577532236,
+          0.02733104848209129,
+          0.025494848376156638,
+          0.02379098395911308,
+          0.022326464415326954,
+          0.0200567726389828,
+          0.02311777781919923,
+          0.0231204260533759,
+          0.023598544312480013
+        ]
+      },
+      "log_marginal_likelihood": 35862.46006826502,
+      "n_inputs": 43,
+      "optimizer_result": {
+        "success": true,
+        "status": 0,
+        "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+        "n_iterations": 12,
+        "n_function_evaluations": 18,
+        "final_negative_lml": -35862.46006826502,
+        "log_marginal_likelihood_at_warm_start": 34498.77782506659
+      }
+    }
+  },
+  "pilot_reproduction": {
+    "reference": "results/winter/predictions/test_predictions.parquet",
+    "max_abs_mean_difference_pu": 2.431388423929093e-13,
+    "max_relative_std_difference": 1.0017771412696912e-10,
+    "note": "read only, for the retraining check; nothing of the pilot is used for modelling"
+  },
+  "not_applied": [
+    "global/per-bus uncertainty calibration of the pilot",
+    "constant variance scaling factors",
+    "cross-bus residual correlation",
+    "joint predictive covariance",
+    "Monte Carlo propagation"
+  ],
+  "runtime_seconds": 155.092164829,
+  "package_versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  },
+  "git_commit": "ed200a096f81a2fca20b6d7a76fff15914159f35",
+  "git_dirty": false,
+  "git_branch": "experiment/winter-heteroscedasticity",
+  "files": [
+    "REPORT.md",
+    "dashboard.html",
+    "features/calibration_features.parquet",
+    "features/calibration_ground_truth_conditions.parquet",
+    "features/test_features.parquet",
+    "features/test_ground_truth_conditions.parquet",
+    "figures/bus_metrics.png",
+    "figures/coverage_by_operating_condition.png",
+    "figures/daily_metrics.png",
+    "figures/daily_predictions_1_day28.png",
+    "figures/daily_predictions_2_day37.png",
+    "figures/errors_vs_uncertainty.png",
+    "figures/evaluation_scopes.png",
+    "figures/feature_effect.png",
+    "figures/model_selection.png",
+    "figures/reliability.png",
+    "figures/residual_variance.png",
+    "figures/selection_rules.json",
+    "figures/standardized_residuals.png",
+    "figures/temporal_heatmaps.png",
+    "figures/uncertainty_decomposition.png",
+    "inputs/input_columns_zi.csv",
+    "inputs/input_dimensionality.json",
+    "inputs/scaler_known_zero_columns.csv",
+    "metrics/bus_metrics.csv",
+    "metrics/conditional_metrics.csv",
+    "metrics/daily_metrics.csv",
+    "metrics/error_vs_uncertainty_binned.csv",
+    "metrics/error_vs_uncertainty_summary.csv",
+    "metrics/paired_day_tests.csv",
+    "metrics/pit_histogram.csv",
+    "metrics/pooled_metrics.csv",
+    "metrics/reliability.csv",
+    "metrics/sensitivity_pooled_metrics.csv",
+    "models/hyperparameters.csv",
+    "models/per_output_noise.csv",
+    "models/pilot_reproduction.json",
+    "post_hoc/README.md",
+    "post_hoc/coefficients_fitted_on_all_test_days_B_heteroscedastic.csv",
+    "post_hoc/coefficients_fitted_on_all_test_days_C_constant_refit.csv",
+    "post_hoc/coefficients_fitted_on_all_test_days_S1_B_with_direct_intercept.csv",
+    "post_hoc/test_day_cross_fitted_daily.csv",
+    "post_hoc/test_day_cross_fitted_summary.csv",
+    "predictions/test_predictions.parquet",
+    "predictions/variance_model_predictions.parquet",
+    "representativeness/daily_features.csv",
+    "representativeness/error_structure.json",
+    "representativeness/feature_ranges.csv",
+    "residual_variance/multiplier_distribution.csv",
+    "residual_variance/residual_variance_by_bus.csv",
+    "selection/cv_per_day.csv",
+    "selection/cv_per_day_original_gp.csv",
+    "selection/frozen_specification.json",
+    "selection/selection_summary.json",
+    "selection/stage_a_cv.csv",
+    "selection/stage_b_cv.csv",
+    "split/days.csv",
+    "variance_model/coefficients.csv",
+    "variance_model/conditional_bias_variance_model_days.csv",
+    "variance_model/fit_results.json",
+    "variance_model/fold_coefficients_B.csv",
+    "variance_model/learning_curve.csv",
+    "zero_injection/bus_inventory.csv",
+    "zero_injection/verification.json"
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "B_heteroscedastic": {
+    "spec": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "shared",
+      "lam_int": Infinity,
+      "lam_shared": 0.1,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "anchored_fixed_level",
+      "label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1"
+    },
+    "success": true,
+    "n_iterations": 4,
+    "objective": 0.5124215029635725,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "intercept_at_bound": 0,
+    "n_parameters": 1,
+    "feature_center": [
+      1.0196896156434616
+    ],
+    "feature_scale": [
+      0.002303883513839098
+    ],
+    "feature_low": [
+      1.0122088475625786
+    ],
+    "feature_high": [
+      1.0246882262471533
+    ]
+  },
+  "C_constant_refit": {
+    "spec": {
+      "features": [],
+      "structure": "constant",
+      "lam_int": 0.0,
+      "lam_shared": 0.0,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "direct",
+      "label": "constant|features=none|lam_int=0"
+    },
+    "success": true,
+    "n_iterations": 7,
+    "objective": 0.5244311925698248,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "intercept_at_bound": 0,
+    "n_parameters": 43,
+    "feature_center": null,
+    "feature_scale": null,
+    "feature_low": null,
+    "feature_high": null
+  },
+  "S1_B_with_direct_intercept": {
+    "spec": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "shared",
+      "lam_int": 0.0,
+      "lam_shared": 0.1,
+      "lam_dev": 0.0,
+      "clip": true,
+      "intercept_mode": "direct",
+      "label": "shared|features=v_mean|lam_int=0|lam_shared=0.1"
+    },
+    "success": true,
+    "n_iterations": 18,
+    "objective": 0.5095240753050244,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "intercept_at_bound": 0,
+    "n_parameters": 44,
+    "feature_center": [
+      1.0196896156434616
+    ],
+    "feature_scale": [
+      0.002303883513839098
+    ],
+    "feature_low": [
+      1.0122088475625786
+    ],
+    "feature_high": [
+      1.0246882262471533
+    ]
+  },
+  "S2_cv_best_specification": {
+    "spec": {
+      "features": [
+        "v_mean"
+      ],
+      "structure": "independent",
+      "lam_int": Infinity,
+      "lam_shared": 0.0,
+      "lam_dev": 0.1,
+      "clip": true,
+      "intercept_mode": "anchored_fixed_level",
+      "label": "independent|features=v_mean|lam_int=inf|lam_dev=0.1"
+    },
+    "success": true,
+    "n_iterations": 7,
+    "objective": 0.5078844094371053,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "intercept_at_bound": 0,
+    "n_parameters": 43,
+    "feature_center": [
+      1.0196896156434616
+    ],
+    "feature_scale": [
+      0.002303883513839098
+    ],
+    "feature_low": [
+      1.0122088475625786
+    ],
+    "feature_high": [
+      1.0246882262471533
+    ]
+  }
+}

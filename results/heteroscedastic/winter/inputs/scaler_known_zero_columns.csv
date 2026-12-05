@@ -1,0 +1,9 @@
+column,scaler_mean,scaler_var,scaler_scale,scaled_value
+zi_bus_2_p_mw,0.0,0.0,1.0,0.0
+zi_bus_2_q_mvar,0.0,0.0,1.0,0.0
+zi_bus_15_p_mw,0.0,0.0,1.0,0.0
+zi_bus_15_q_mvar,0.0,0.0,1.0,0.0
+zi_bus_18_p_mw,0.0,0.0,1.0,0.0
+zi_bus_18_q_mvar,0.0,0.0,1.0,0.0
+zi_bus_38_p_mw,0.0,0.0,1.0,0.0
+zi_bus_38_q_mvar,0.0,0.0,1.0,0.0

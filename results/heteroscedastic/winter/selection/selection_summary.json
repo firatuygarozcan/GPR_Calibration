@@ -1,0 +1,92 @@
+{
+  "protocol": "Pre-declared model-selection protocol on the five variance-model days only.\n\nAll scores are leave-one-day-out (LODO) cross-validated: each of the five\nheld-out days is predicted by a variance model fitted on the other four, with\nfeature standardization and clipping ranges fitted inside the fold. The unit\nof resampling is the day (15-min residuals are strongly autocorrelated within\na day and across buses). The test days are not touched.\n\nStage A - residual-variance level (constant models only).\n    ``lam_int`` in ``LAM_INT_GRID`` (0 = direct re-estimation of w_i, inf = the\n    GP's own w0_i). Choose the *largest* ``lam_int`` whose mean CV NLPD is within\n    one standard error (paired day-wise differences) of the best (one-SE rule\n    towards the GP's training estimate, i.e. towards fewer data-driven degrees\n    of freedom).\n\nStage B - input dependence. Every feature set x pooling structure x slope\n    penalty, for three intercept treatments: direct (0), the Stage-A choice and\n    fixed level (inf). The best non-constant spec by mean CV NLPD is found;\n    then the simplest spec within one SE of it is selected (simplicity order:\n    structure shared < partial < independent, fewer features, stronger slope\n    penalty, stronger anchoring).\n\nControl C - the constant model with the same intercept treatment as the\n    selected B (so B - C isolates the input dependence). C_direct (lam_int = 0)\n    is reported as a second constant control.\n\nVerdict - heteroscedasticity is called *supported by the variance-model\n    data* only if B beats C in LODO CV by more than one SE of the paired\n    day-wise NLPD differences. The selected B is evaluated on the test days\n    either way (the experiment's purpose), with the verdict reported.\n",
+  "stage_a": {
+    "best_label": "constant|features=none|lam_int=inf",
+    "selected_label": "constant|features=none|lam_int=inf",
+    "selected_lam_int": Infinity
+  },
+  "stage_b": {
+    "best_label": "independent|features=v_mean|lam_int=inf|lam_dev=0.1",
+    "selected_label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+    "n_specs": 220,
+    "n_within_one_se": 38,
+    "intercept_treatments": [
+      0.0,
+      "inf"
+    ]
+  },
+  "selected_B": {
+    "features": [
+      "v_mean"
+    ],
+    "structure": "shared",
+    "lam_int": Infinity,
+    "lam_shared": 0.1,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "anchored_fixed_level",
+    "label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1"
+  },
+  "control_C": {
+    "features": [],
+    "structure": "constant",
+    "lam_int": Infinity,
+    "lam_shared": 0.0,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "anchored_fixed_level",
+    "label": "constant|features=none|lam_int=inf"
+  },
+  "control_C_direct": {
+    "features": [],
+    "structure": "constant",
+    "lam_int": 0.0,
+    "lam_shared": 0.0,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "direct",
+    "label": "constant|features=none|lam_int=0"
+  },
+  "cv_B_minus_C_nlpd": {
+    "mean_diff": -0.014221370657948106,
+    "se": 0.010067820538274432,
+    "days_a_better": 4,
+    "n_days": 5,
+    "per_day": {
+      "7": -0.015190378380706804,
+      "26": -0.04037105364039917,
+      "44": -0.03039245991015438,
+      "338": -0.0010608386332924269,
+      "357": 0.015907877274812243
+    }
+  },
+  "cv_B_minus_C_crps": {
+    "mean_diff": -6.126850697291814e-07,
+    "se": 3.0650080773082385e-07,
+    "days_a_better": 4,
+    "n_days": 5,
+    "per_day": {
+      "7": -3.885435533529456e-07,
+      "26": -1.1793720923413645e-06,
+      "44": -1.4878295766358415e-06,
+      "338": -1.4302132980015128e-08,
+      "357": 6.6220066642598205e-09
+    }
+  },
+  "cv_B_minus_original_nlpd": {
+    "mean_diff": -0.014221370657948106,
+    "se": 0.010067820538274432,
+    "days_a_better": 4,
+    "n_days": 5,
+    "per_day": {
+      "7": -0.015190378380706804,
+      "26": -0.04037105364039917,
+      "44": -0.03039245991015438,
+      "338": -0.0010608386332924269,
+      "357": 0.015907877274812243
+    }
+  },
+  "heteroscedasticity_supported_by_cv": true,
+  "verdict_rule": "B beats C by more than one SE of the paired day-wise LODO NLPD differences",
+  "note_on_C": "The matched constant control (same intercept treatment as B) is constant|features=none|lam_int=inf; with an infinite intercept penalty it is identical to A. The re-estimation control C is therefore the direct constant ML fit on the 5 days."
+}

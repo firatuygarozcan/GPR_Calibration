@@ -1,0 +1,68 @@
+{
+  "B": {
+    "features": [
+      "v_mean"
+    ],
+    "structure": "shared",
+    "lam_int": Infinity,
+    "lam_shared": 0.1,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "anchored_fixed_level",
+    "label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1"
+  },
+  "C": {
+    "features": [],
+    "structure": "constant",
+    "lam_int": 0.0,
+    "lam_shared": 0.0,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "direct",
+    "label": "constant|features=none|lam_int=0"
+  },
+  "C_matched_intercept": {
+    "features": [],
+    "structure": "constant",
+    "lam_int": Infinity,
+    "lam_shared": 0.0,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "anchored_fixed_level",
+    "label": "constant|features=none|lam_int=inf"
+  },
+  "S1_direct": {
+    "features": [
+      "v_mean"
+    ],
+    "structure": "shared",
+    "lam_int": 0.0,
+    "lam_shared": 0.1,
+    "lam_dev": 0.0,
+    "clip": true,
+    "intercept_mode": "direct",
+    "label": "shared|features=v_mean|lam_int=0|lam_shared=0.1"
+  },
+  "S2_cv_best": {
+    "features": [
+      "v_mean"
+    ],
+    "structure": "independent",
+    "lam_int": Infinity,
+    "lam_shared": 0.0,
+    "lam_dev": 0.1,
+    "clip": true,
+    "intercept_mode": "anchored_fixed_level",
+    "label": "independent|features=v_mean|lam_int=inf|lam_dev=0.1"
+  },
+  "variance_model_days": [
+    7,
+    26,
+    44,
+    338,
+    357
+  ],
+  "frozen_before_test_evaluation": true,
+  "frozen_at_runtime_seconds": 129.11102478400016,
+  "sha256_16": "49b85d7e643088e6"
+}

@@ -1,0 +1,72 @@
+{
+  "zero_injection_buses": [
+    {
+      "bus": 2,
+      "simbench_name": "LV4.101 Bus 35",
+      "measured": true
+    },
+    {
+      "bus": 15,
+      "simbench_name": "LV4.101 Bus 32",
+      "measured": true
+    },
+    {
+      "bus": 18,
+      "simbench_name": "LV4.101 Bus 28",
+      "measured": false
+    },
+    {
+      "bus": 38,
+      "simbench_name": "LV4.101 Bus 39",
+      "measured": false
+    }
+  ],
+  "powerflow_check": {
+    "n_timesteps": 8736,
+    "per_bus": [
+      {
+        "bus": 2,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 8736,
+        "max_abs_ybus_injection_p_mw": 6.283465199026776e-10,
+        "max_abs_ybus_injection_q_mvar": 8.474483853567689e-10
+      },
+      {
+        "bus": 15,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 8736,
+        "max_abs_ybus_injection_p_mw": 2.076685431859996e-09,
+        "max_abs_ybus_injection_q_mvar": 5.79461357482939e-09
+      },
+      {
+        "bus": 18,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 8736,
+        "max_abs_ybus_injection_p_mw": 4.745062271372369e-10,
+        "max_abs_ybus_injection_q_mvar": 5.100238229975756e-10
+      },
+      {
+        "bus": 38,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 8736,
+        "max_abs_ybus_injection_p_mw": 1.197144941387594e-09,
+        "max_abs_ybus_injection_q_mvar": 1.3850096447559279e-09
+      }
+    ],
+    "buses_with_identically_zero_pq_in_powerflow": [
+      2,
+      15,
+      18,
+      38
+    ],
+    "non_zi_buses_with_some_instantaneous_zero_pq": {},
+    "min_abs_p_over_non_zi_non_reference_buses": null,
+    "ybus_tolerance_mva": 1e-06,
+    "passed": true
+  },
+  "identification_rule": "no in-service injecting element (load, sgen, gen, storage, shunt, motor, asymmetric load/sgen, ward, xward, svc, ssc, vsc, ext_grid, dcline), not fused by a closed bus-bus switch with such a bus, not a reference bus; values are never used"
+}
