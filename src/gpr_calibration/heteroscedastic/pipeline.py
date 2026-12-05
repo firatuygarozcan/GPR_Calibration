@@ -349,10 +349,11 @@ def run(season="winter", results_root=RESULTS_ROOT, reuse_checkpoints=False, ver
     from .figures import make_figures
     from .report import write_report
 
+    # the presentation layer reads the manifest (bus order, provenance): write it first, refresh it at the end
+    write_json(out / "manifest.json", build_manifest(season, out, ctx, gps, frozen_read, reproduction,
+                                                     time.perf_counter() - t0))
     make_figures(out)
     build_dashboard(out)
-    manifest = build_manifest(season, out, ctx, gps, frozen_read, reproduction, time.perf_counter() - t0)
-    write_json(out / "manifest.json", manifest)
     write_report(out)
     write_json(out / "manifest.json", build_manifest(season, out, ctx, gps, frozen_read, reproduction,
                                                      time.perf_counter() - t0))

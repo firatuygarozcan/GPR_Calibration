@@ -14,9 +14,11 @@ Views
   absolute terms and as the latent share of the total;
 * binned observed RMSE against predicted RMS sigma of the selected bus over all
   test days, and a day x hour heat map of sigma_B/sigma_A or z^2;
-* aggregate diagnostics on the test days: per-bus 95 % coverage, daily NLPD
-  difference, conditional metrics by operating condition, coverage deviation
-  by nominal level and the variance multiplier against its feature.
+* aggregate diagnostics on the test days: per-bus metrics and residual
+  variances, day-wise score differences / coverage / width, conditional
+  metrics by operating condition, coverage deviation by nominal level,
+  standardized-residual histograms and the variance multiplier against its
+  feature.
 
 Buses are labelled ``pandapower index | SimBench name | role``. Every chart has
 a hover tooltip and a table view; light and dark palettes are the reference
@@ -405,14 +407,18 @@ td:first-child, th:first-child { text-align: left; }
           <option value="crps">CRPS (10⁻⁴ p.u.)</option>
           <option value="mean_interval_width_95">95 % width (10⁻³ p.u.)</option>
           <option value="z_rms">z RMS</option>
+          <option value="w">residual variance (10⁻⁸ p.u.²)</option>
         </select><button class="tbtn" type="button" data-table="bus">Table</button></div></div>
       <div class="legend" id="leg-bus"></div><div class="plot"></div><div class="tablewrap"></div>
     </div>
     <div class="card" id="card-daily">
-      <div class="head"><div><h3>Daily score difference, B − A</h3><div class="sub">negative: B better on that day; click a bar to select the day</div></div>
+      <div class="head"><div><h3>Day-wise comparison</h3><div class="sub" id="daily-sub"></div></div>
         <div class="ctl"><select id="daily-metric" aria-label="Daily score">
-          <option value="nlpd">NLPD</option>
-          <option value="crps">CRPS (10⁻⁶ p.u.)</option>
+          <option value="nlpd">Δ NLPD, B − A</option>
+          <option value="crps">Δ CRPS, B − A (10⁻⁶ p.u.)</option>
+          <option value="coverage_95">95 % coverage</option>
+          <option value="mean_interval_width_95">95 % width (10⁻³ p.u.)</option>
+          <option value="z_rms">z RMS</option>
         </select><select id="daily-scope" aria-label="Daily scope"></select>
           <button class="tbtn" type="button" data-table="daily">Table</button></div></div>
       <div class="legend" id="leg-daily"></div><div class="plot"></div><div class="tablewrap"></div>
@@ -438,6 +444,20 @@ td:first-child, th:first-child { text-align: left; }
         <div class="ctl"><select id="rel-scope" aria-label="Reliability scope"></select>
           <button class="tbtn" type="button" data-table="rel">Table</button></div></div>
       <div class="legend" id="leg-rel"></div><div class="plot"></div><div class="tablewrap"></div>
+    </div>
+    <div class="card" id="card-z">
+      <div class="head"><div><h3>Standardized residuals z = (truth − mean)/σ</h3><div class="sub" id="z-sub"></div></div>
+        <div class="ctl"><select id="z-scope" aria-label="Standardized residual scope">
+          <option value="all_predicted_buses">all 43 buses</option>
+          <option value="measured">measured</option>
+          <option value="unmeasured">unmeasured</option>
+          <option value="zero_injection">zero-injection</option>
+          <option value="bus">selected bus</option>
+        </select><select id="z-yscale" aria-label="Density scale">
+          <option value="lin">linear density</option>
+          <option value="log">log density (tails)</option>
+        </select><button class="tbtn" type="button" data-table="z">Table</button></div></div>
+      <div class="legend" id="leg-z"></div><div class="plot"></div><div class="tablewrap"></div>
     </div>
     <div class="card" id="card-mult">
       <div class="head"><div><h3>Residual-variance multiplier of B</h3><div class="sub" id="mult-sub"></div></div>
@@ -848,8 +868,41 @@ function renderHeat() {
 }
 
 // ---------------------------------------------------------------- aggregate: per-bus
+function renderBusVariance() {
+  const S = 1e8, cA = col(CFG.A), cB = col(CFG.B), cC = col(CFG.C);
+  const q = (v, p) => v[Math.min(v.length - 1, Math.floor(p * (v.length - 1) + 0.5))];
+  const stats = D.buses.map(b => { const v = []; for (const di of TEST_DAYS) for (let s = 0; s < SPD; s++) v.push(wB(di, s, b.pos) * S); v.sort((x, y) => x - y);
+    return {b, wa: D.w_a[b.pos] * S, wc: D.w_c[b.pos] * S, q05: q(v, 0.05), q50: q(v, 0.5), q95: q(v, 0.95), min: v[0], max: v[v.length - 1]}; });
+  legend("leg-bus", [{label: "A: learned w_i", color: cA, kind: "dot"}, {label: "B: median w_i(x), bar 5–95 % over test steps", color: cB, kind: "dot"}, {label: "C: refitted constant", color: cC, kind: "dot"}]);
+  const plot = document.querySelector("#card-bus .plot"), f = frame(plot, {height: 280, margin: {b: 44}, aria: "Per-bus residual variance"});
+  const hi = Math.max(...stats.map(s => s.q95)) * 1.06, lo = 0;
+  const y = linear(lo, hi, f.m.t + f.ih, f.m.t), step = f.iw / NB, x = p => f.m.l + step * (p + 0.5);
+  yAxis(f, y, lo, hi, "residual variance (10⁻⁸ p.u.²)", 5);
+  el("line", {x1: f.m.l, x2: f.m.l + f.iw, y1: f.m.t + f.ih, y2: f.m.t + f.ih, stroke: css("--axis")}, f.svg);
+  stats.forEach(st => { const b = st.b, px = x(b.pos);
+    if (b.pos === state.bus) el("rect", {x: px - step / 2, y: f.m.t, width: step, height: f.ih, fill: css("--hover"), stroke: css("--sel"), "stroke-width": 1}, f.svg);
+    if (b.pos % 2 === 0 || NB < 25) { const t = el("text", {x: px, y: f.m.t + f.ih + 14, "text-anchor": "middle"}, f.svg); t.textContent = String(b.bus); }
+    if (b.zi) { const t = el("text", {x: px, y: f.m.t + f.ih + 26, "text-anchor": "middle"}, f.svg); t.textContent = "ZI"; }
+    const ox = Math.min(4, step / 4);
+    el("circle", {cx: px - ox, cy: y(st.wa), r: 3.2, fill: cA, stroke: css("--surface"), "stroke-width": 1}, f.svg);
+    el("line", {x1: px, x2: px, y1: y(st.q05), y2: y(st.q95), stroke: cB, "stroke-width": 2, "stroke-linecap": "round"}, f.svg);
+    el("circle", {cx: px, cy: y(st.q50), r: 3.2, fill: cB, stroke: css("--surface"), "stroke-width": 1}, f.svg);
+    el("circle", {cx: px + ox, cy: y(st.wc), r: 3.2, fill: cC, stroke: css("--surface"), "stroke-width": 1}, f.svg);
+    const hit = el("rect", {x: px - step / 2, y: f.m.t, width: step, height: f.ih, fill: "transparent"}, f.svg);
+    hit.style.cursor = "pointer";
+    hit.addEventListener("mousemove", evt => showTip(evt, busLabel(b), [{k: "A: w_i", v: st.wa.toFixed(2), color: cA},
+      {k: "B: q05 / median / q95", v: st.q05.toFixed(2) + " / " + st.q50.toFixed(2) + " / " + st.q95.toFixed(2), color: cB},
+      {k: "B: min / max", v: st.min.toFixed(2) + " / " + st.max.toFixed(2)}, {k: "C: w_i", v: st.wc.toFixed(2), color: cC}]));
+    hit.addEventListener("mouseleave", hideTip);
+    hit.addEventListener("click", () => setBus(b.pos));
+  });
+  const tl = el("text", {x: f.m.l + f.iw / 2, y: f.H - 3, "text-anchor": "middle"}, f.svg); tl.textContent = "pandapower bus index (ZI = zero-injection bus); variances, not standard deviations";
+  TABLES.bus = () => ({cols: ["bus", "SimBench name", "role", "w_i A", "B min", "B q05", "B median", "B q95", "B max", "w C", "B median / A"],
+    rows: stats.map(st => [String(st.b.bus), st.b.name, st.b.role, st.wa.toFixed(3), st.min.toFixed(3), st.q05.toFixed(3), st.q50.toFixed(3), st.q95.toFixed(3), st.max.toFixed(3), st.wc.toFixed(3), (st.q50 / st.wa).toFixed(3)])});
+}
 function renderBus() {
   const metric = document.getElementById("bus-metric").value;
+  if (metric === "w") { renderBusVariance(); return; }
   const scale = metric === "crps" ? 1e4 : metric === "mean_interval_width_95" ? 1e3 : 1;
   const cfgs = [CFG.A, CFG.B, CFG.C];
   const byKey = {}; D.bus_metrics.forEach(r => { byKey[r.configuration + "|" + r.bus] = r; });
@@ -885,8 +938,39 @@ function renderBus() {
 }
 
 // ---------------------------------------------------------------- aggregate: daily difference
+function renderDailyDots(metric, scope) {
+  const cfgs = [CFG.A, CFG.B, CFG.C], scale = metric === "coverage_95" ? 100 : metric === "mean_interval_width_95" ? 1e3 : 1;
+  const ref = metric === "coverage_95" ? 95 : metric === "z_rms" ? 1 : null;
+  const label = metric === "coverage_95" ? "95 % coverage (%)" : metric === "mean_interval_width_95" ? "95 % width (10⁻³ p.u.)" : "z RMS";
+  document.getElementById("daily-sub").textContent = label + " per test day (" + SCOPE_LABEL[scope] + "); click a day to select it";
+  const get = (c, day) => D.daily.find(r => r.configuration === c && r.scope === scope && r.day_of_year === day);
+  const rows = TEST_DAYS.map(di => ({di, day: D.days[di].day, v: cfgs.map(c => get(c, D.days[di].day)[metric] * scale)}));
+  legend("leg-daily", cfgs.map(c => ({label: SHORT[c], color: col(c), kind: "dot"})).concat(ref !== null ? [{label: metric === "z_rms" ? "ideal 1" : "nominal 95 %", color: css("--ink2"), dash: "4 4", width: 1.2}] : []));
+  const plot = document.querySelector("#card-daily .plot"), f = frame(plot, {height: 280, margin: {b: 40}, aria: "Day-wise " + label});
+  const all = rows.flatMap(r => r.v).concat(ref !== null ? [ref] : []);
+  let lo = Math.min(...all), hi = Math.max(...all); const pad = (hi - lo) * 0.08 || 0.01; lo -= pad; hi += pad;
+  const y = linear(lo, hi, f.m.t + f.ih, f.m.t), step = f.iw / rows.length;
+  yAxis(f, y, lo, hi, label, 5);
+  el("line", {x1: f.m.l, x2: f.m.l + f.iw, y1: f.m.t + f.ih, y2: f.m.t + f.ih, stroke: css("--axis")}, f.svg);
+  if (ref !== null) el("line", {x1: f.m.l, x2: f.m.l + f.iw, y1: y(ref), y2: y(ref), stroke: css("--ink2"), "stroke-dasharray": "4 4", "stroke-width": 1.2}, f.svg);
+  rows.forEach((r, k) => {
+    const px = f.m.l + k * step;
+    if (r.di === state.day) el("rect", {x: px, y: f.m.t, width: step, height: f.ih, fill: css("--hover"), stroke: css("--sel"), "stroke-width": 1}, f.svg);
+    cfgs.forEach((c, j) => el("circle", {cx: px + step / 2, cy: y(r.v[j]), r: 3, fill: col(c), stroke: css("--surface"), "stroke-width": 1}, f.svg));
+    const hit = el("rect", {x: px, y: f.m.t, width: step, height: f.ih, fill: "transparent"}, f.svg);
+    hit.style.cursor = "pointer";
+    hit.addEventListener("mousemove", evt => showTip(evt, dayLabel(D.days[r.di]), cfgs.map((c, j) => ({k: SHORT[c], v: fmtSig(r.v[j], 4), color: col(c)}))));
+    hit.addEventListener("mouseleave", hideTip);
+    hit.addEventListener("click", () => setDay(r.di));
+    if (k % 6 === 0) { const t = el("text", {x: px + step / 2, y: f.m.t + f.ih + 14, "text-anchor": "middle"}, f.svg); t.textContent = String(r.day); }
+  });
+  const tl = el("text", {x: f.m.l + f.iw / 2, y: f.H - 3, "text-anchor": "middle"}, f.svg); tl.textContent = "test day of year (chronological: Jan–Feb, then Dec)";
+  TABLES.daily = () => ({cols: ["day", "date"].concat(cfgs.map(c => SHORT[c])), rows: rows.map(r => [String(r.day), D.days[r.di].date].concat(r.v.map(v => fmtSig(v, 5))))});
+}
 function renderDailyDiff() {
   const metric = document.getElementById("daily-metric").value, scope = document.getElementById("daily-scope").value;
+  if (metric !== "nlpd" && metric !== "crps") { renderDailyDots(metric, scope); return; }
+  document.getElementById("daily-sub").textContent = "daily score of B minus A (" + SCOPE_LABEL[scope] + "); negative: B better on that day; click a bar to select the day";
   const scale = metric === "crps" ? 1e6 : 1;
   const get = (c, day) => D.daily.find(r => r.configuration === c && r.scope === scope && r.day_of_year === day);
   const rows = TEST_DAYS.map(di => { const day = D.days[di].day, a = get(CFG.A, day), bb = get(CFG.B, day), cc = get(CFG.C, day);
@@ -982,6 +1066,50 @@ function renderRel() {
   TABLES.rel = () => ({cols: ["nominal"].concat(cfgs.map(c => SHORT[c] + " observed")), rows: nominals.map((v, i) => [v.toFixed(3)].concat(series.map(s => s[i].observed.toFixed(4))))});
 }
 
+// ---------------------------------------------------------------- aggregate: standardized residuals
+function renderZ() {
+  const scope = document.getElementById("z-scope").value, logy = document.getElementById("z-yscale").value === "log";
+  const pick = b => scope === "all_predicted_buses" || (scope === "measured" && b.measured) || (scope === "unmeasured" && !b.measured) ||
+    (scope === "zero_injection" && b.zi) || (scope === "bus" && b.pos === state.bus);
+  const buses = D.buses.filter(pick).map(b => b.pos);
+  const W = 0.25, L = 5, nb = Math.round(2 * L / W), hA = new Float64Array(nb), hB = new Float64Array(nb);
+  let n = 0, outA = 0, outB = 0, t3A = 0, t3B = 0, sA = 0, sB = 0;
+  for (const di of TEST_DAYS) for (let s = 0; s < SPD; s++) for (const p of buses) {
+    const r = stepRecord(di, s, p), za = r.e / r.sA, zb = r.e / r.sB; n++; sA += za * za; sB += zb * zb;
+    if (Math.abs(za) > 3) t3A++; if (Math.abs(zb) > 3) t3B++;
+    const ka = Math.floor((za + L) / W), kb = Math.floor((zb + L) / W);
+    if (ka >= 0 && ka < nb) hA[ka]++; else outA++;
+    if (kb >= 0 && kb < nb) hB[kb]++; else outB++;
+  }
+  const dens = h => Array.from(h, c => c / (n * W)), dA = dens(hA), dB = dens(hB);
+  const centers = Array.from({length: nb}, (_, k) => -L + (k + 0.5) * W), phi = z => Math.exp(-0.5 * z * z) / Math.sqrt(2 * Math.PI);
+  const where = scope === "bus" ? D.buses[state.bus].bus + " | " + D.buses[state.bus].name : SCOPE_LABEL[scope];
+  document.getElementById("z-sub").textContent = where + ", " + n + " test predictions. |z| > 3: A " + (100 * t3A / n).toFixed(2) + " %, B " + (100 * t3B / n).toFixed(2) +
+    " % (Gaussian 0.27 %). z RMS: A " + Math.sqrt(sA / n).toFixed(3) + ", B " + Math.sqrt(sB / n).toFixed(3) + ". Outside ±5: A " + outA + ", B " + outB + ".";
+  const cA = col(CFG.A), cB = col(CFG.B), g = css("--ink2");
+  legend("leg-z", [{label: "A homoscedastic", color: cA}, {label: "B heteroscedastic", color: cB}, {label: "standard normal", color: g, dash: "4 4", width: 1.2}]);
+  const plot = document.querySelector("#card-z .plot"), f = frame(plot, {height: 260, aria: "Histogram of standardized residuals"});
+  const tf = v => logy ? Math.log10(Math.max(v, 1e-5)) : v;
+  const vals = dA.concat(dB).concat(centers.map(phi)).map(tf);
+  const lo = logy ? -5 : 0, hi = Math.max(...vals) + (logy ? 0.2 : 0.03);
+  const x = linear(-L, L, f.m.l, f.m.l + f.iw), y = linear(lo, hi, f.m.t + f.ih, f.m.t);
+  if (logy) { const {svg, m, iw} = f; for (let e = -5; e <= Math.floor(hi); e++) { const py = y(e);
+      el("line", {x1: m.l, x2: m.l + iw, y1: py, y2: py, stroke: css("--grid")}, svg); const t = el("text", {x: m.l - 6, y: py + 3.5, "text-anchor": "end"}, svg); t.textContent = "1e" + e; }
+    const tl = el("text", {x: 12, y: f.m.t + f.ih / 2, transform: "rotate(-90 12 " + (f.m.t + f.ih / 2) + ")", "text-anchor": "middle"}, svg); tl.textContent = "density (log)"; }
+  else yAxis(f, y, lo, hi, "density", 5);
+  xAxisNumeric(f, x, -L, L, "standardized residual z", [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5], v => String(v));
+  const stepPath = d => { let p = ""; d.forEach((v, k) => { const x0 = x(-L + k * W), x1 = x(-L + (k + 1) * W), yy = y(tf(v)); p += (k ? "L" : "M") + x0.toFixed(1) + "," + yy.toFixed(1) + "L" + x1.toFixed(1) + "," + yy.toFixed(1); }); return p; };
+  const zs = Array.from({length: 201}, (_, k) => -L + k * 2 * L / 200);
+  el("path", {d: pathD(zs.map(x), zs.map(z => y(tf(phi(z))))), fill: "none", stroke: g, "stroke-width": 1.2, "stroke-dasharray": "4 4"}, f.svg);
+  el("path", {d: stepPath(dA), fill: "none", stroke: cA, "stroke-width": 2, "stroke-linejoin": "round"}, f.svg);
+  el("path", {d: stepPath(dB), fill: "none", stroke: cB, "stroke-width": 2, "stroke-linejoin": "round"}, f.svg);
+  const hit = el("rect", {x: f.m.l, y: f.m.t, width: f.iw, height: f.ih, fill: "transparent"}, f.svg);
+  hit.addEventListener("mousemove", evt => { const r = f.svg.getBoundingClientRect(), z = x.inv((evt.clientX - r.left) * f.W / r.width), k = Math.max(0, Math.min(nb - 1, Math.floor((z + L) / W)));
+    showTip(evt, "z in [" + (-L + k * W).toFixed(2) + ", " + (-L + (k + 1) * W).toFixed(2) + ")", [{k: "A density", v: dA[k].toFixed(4), color: cA}, {k: "B density", v: dB[k].toFixed(4), color: cB}, {k: "N(0, 1)", v: phi(centers[k]).toFixed(4)}]); });
+  hit.addEventListener("mouseleave", hideTip);
+  TABLES.z = () => ({cols: ["bin centre", "density A", "density B", "N(0,1)"], rows: centers.map((c, k) => [c.toFixed(3), dA[k].toFixed(5), dB[k].toFixed(5), phi(c).toFixed(5)])});
+}
+
 // ---------------------------------------------------------------- aggregate: multiplier
 function renderMult() {
   const pos = state.bus, b = D.buses[pos], fname = D.meta.curve_feature;
@@ -1067,8 +1195,9 @@ function updateDayInfo() {
 }
 function setBus(p) { state.bus = p; busSel.value = String(p); renderSelectionViews(); }
 function setDay(i) { state.day = i; daySel.value = String(i); renderSelectionViews(); }
-function renderSelectionViews() { updateDayInfo(); renderDaily(); renderEU(); renderHeat(); renderBus(); renderDailyDiff(); renderMult(); refreshTables(); }
-function renderAll() { renderSummary(); renderSelectionViews(); renderCond(); renderRel(); refreshTables(); }
+function renderSelectionViews() { updateDayInfo(); renderDaily(); renderEU(); renderHeat(); renderBus(); renderDailyDiff(); renderMult();
+  if (document.getElementById("z-scope").value === "bus") renderZ(); refreshTables(); }
+function renderAll() { renderSummary(); renderSelectionViews(); renderCond(); renderRel(); renderZ(); refreshTables(); }
 busSel.addEventListener("change", () => setBus(Number(busSel.value)));
 daySel.addEventListener("change", () => setDay(Number(daySel.value)));
 document.getElementById("day-prev").addEventListener("click", () => { const k = DAY_ORDER.indexOf(state.day); setDay(DAY_ORDER[(k - 1 + DAY_ORDER.length) % DAY_ORDER.length]); });
@@ -1080,6 +1209,7 @@ document.getElementById("bus-metric").addEventListener("change", () => { renderB
 ["daily-metric", "daily-scope"].forEach(id => document.getElementById(id).addEventListener("change", () => { renderDailyDiff(); refreshTables(); }));
 ["cond-condition", "cond-metric", "cond-scope"].forEach(id => document.getElementById(id).addEventListener("change", () => { renderCond(); refreshTables(); }));
 document.getElementById("rel-scope").addEventListener("change", () => { renderRel(); refreshTables(); });
+["z-scope", "z-yscale"].forEach(id => document.getElementById(id).addEventListener("change", () => { renderZ(); refreshTables(); }));
 document.querySelectorAll("[data-theme-set]").forEach(btn => btn.addEventListener("click", () => {
   const v = btn.dataset.themeSet;
   if (v === "auto") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", v);
