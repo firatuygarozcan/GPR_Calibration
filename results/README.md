@@ -57,3 +57,10 @@ generated from them.
 The joint predictive covariance of one timestep and quantity is
 `Σ_t = diag(std_cal) · C · diag(std_cal)` with `C` from `covariance/` and the
 buses in `manifest.json → bus_order`.
+
+## Heteroscedasticity experiment
+
+`results/heteroscedastic/<season>/` holds the separate heteroscedasticity
+experiment (|V| only). It has its own layout, documented in its `REPORT.md`
+(section *Files*) and in `docs/heteroscedasticity_report.md`. It does not read
+or change the calibration and covariance results in `results/<season>/`.

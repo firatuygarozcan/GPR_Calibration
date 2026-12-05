@@ -150,3 +150,35 @@ docs/                  methodology
   Sunday.
 * Line currents propagated from sampled voltages are biased upwards (magnitude
   of a noisy phasor), which lowers their interval coverage.
+
+## Heteroscedasticity experiment (winter, |V|)
+
+A separate, self-contained experiment on the branch
+`experiment/winter-heteroscedasticity` asks whether an input-dependent residual
+variance `w_i(x)` improves the probabilistic |V| predictions. It does not use
+the calibration or covariance layers above, and it does not change any of
+their code or results.
+
+* The split is the same as above: 25 GP days, 5 variance-model days and 61 test days.
+* The inputs of the four zero-injection buses are replaced by exact zeros for
+  every configuration (A0 = original inputs, for comparison only).
+* A = homoscedastic GP. B = the same GP, with `w_i` replaced by an anchored
+  multiplicative variance model. C = a constant refit control. A, B and C share
+  the same mean and latent variance.
+* Result: B improves NLPD by 0.023 and CRPS by 0.40 % over A, with
+  day-bootstrap intervals that exclude 0, at a +0.6 % mean interval width.
+  C does not improve on A. B fails under reverse power flow, which is almost
+  absent from the 5 variance-model days.
+
+Report: [docs/heteroscedasticity_report.md](docs/heteroscedasticity_report.md).
+Results, figures, the generated `REPORT.md` and the interactive
+`dashboard.html` (self-contained, open it in a browser) are in
+`results/heteroscedastic/winter/`. Code is in `src/gpr_calibration/heteroscedastic/`.
+
+```bash
+.venv/bin/python scripts/run_heteroscedastic_experiment.py --season winter
+```
+
+```bash
+.venv/bin/python -m pytest tests/test_heteroscedastic.py
+```

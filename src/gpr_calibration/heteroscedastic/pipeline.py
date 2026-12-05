@@ -409,7 +409,8 @@ def post_hoc_cross_fit(out, test, w0, features_test, days_test, specs, scopes):
     pooled.to_csv(out / "post_hoc" / "test_day_cross_fitted_summary.csv", index=False)
     with open(out / "post_hoc" / "README.md", "w", encoding="utf-8") as file:
         file.write("# Post-hoc data-sufficiency diagnostic (not an evaluated configuration)\n\n"
-                   "Leave-one-test-day-out refits of the frozen B and C model classes on the 61 test days: each test "
+                   "Leave-one-test-day-out refits of the frozen B, C and S1 (B with a direct intercept) model classes on "
+                   "the 61 test days: each test "
                    "day is scored by a variance model fitted on the other 60 test days. This estimates what the same "
                    "model classes could achieve with ~60 days of variance-model data. It was run after the primary "
                    "evaluation, never influenced the specification (frozen in `selection/frozen_specification.json`), "
