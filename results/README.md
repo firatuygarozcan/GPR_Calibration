@@ -64,3 +64,20 @@ buses in `manifest.json → bus_order`.
 experiment (|V| only). It has its own layout, documented in its `REPORT.md`
 (section *Files*) and in `docs/heteroscedasticity_report.md`. It does not read
 or change the calibration and covariance results in `results/<season>/`.
+
+## Four-season heteroscedasticity experiment (corrected protocol)
+
+`results/heteroscedastic_seasonal/` holds the corrected four-season experiment (|V| only;
+`docs/seasonal_heteroscedasticity_report.md`). It does not read or change any other results folder.
+
+| Path | Content |
+|---|---|
+| `protocol/` | penalty-rule simulation study and the development-only audit of the original winter selection (`winter_deviation_audit.json`) |
+| `<season>/development/` | development-day outputs only: `frozen_models.json` (GP record, learned parameters of B, C, D1, feature transforms, stratum thresholds, hashes), selection tables (`selection/`), variance-model-day predictions and features, ZI check |
+| `FREEZE.json` | freeze record: SHA-256 of the four frozen model files, of the protocol and of the model/selection code |
+| `<season>/evaluation/` | single test evaluation: pooled, daily, bus-wise and per-condition metrics; daily contrasts with HAC tests and block-bootstrap CIs; reliability, PIT, error-vs-σ, variance components, multipliers, input-dependence check; `operating_conditions.parquet` (true load, PV, transformer flow, both reverse-flow definitions, strata); `test_predictions.parquet` (`y_true`, `mean`, `v_lat`, `w_A` … `w_D2` per step and bus); `summary.json` |
+| `overall/` | primary endpoint with Holm adjustment, pooled analyses, all contrasts, cross-season model table, original-vs-corrected winter comparison, `evaluation_manifest.json` |
+| `REPORT.md`, `figures/`, `dashboard/` | generated tables, figures and the interactive four-season dashboard |
+
+Winter test days were inspected in the original winter experiment; every winter evaluation output is a
+re-analysis.

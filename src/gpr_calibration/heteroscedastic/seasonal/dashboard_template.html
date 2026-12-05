@@ -167,7 +167,7 @@ button:focus-visible, select:focus-visible { outline: 2px solid var(--cA); outli
       <div class="ctl"><button class="tbtn" data-table="heat">Table</button></div></div>
       <div class="plot"></div><div class="tablewrap"></div></div>
     <div class="card" id="c-mult"><div class="head"><div><h3>Multiplier distribution and daily profile</h3>
-      <div class="sub">All test steps and buses of the season; right: mean multiplier by hour (A = 1).</div></div>
+      <div class="sub">All test steps and buses of the season (values beyond ±2 on the log₂ scale are collected in the end bins); right: mean multiplier by hour (A = 1).</div></div>
       <div class="ctl"><button class="tbtn" data-table="mult">Table</button></div></div>
       <div class="legend" id="lg-mult"></div><div class="plot"></div><div class="tablewrap"></div></div>
   </div>
@@ -457,14 +457,16 @@ function renderForest() {
   TABLES.forest = () => ({cols: ["row", "estimate", "low", "high"], rows: rows.map(r => [r.label, sig(r.m, 4), sig(r.lo, 4), sig(r.hi, 4)])});
 }
 function renderPrimaryTables() {
-  fillTable(document.getElementById("primary-table"), ["season", "test data", "B", "days", "B − A NLPD", "HAC SE", "95 % CI", "p", "p Holm", "days B better"],
-    OV.primary.map(r => [r.season, r.test_data_status, shortLabel(r.B_label), r.n_days, sig(r.mean_difference, 3), sig(r.hac_se, 2),
+  fillTable(document.getElementById("primary-table"), ["season", "test data", "days", "B − A NLPD", "HAC SE", "95 % CI", "p", "p Holm", "B better"],
+    OV.primary.map(r => [r.season, r.test_data_status.startsWith("previously") ? "inspected before" : r.test_data_status, r.n_days, sig(r.mean_difference, 3), sig(r.hac_se, 2),
       sig(r.ci95_low, 3) + " … " + sig(r.ci95_high, 3), sig(r.p_value, 2), sig(r.p_holm, 2), r.days_negative + "/" + r.n_days]));
   fillTable(document.getElementById("pooled-table"), ["pool", "score", "days", "B − A", "SE", "95 % CI", "p"],
-    OV.pooled.map(r => [r.pool, r.score, r.n_days, sig(r.mean_difference_B_minus_A, 3), sig(r.hac_se, 2), sig(r.ci95_low, 3) + " … " + sig(r.ci95_high, 3), sig(r.p_value, 2)]));
+    OV.pooled.map(r => { const k = r.score === "crps" ? 1e6 : 1;
+      return [r.pool, r.score === "crps" ? "CRPS (10⁻⁶ p.u.)" : "NLPD (nats)", r.n_days, sig(k * r.mean_difference_B_minus_A, 3), sig(k * r.hac_se, 2),
+        sig(k * r.ci95_low, 3) + " … " + sig(k * r.ci95_high, 3), sig(r.p_value, 2)]; }));
   fillTable(document.getElementById("models-table"), ["season", "configuration", "structure", "features", "λ_int", "λ_shared", "λ_dev", "shared slopes"],
     OV.models.filter(r => r.configuration !== "development_verdict").map(r => [r.season, SHORT[r.configuration] || r.configuration, r.structure, r.features,
-      r.lam_int, r.lam_shared, r.lam_dev, r.shared_slopes]));
+      r.lam_int === null ? "∞ (anchored)" : r.lam_int, r.lam_shared, r.lam_dev, r.shared_slopes]));
   const fc = OV.freeze_commit ? " Frozen at commit " + OV.freeze_commit.slice(0, 10) + "." : "";
   document.getElementById("banner").textContent = "Winter test days were inspected in the original winter experiment; winter rows are a re-analysis. " +
     "Spring, summer and autumn are the untouched test seasons. Protocol " + OV.protocol.version + " (hash " + OV.protocol.hash.slice(0, 12) + ")." + fc;

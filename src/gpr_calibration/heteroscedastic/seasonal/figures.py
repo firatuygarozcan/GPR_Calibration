@@ -13,7 +13,8 @@ import json
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
+import matplotlib.pyplot as plt
+import matplotlib.ticker as mticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -54,14 +55,14 @@ def contrasts_forest(root, out):
     table = pd.read_csv(paths.overall_directory(root) / "contrasts_all_seasons.csv")
     table = table[table["scope"] == "all_predicted_buses"]
     pooled = pd.read_csv(paths.overall_directory(root) / "pooled_primary.csv")
-    fig, axes = plt.subplots(len(CONTRAST_LABELS), 2, figsize=(10, 1.25 * len(CONTRAST_LABELS) + 0.8), sharey="row")
+    fig, axes = plt.subplots(len(CONTRAST_LABELS), 2, figsize=(11, 1.55 * len(CONTRAST_LABELS) + 0.9))
     for i, (pair, label) in enumerate(CONTRAST_LABELS.items()):
         for k, score in enumerate(("nlpd", "crps")):
             ax = axes[i, k]
             sub = table[(table["configuration_a"] == pair[0]) & (table["configuration_b"] == pair[1]) &
                         (table["score"] == score)].set_index("season").reindex(protocol.SEASONS)
             labels = [SEASON_LABEL[s] for s in protocol.SEASONS]
-            yy = np.arange(len(labels))[::-1]
+            yy = list(np.arange(len(labels))[::-1])
             scale = 1e6 if score == "crps" else 1.0
             ax.errorbar(sub["mean_difference"] * scale, yy, xerr=[(sub["mean_difference"] - sub["ci95_low"]) * scale,
                                                                 (sub["ci95_high"] - sub["mean_difference"]) * scale],
@@ -75,16 +76,16 @@ def contrasts_forest(root, out):
                                       [(r["ci95_high"] - r["mean_difference_B_minus_A"]) * scale]],
                                 fmt="D", ms=4, color=INK, ecolor=INK2, elinewidth=1.2)
                     labels.append("pooled: " + r["pool"])
-                yy = list(yy) + [-1 - j for j in range(len(p))]
-            ax.set_yticks(yy if isinstance(yy, list) else list(yy))
-            ax.set_yticklabels(labels if k == 0 else [""] * len(labels), fontsize=8)
+                    yy.append(y0)
+            ax.set_yticks(yy)
+            ax.set_yticklabels(labels, fontsize=8)
+            if k == 1:
+                ax.tick_params(labelleft=False)
+            ax.set_ylim(min(yy) - 0.6, max(yy) + 0.6)
             ax.axvline(0, color="#999999", lw=1)
             _style(ax)
-            if i == 0:
-                ax.set_title("mean daily NLPD difference (nats)" if score == "nlpd" else
-                             "mean daily CRPS difference (10⁻⁶ p.u.)", fontsize=9, color=INK)
-            if k == 0:
-                ax.set_ylabel(label, fontsize=8, color=INK, rotation=0, ha="right", va="center", labelpad=8)
+            unit = "NLPD (nats)" if score == "nlpd" else "CRPS (10⁻⁶ p.u.)"
+            ax.set_title(f"{label} · {unit}", fontsize=8.5, color=INK, loc="left")
     fig.suptitle("Test-day contrasts, all 43 buses (95 % moving-block bootstrap intervals; negative = first is better)\n"
                  "* winter test days were inspected in the original experiment: re-analysis, not independent validation",
                  fontsize=9, color=INK, y=1.0)
@@ -161,6 +162,12 @@ def input_dependence(root, out):
         ax.plot([lo, hi], [lo, hi], color="#999999", lw=1, ls="--", label="z²_A = predicted ratio")
         ax.set_xscale("log")
         ax.set_yscale("log")
+        grid = (0.7, 0.8, 0.9, 1.0, 1.1, 1.2, 1.4) if hi / lo < 2.5 else (0.4, 0.5, 0.7, 1.0, 1.5, 2.0, 3.0)
+        ticks = [t for t in grid if lo / 1.05 <= t <= hi * 1.05]
+        for axis, values in ((ax.xaxis, ticks), (ax.yaxis, (0.4, 0.6, 1.0, 1.5, 2.0, 3.0))):
+            axis.set_major_locator(mticker.FixedLocator(values))
+            axis.set_major_formatter(mticker.FormatStrFormatter("%g"))
+            axis.set_minor_locator(mticker.NullLocator())
         ax.set_title(SEASON_LABEL[season], fontsize=9, color=INK)
         ax.set_xlabel("deciles of predicted (v_lat+w_B)/(v_lat+w_A)", fontsize=8, color=INK2)
         _style(ax)
@@ -266,9 +273,9 @@ def winter_comparison(root, out):
     for ax, (col, label, scale) in zip(axes, (("nlpd", "NLPD (nats)", 1), ("crps", "CRPS (10⁻⁶ p.u.)", 1e6),
                                               ("coverage_95", "95 % coverage", 100))):
         vals = t[col] * scale
-        ax.barh(range(len(vals)), vals, color=[COLORS.get({"A": "A_homoscedastic", "B": "B_heteroscedastic",
-                                                           "C": "C_constant_refit"}[v[-1]]) for v in vals.index],
-                height=0.7)
+        ax.scatter(vals, range(len(vals)), s=36, zorder=3,
+                   color=[COLORS.get({"A": "A_homoscedastic", "B": "B_heteroscedastic",
+                                      "C": "C_constant_refit"}[v[-1]]) for v in vals.index])
         ax.set_yticks(range(len(vals)))
         ax.set_yticklabels(vals.index, fontsize=8)
         lo, hi = float(vals.min()), float(vals.max())

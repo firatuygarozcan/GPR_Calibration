@@ -182,3 +182,73 @@ Results, figures, the generated `REPORT.md` and the interactive
 ```bash
 .venv/bin/python -m pytest tests/test_heteroscedastic.py
 ```
+
+## Four-season heteroscedasticity experiment (corrected protocol, |V|)
+
+The branch `experiment/seasonal-heteroscedasticity` re-does the heteroscedasticity experiment for all
+four seasons under a corrected protocol. The original winter experiment had looked at test-day statistics
+before its selection code was written, and its penalty rule depended on the grid's upper bound
+([docs/heteroscedasticity_protocol_deviation.md](docs/heteroscedasticity_protocol_deviation.md)).
+
+* **Protocol fixed before any development run**
+  ([docs/seasonal_heteroscedasticity_protocol.md](docs/seasonal_heteroscedasticity_protocol.md)):
+  * the six original candidate features with all 63 subsets;
+  * penalties at their CV minimum, chosen by a simulation study;
+  * one-SE parsimony over model classes;
+  * a pre-registered evaluation plan.
+* **Strict separation.** Per season: 25 GP days, 5 variance-model days and the remaining test days.
+  * Development code cannot request a test day.
+  * Test data unlock only after `verify_freeze` confirms the committed freeze record.
+  * The four models were frozen and pushed (`FREEZE.json`, commit `c6f4a9a`) before the single evaluation.
+* **Configurations per season.** A = homoscedastic GP with the zero-injection treatment; B = the selected
+  input-dependent w_i(x), which replaces w_i; C = constant refit; D1 = CV-best class; D2 = B at A's mean
+  width. Means and latent variances are identical across configurations.
+* **Result (B − A NLPD, HAC SE).**
+
+  | season | B − A NLPD (HAC SE) | status |
+  |---|---|---|
+  | winter | −0.023 (0.007) | re-analysis of **previously inspected** test days |
+  | spring | −0.035 (0.008) | untouched |
+  | summer | −0.031 (0.005) | untouched |
+  | autumn | −0.022 (0.007) | untouched |
+
+  All four are Holm-significant. The gain comes mainly from redistributing width (D2), not from the level
+  (C is worse than A).
+* **Weaknesses** reported as limitations:
+  * B over-widens its widest intervals;
+  * it loses on medium-load steps;
+  * winter still fails under reverse flow, but the untouched seasons do not.
+* **Winter.** The corrected protocol re-selects the original winter model. That does not repair the
+  original violation.
+
+Report: [docs/seasonal_heteroscedasticity_report.md](docs/seasonal_heteroscedasticity_report.md).
+
+Where the outputs are, in `results/heteroscedastic_seasonal/`:
+* results: `<season>/development/`, `<season>/evaluation/` and `overall/`;
+* generated tables: `REPORT.md`;
+* figures: `figures/`;
+* interactive dashboard: `dashboard/index.html`. It needs the `data/` folder beside it and has no external
+  requests.
+
+Code is in `src/gpr_calibration/heteroscedastic/seasonal/`. The original winter experiment and its
+dashboard are unchanged.
+
+```bash
+.venv/bin/python scripts/run_seasonal_heteroscedasticity.py develop --season all
+```
+
+```bash
+.venv/bin/python scripts/run_seasonal_heteroscedasticity.py freeze
+```
+
+```bash
+.venv/bin/python scripts/run_seasonal_heteroscedasticity.py evaluate
+```
+
+```bash
+.venv/bin/python scripts/run_seasonal_heteroscedasticity.py present
+```
+
+```bash
+.venv/bin/python -m pytest tests/test_seasonal_isolation.py tests/test_seasonal_models.py
+```

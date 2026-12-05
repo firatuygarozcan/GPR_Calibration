@@ -335,7 +335,8 @@ the test-day feature distributions, out-of-range fractions, the time-of-day z² 
 and the error-structure shares. The selected penalty (λ_shared = 0.1) was also an artefact of the grid's
 upper bound. The full account, robustness checks on the five days and their consequences are in
 `docs/heteroscedasticity_protocol_deviation.md`. The corrected four-season experiment is described in
-`docs/seasonal_heteroscedasticity_protocol.md`. The results of this report are unchanged and remain those of
+`docs/seasonal_heteroscedasticity_protocol.md`, and its results in
+`docs/seasonal_heteroscedasticity_report.md`. The results of this report are unchanged and remain those of
 the original protocol.
 
 ## 8. Implementation changes
