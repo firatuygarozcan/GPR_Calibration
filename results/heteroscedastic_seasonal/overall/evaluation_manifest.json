@@ -1,0 +1,45 @@
+{
+  "experiment": "heteroscedastic_seasonal",
+  "phase": "evaluation",
+  "package_version": "0.1.0",
+  "git": {
+    "git_commit": "c2fea0052be35bd7ae48052d6c30850528f14793",
+    "git_dirty": false,
+    "git_branch": "experiment/seasonal-heteroscedasticity"
+  },
+  "packages": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  },
+  "protocol_hash": "49d87cf3a08e49073333759094b3450b45ed2c4c28d6bff6650fa8d66e974051",
+  "freeze": {
+    "verified": true,
+    "seasons": [
+      "winter",
+      "spring",
+      "summer",
+      "autumn"
+    ],
+    "freeze_commit": "c6f4a9a1bc7780af50fc400be88ba87c52d58582",
+    "freeze_record_sha256": "6cc1310b3aa337c2ae5110c015049bf623e94a58c8fddd1803575f9e27c77ec0"
+  },
+  "seasons": [
+    "winter",
+    "spring",
+    "summer",
+    "autumn"
+  ],
+  "runtime_seconds": 545.8,
+  "winter_comparison_available": true,
+  "note": "Single pre-registered evaluation run; no model, parameter or rule was changed after it."
+}

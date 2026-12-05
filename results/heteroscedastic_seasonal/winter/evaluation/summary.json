@@ -1,0 +1,192 @@
+{
+  "season": "winter",
+  "dataset": "test",
+  "n_days": 61,
+  "n_timesteps": 5856,
+  "n_buses": 43,
+  "days": [
+    2,
+    3,
+    5,
+    6,
+    8,
+    9,
+    11,
+    12,
+    14,
+    15,
+    16,
+    18,
+    19,
+    21,
+    22,
+    24,
+    25,
+    27,
+    28,
+    30,
+    31,
+    33,
+    34,
+    36,
+    37,
+    39,
+    40,
+    42,
+    43,
+    45,
+    46,
+    47,
+    49,
+    50,
+    52,
+    53,
+    55,
+    56,
+    58,
+    59,
+    336,
+    337,
+    339,
+    340,
+    342,
+    343,
+    345,
+    346,
+    348,
+    349,
+    351,
+    352,
+    353,
+    355,
+    356,
+    358,
+    359,
+    361,
+    362,
+    364,
+    365
+  ],
+  "checks": {
+    "mean_identical_across_configurations": true,
+    "A_residual_variance_equals_w0": true,
+    "D2_mean_variance_matches_A": true,
+    "all_variances_positive": true
+  },
+  "kappa_D2": 0.9734540179827752,
+  "feature_clipped_fraction": {
+    "B_heteroscedastic": {
+      "v_mean": 0.009050546448087431
+    },
+    "C_constant_refit": {},
+    "D1_cv_best": {
+      "p_sum": 0.01639344262295082,
+      "v_mean": 0.009050546448087431,
+      "p_min": 0.01758879781420765,
+      "log_v_lat": 0.006997394840513407
+    }
+  },
+  "selected": {
+    "B_heteroscedastic": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+    "C_constant_refit": "constant|features=none|lam_int=0",
+    "D1_cv_best": "partial|features=p_sum+v_mean+p_min+log_v_lat|lam_int=inf|lam_shared=1e-05|lam_dev=0.001"
+  },
+  "primary": {
+    "season": "winter",
+    "configuration_a": "B_heteroscedastic",
+    "configuration_b": "A_homoscedastic",
+    "scope": "all_predicted_buses",
+    "score": "nlpd",
+    "n_days": 61,
+    "mean_difference": -0.0228136747921181,
+    "hac_se": 0.006958888312453285,
+    "hac_lag": 3,
+    "iid_se": 0.006557946419287204,
+    "t_statistic": -3.2783504732058804,
+    "p_value": 0.001739890619412585,
+    "ci95_low": -0.03768912796579642,
+    "ci95_high": -0.009994402589545362,
+    "block_length": 4,
+    "lag1_autocorrelation": 0.11784884580785127,
+    "effective_n_days": 48.13819024595635,
+    "days_negative": 48,
+    "days_positive": 13
+  },
+  "input_dependence": {
+    "spearman_rho_ratio_vs_z2_A_rows": 0.15518256953442278,
+    "spearman_rho_daily_mean_ratio_vs_daily_mean_z2_A": 0.2178741406663141,
+    "log_log_slope_decile_z2_A_on_predicted_ratio": 1.4153050313163202
+  },
+  "representative_days": {
+    "highest_mean_load": 28,
+    "highest_mean_pv": 37,
+    "lowest_min_voltage": 21,
+    "median_B_minus_A_nlpd": 340,
+    "best_B_minus_A_nlpd": 345,
+    "worst_B_minus_A_nlpd": 39,
+    "most_reverse_flow_steps": 37
+  },
+  "reverse_flow_steps_trafo": 86,
+  "reverse_flow_steps_aggregated": 89,
+  "gp_reproduction": {
+    "season": "winter",
+    "checks": {
+      "training_inputs_sha256": true,
+      "training_targets_sha256": true,
+      "input_columns": true,
+      "hyperparameters": true,
+      "w0_physical": true,
+      "development_mean_sha256": true,
+      "development_v_lat_sha256": true
+    },
+    "kernel": "ScaleKernel(c=11.6101) * RBFKernel(l=37.1321) + per-output learned noise w_i in [0.0199866, 0.0476158] (median 0.0241536, 43 outputs) (+ train jitter alpha=1.0e-10)"
+  },
+  "zero_injection_test_check": {
+    "n_timesteps": 5856,
+    "per_bus": [
+      {
+        "bus": 2,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 5856,
+        "max_abs_ybus_injection_p_mw": 2.95420495101284e-10,
+        "max_abs_ybus_injection_q_mvar": 5.503196980284765e-10
+      },
+      {
+        "bus": 15,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 5856,
+        "max_abs_ybus_injection_p_mw": 1.0949359038483772e-09,
+        "max_abs_ybus_injection_q_mvar": 5.794380904728431e-09
+      },
+      {
+        "bus": 18,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 5856,
+        "max_abs_ybus_injection_p_mw": 1.846356993685676e-10,
+        "max_abs_ybus_injection_q_mvar": 2.582039970865765e-10
+      },
+      {
+        "bus": 38,
+        "max_abs_res_bus_p_mw": 0.0,
+        "max_abs_res_bus_q_mvar": 0.0,
+        "n_timesteps": 5856,
+        "max_abs_ybus_injection_p_mw": 2.71070662480484e-10,
+        "max_abs_ybus_injection_q_mvar": 4.040694446008999e-10
+      }
+    ],
+    "buses_with_identically_zero_pq_in_powerflow": [
+      2,
+      15,
+      18,
+      38
+    ],
+    "non_zi_buses_with_some_instantaneous_zero_pq": {},
+    "min_abs_p_over_non_zi_non_reference_buses": null,
+    "ybus_tolerance_mva": 1e-06,
+    "passed": true
+  },
+  "decomposition_max_relative_deviation": 5.73725024974269e-16
+}

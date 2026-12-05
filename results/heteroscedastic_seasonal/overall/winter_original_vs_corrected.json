@@ -1,0 +1,10 @@
+{
+  "consistency_of_shared_arrays": {
+    "max_abs_y_true_difference": 2.2527135712380186e-09,
+    "max_abs_mean_difference": 1.185472831011225e-09,
+    "max_rel_v_lat_difference": 2.1814915749736474e-07,
+    "max_rel_w_A_difference": 6.021255232890257e-10
+  },
+  "multiplier_correlation_original_vs_corrected_B": 0.9999999999999997,
+  "note": "The winter test days were inspected during the original experiment; both rows are re-analyses of previously inspected data."
+}
