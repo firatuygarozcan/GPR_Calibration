@@ -1,0 +1,32 @@
+{
+  "experiment": "heteroscedastic_seasonal",
+  "phase": "development",
+  "season": "winter",
+  "package_version": "0.1.0",
+  "git": {
+    "git_commit": "fc3d808f8e3754906dc63fbaa2c87d18d182424f",
+    "git_dirty": true,
+    "git_branch": "experiment/seasonal-heteroscedasticity"
+  },
+  "packages": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  },
+  "protocol_hash": "49d87cf3a08e49073333759094b3450b45ed2c4c28d6bff6650fa8d66e974051",
+  "runtime_seconds": 2126.4,
+  "data_roles_read": [
+    "train",
+    "variance_model"
+  ],
+  "test_data_read": false
+}

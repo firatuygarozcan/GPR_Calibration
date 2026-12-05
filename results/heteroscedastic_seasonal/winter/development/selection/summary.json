@@ -1,0 +1,23 @@
+{
+  "stage_a_lam_int_star": "inf",
+  "n_penalty_path_fits": 3024,
+  "n_classes": 378,
+  "n_within_one_se": 270,
+  "B_label": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+  "D1_label": "partial|features=p_sum+v_mean+p_min+log_v_lat|lam_int=inf|lam_shared=1e-05|lam_dev=0.001",
+  "C_label": "constant|features=none|lam_int=0",
+  "B_cv_nlpd": -6.589381871547753,
+  "D1_cv_nlpd": -6.591986033871213,
+  "B_penalty_at_path_boundary": false,
+  "verdict": {
+    "matched_constant_label": "constant|features=none|lam_int=inf",
+    "cv_nlpd_diff_B_minus_matched_constant": -0.014221370660710697,
+    "se": 0.01006782054084343,
+    "days_B_better": 4,
+    "cv_crps_diff_B_minus_matched_constant": -6.126850697516895e-07,
+    "crps_se": 3.065008078376673e-07,
+    "crps_days_B_better": 4,
+    "heteroscedasticity_supported": true,
+    "rule": "supported if mean paired LODO NLPD difference < -1 SE"
+  }
+}

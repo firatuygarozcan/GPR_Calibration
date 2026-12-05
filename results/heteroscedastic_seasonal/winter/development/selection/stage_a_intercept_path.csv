@@ -1,0 +1,8 @@
+features,structure,lam_int,lam_shared,lam_dev,clip,intercept_mode,label,treatment,path_role,cv_nlpd,cv_crps,cv_z_rms,all_folds_converged,max_intercepts_at_bound,max_clipped_fraction,selected
+[],constant,0.0,0.0,0.0,True,direct,constant|features=none|lam_int=0,stage_a,intercept_path,-6.566250073838651,0.00019617983197686063,1.0064966754310796,True,0,0.0,False
+[],constant,0.0001,0.0,0.0,True,anchored,constant|features=none|lam_int=0.0001,stage_a,intercept_path,-6.566255858128015,0.00019617951415384466,1.0064899493793533,True,0,0.0,False
+[],constant,0.001,0.0,0.0,True,anchored,constant|features=none|lam_int=0.001,stage_a,intercept_path,-6.566307606096345,0.00019617667178557929,1.0064297027148648,True,0,0.0,False
+[],constant,0.01,0.0,0.0,True,anchored,constant|features=none|lam_int=0.01,stage_a,intercept_path,-6.566796011558109,0.0001961499274252234,1.0058546694383383,True,0,0.0,False
+[],constant,0.1,0.0,0.0,True,anchored,constant|features=none|lam_int=0.1,stage_a,intercept_path,-6.569841700163347,0.00019598549245414707,1.002043825418443,True,0,0.0,False
+[],constant,1.0,0.0,0.0,True,anchored,constant|features=none|lam_int=1,stage_a,intercept_path,-6.574106028588602,0.0001957531163498378,0.9968028806724936,True,0,0.0,False
+[],constant,inf,0.0,0.0,True,anchored_fixed_level,constant|features=none|lam_int=inf,stage_a,intercept_path,-6.575160500887042,0.00019569065591153062,0.9961111940420718,True,0,0.0,True

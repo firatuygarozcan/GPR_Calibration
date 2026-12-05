@@ -32,6 +32,8 @@ CODE_FILES = (
     "heteroscedastic/seasonal/development.py",
     "heteroscedastic/seasonal/data.py",
     "heteroscedastic/seasonal/isolation.py",
+    "heteroscedastic/seasonal/frozen.py",
+    "heteroscedastic/seasonal/freeze.py",
     "heteroscedastic/variance_model.py",
     "heteroscedastic/zero_injection.py",
     "heteroscedastic/gp_stage.py",
@@ -66,6 +68,16 @@ def _tracked_and_clean(path):
     if _git("diff", "--quiet", "HEAD", "--", rel, check=False).returncode != 0:
         raise FreezeError(f"{rel} differs from the committed version.")
     return rel
+
+
+def evaluation_pathspecs(results_root=None):
+    """Git pathspecs of every evaluation output (files inside ``<season>/evaluation/`` and ``overall/``).
+
+    A glob pathspec must match the whole file path: ``.../*/evaluation`` alone matches no file inside the
+    directory, hence the trailing ``/*`` (``*`` also matches ``/`` in git's default glob mode).
+    """
+    base = _relative(paths.results_root() if results_root is None else results_root)
+    return (f"{base}/*/evaluation/*", f"{base}/overall/*")
 
 
 def frozen_files():
@@ -125,8 +137,7 @@ def verify_freeze():
     if _git("merge-base", "--is-ancestor", freeze_commit, "HEAD", check=False).returncode != 0:
         raise FreezeError("The freeze commit is not an ancestor of HEAD.")
     # no evaluation result may have been committed before (or together with) the freeze
-    evaluation_glob = f"{_relative(paths.results_root())}/*/evaluation"
-    added = _git("log", "--diff-filter=A", "--format=%H", "--", evaluation_glob).stdout.split()
+    added = _git("log", "--diff-filter=A", "--format=%H", "--", *evaluation_pathspecs()).stdout.split()
     early = [c for c in added if c == freeze_commit or
              _git("merge-base", "--is-ancestor", c, freeze_commit, check=False).returncode == 0]
     if early:

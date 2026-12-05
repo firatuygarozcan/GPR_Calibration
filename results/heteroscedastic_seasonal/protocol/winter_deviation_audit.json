@@ -1,0 +1,78 @@
+{
+  "source": "winter development artifacts of the corrected experiment (variance-model days only)",
+  "stage_a_selected_lam_int": "inf",
+  "grids": [
+    {
+      "grid": "G0 original grid (10 hand-chosen sets)",
+      "n_specs": 220,
+      "cv_best_D1": "independent|features=v_mean|lam_int=inf|lam_dev=0.1",
+      "selected_B": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+      "n_within_one_se": 38,
+      "best_cv_nlpd": -6.591882061108246,
+      "seconds": 140.7
+    },
+    {
+      "grid": "G1 the 6 single features",
+      "n_specs": 132,
+      "cv_best_D1": "independent|features=v_mean|lam_int=inf|lam_dev=0.1",
+      "selected_B": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+      "n_within_one_se": 21,
+      "best_cv_nlpd": -6.591882061108246,
+      "seconds": 53.8
+    },
+    {
+      "grid": "G2 all 31 subsets of the 5 operating features",
+      "n_specs": 682,
+      "cv_best_D1": "independent|features=v_mean|lam_int=inf|lam_dev=0.1",
+      "selected_B": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+      "n_within_one_se": 133,
+      "best_cv_nlpd": -6.591882061108246,
+      "seconds": 310.5
+    },
+    {
+      "grid": "G3 all 63 subsets of the 6 features",
+      "n_specs": 1386,
+      "cv_best_D1": "partial|features=p_sum+v_mean+p_min+log_v_lat|lam_int=inf|lam_shared=0.001|lam_dev=0.001",
+      "selected_B": "shared|features=v_mean|lam_int=inf|lam_shared=0.1",
+      "n_within_one_se": 351,
+      "best_cv_nlpd": -6.591980788896552,
+      "seconds": 575.4
+    },
+    {
+      "grid": "G4 = G3 with slope grids widened to 1e-5..1",
+      "n_specs": 2520,
+      "cv_best_D1": "partial|features=p_sum+v_mean+p_min+log_v_lat|lam_int=inf|lam_shared=0.001|lam_dev=0.001",
+      "selected_B": "shared|features=v_mean|lam_int=inf|lam_shared=1",
+      "n_within_one_se": 822,
+      "best_cv_nlpd": -6.591980788896552,
+      "seconds": 3741.5
+    }
+  ],
+  "penalty_path_shared_v_mean_anchored": [
+    {
+      "lam_shared": 0.001,
+      "gamma": -0.3439879230350536,
+      "cv_nlpd": -6.586542227691062
+    },
+    {
+      "lam_shared": 0.01,
+      "gamma": -0.3287971832959885,
+      "cv_nlpd": -6.587286081259282
+    },
+    {
+      "lam_shared": 0.1,
+      "gamma": -0.22870359057571127,
+      "cv_nlpd": -6.589381871547753
+    },
+    {
+      "lam_shared": 1.0,
+      "gamma": -0.057392616930627506,
+      "cv_nlpd": -6.581372404553294
+    },
+    {
+      "lam_shared": 10.0,
+      "gamma": -0.0067888524359679915,
+      "cv_nlpd": -6.5759965450662206
+    }
+  ]
+}

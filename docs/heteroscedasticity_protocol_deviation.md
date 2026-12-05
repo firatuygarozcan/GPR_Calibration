@@ -103,9 +103,12 @@ Findings:
   error rests on 5 paired day differences and is itself very uncertain (Chen & Yang 2021).
 
 The G0–G4 numbers above were produced in the audit with the original GP-stage arrays.
-`scripts/audit_winter_protocol_deviation.py` reproduces them from the corrected experiment's winter
+`scripts/audit_winter_protocol_deviation.py` re-runs them from the corrected experiment's winter
 development artifacts, which contain no test data. Its output is
-`results/heteroscedastic_seasonal/protocol/winter_deviation_audit.json`.
+`results/heteroscedastic_seasonal/protocol/winter_deviation_audit.json`. It reproduces every entry of both
+tables exactly: classes, selected labels, one-SE counts (38, 21, 133, 351, 822), slopes and CV NLPD values.
+The match shows that the corrected experiment's winter development arrays reproduce the original
+variance-model-day arrays at least to the precision shown.
 
 ## 5. Assessment
 
