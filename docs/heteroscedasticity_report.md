@@ -330,6 +330,14 @@ and chose v_mean by its own criterion. Still, the grid was coded after that outp
 influence on the design of the candidate set cannot be excluded with certainty. No specification, penalty or
 rule was changed after the test evaluation.
 
+**Correction (added later).** The note above is incomplete. Besides the quintile table, the script printed
+the test-day feature distributions, out-of-range fractions, the time-of-day z² pattern, the daily z² range
+and the error-structure shares. The selected penalty (λ_shared = 0.1) was also an artefact of the grid's
+upper bound. The full account, robustness checks on the five days and their consequences are in
+`docs/heteroscedasticity_protocol_deviation.md`. The corrected four-season experiment is described in
+`docs/seasonal_heteroscedasticity_protocol.md`. The results of this report are unchanged and remain those of
+the original protocol.
+
 ## 8. Implementation changes
 
 All new code is in the separate package `src/gpr_calibration/heteroscedastic/`. No existing module, result
