@@ -1,0 +1,12 @@
+{
+  "train_x_bit_identical": true,
+  "train_y_bit_identical": true,
+  "scaler_mean_identical": true,
+  "scaler_scale_identical": true,
+  "y_train_mean_identical": true,
+  "y_train_std_identical": true,
+  "input_columns_identical": true,
+  "target_columns_identical": true,
+  "alpha_identical": true,
+  "l18_checkpoint_reload_identical_theta": true
+}

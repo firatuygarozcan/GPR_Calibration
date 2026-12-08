@@ -1,0 +1,3 @@
+model,constant_value,length_scale,noise_level,log_marginal_likelihood,dlml_dlog_constant_value,dlml_dlog_length_scale,dlml_dlog_noise_level,length_scale_at_lower,length_scale_at_upper,constant_value_at_lower,constant_value_at_upper,noise_level_at_lower,noise_level_at_upper
+B,8.786280378955807,35.899788379297604,0.030251093937594713,15037.816637655196,0.004191431269772549,-0.012923300874486126,-0.013874216694031705,False,False,False,False,False,False
+L18,1.7960414372018858,17.999999999999996,0.02888943805355668,14514.347843212716,-3.405722463789017e-06,1855.1967519190252,5.20810501489278e-06,False,True,False,False,False,False
