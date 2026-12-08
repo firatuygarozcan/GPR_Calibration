@@ -1,0 +1,54 @@
+{
+  "checkpoint_per_output_hash_matches_frozen_record": true,
+  "checkpoint_shared_hash_matches_frozen_record": true,
+  "frozen_record_hash_matches_manifest": true,
+  "zero_injection_module_verbatim": true,
+  "split_identical": true,
+  "zero_injection_buses": [
+    2,
+    15,
+    18,
+    38
+  ],
+  "zero_injection_powerflow_check": true,
+  "sensor_placement_identical": true,
+  "bus_order_identical": true,
+  "checkpoint_targets_match_bus_order": true,
+  "input_columns_identical": true,
+  "a_training_rows_are_rebuilt_rows": true,
+  "a_training_targets_are_rebuilt_targets": true,
+  "training_known_zero_inputs_exactly_zero": true,
+  "calibration_known_zero_inputs_exactly_zero": true,
+  "test_known_zero_inputs_exactly_zero": true,
+  "calibration_targets_bit_identical": true,
+  "calibration_row_order_identical": true,
+  "calibration_predictions_reproduced": {
+    "max_abs_mean_diff_pu": 0.0,
+    "max_rel_var_diff": 0.0,
+    "max_rel_latent_var_diff": 0.0,
+    "bit_identical": true
+  },
+  "test_targets_bit_identical": true,
+  "test_row_order_identical": true,
+  "test_predictions_reproduced": {
+    "max_abs_mean_diff_pu": 0.0,
+    "max_rel_var_diff": 0.0,
+    "max_rel_latent_var_diff": 0.0,
+    "bit_identical": true
+  },
+  "representative_days": {
+    "min_load": 37,
+    "median_load": 345,
+    "max_load": 12
+  },
+  "representative_calibration_days": {
+    "min_load": 38,
+    "median_load": 1,
+    "max_load": 357
+  },
+  "representative_buses": {
+    "unmeasured_largest_dev_rmse": 39,
+    "unmeasured_smallest_dev_rmse": 29,
+    "measured_largest_dev_rmse": 40
+  }
+}

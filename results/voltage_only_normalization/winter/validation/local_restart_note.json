@@ -1,0 +1,13 @@
+{
+  "status": "supplementary validation, not pre-specified (deviation 1 of REPORT.md)",
+  "reason": "the pre-specified shared-stage restarts (start l = 0.1 and 10) stalled in a region where the RBF correlations between training rows vanish and dLML/dlog l = 0, so they could not test for alternative optima",
+  "decided": "after the training stage, before any prediction of B-E on calibration or test days",
+  "factors": [
+    0.25,
+    0.5,
+    2.0,
+    4.0
+  ],
+  "all_returned_to_optimum": true,
+  "any_flagged_local_optimum": false
+}

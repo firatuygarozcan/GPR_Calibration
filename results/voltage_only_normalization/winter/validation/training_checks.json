@@ -1,0 +1,154 @@
+{
+  "B": {
+    "scaling": {
+      "input_scaling": "standardize",
+      "output_scaling": "standardize",
+      "input_columns": true,
+      "target_columns": true,
+      "inputs_bit_identical_to_standard_scaler": true,
+      "targets_bit_identical_to_per_output_normalization": true,
+      "shared_and_per_output_same_inputs": true,
+      "shared_and_per_output_same_targets": true,
+      "shared_and_per_output_same_scalers": true,
+      "kernel_spec_internal_default": true,
+      "alpha_internal": 1e-10,
+      "passed": true
+    },
+    "literal_pu_equivalence": {
+      "kernel_max_abs_diff_over_c": 3.4294460171406925e-15,
+      "lml_pu_literal": 371882.48535245436,
+      "lml_pu_from_internal": 371882.48535244155,
+      "lml_rel_diff": 3.4434763414110745e-14,
+      "prediction_rows": 96,
+      "mean_max_abs_diff_pu": 8.659739592076221e-15,
+      "variance_max_rel_diff": 1.3338377537210265e-13,
+      "passed": true,
+      "translation_max_abs_diff": 3.3306690738754696e-15
+    },
+    "checkpoint_reload": {
+      "theta_identical": true,
+      "predictions_bit_identical": true,
+      "scaler_scale_identical": true,
+      "y_train_std_identical": true,
+      "passed": true
+    },
+    "jitter_negligible": true
+  },
+  "C": {
+    "scaling": {
+      "input_scaling": "raw",
+      "output_scaling": "standardize",
+      "input_columns": true,
+      "target_columns": true,
+      "S_x": 0.0028152999993744697,
+      "S_x_matches_diagnostics_rel": 0.0,
+      "inputs_equal_centred_over_S_x_max_abs": 0.0,
+      "inputs_raw_ok": true,
+      "targets_bit_identical_to_per_output_normalization": true,
+      "shared_and_per_output_same_inputs": true,
+      "shared_and_per_output_same_targets": true,
+      "shared_and_per_output_same_scalers": true,
+      "kernel_spec_internal_default": true,
+      "alpha_internal": 1e-10,
+      "passed": true
+    },
+    "literal_pu_equivalence": {
+      "kernel_max_abs_diff_over_c": 3.0060331815597333e-15,
+      "lml_pu_literal": 372057.30847146537,
+      "lml_pu_from_internal": 372057.30847146065,
+      "lml_rel_diff": 1.2672296516257036e-14,
+      "prediction_rows": 96,
+      "mean_max_abs_diff_pu": 8.659739592076221e-15,
+      "variance_max_rel_diff": 1.1458479204220264e-13,
+      "passed": true,
+      "translation_max_abs_diff": 2.9976021664879227e-15
+    },
+    "checkpoint_reload": {
+      "theta_identical": true,
+      "predictions_bit_identical": true,
+      "scaler_scale_identical": true,
+      "y_train_std_identical": true,
+      "passed": true
+    },
+    "jitter_negligible": true
+  },
+  "D": {
+    "scaling": {
+      "input_scaling": "standardize",
+      "output_scaling": "center",
+      "input_columns": true,
+      "target_columns": true,
+      "inputs_bit_identical_to_standard_scaler": true,
+      "S_y": 0.0021178907431496047,
+      "S_y_matches_diagnostics_rel": 0.0,
+      "targets_equal_centred_over_S_y_max_abs": 0.0,
+      "targets_centred_ok": true,
+      "shared_and_per_output_same_inputs": true,
+      "shared_and_per_output_same_targets": true,
+      "shared_and_per_output_same_scalers": true,
+      "kernel_spec_internal_default": true,
+      "alpha_internal": 1e-10,
+      "passed": true
+    },
+    "literal_pu_equivalence": {
+      "kernel_max_abs_diff_over_c": 2.9228617473080816e-15,
+      "lml_pu_literal": 371769.22402865277,
+      "lml_pu_from_internal": 371769.2240286374,
+      "lml_rel_diff": 4.133430496111127e-14,
+      "prediction_rows": 96,
+      "mean_max_abs_diff_pu": 1.2212453270876722e-14,
+      "variance_max_rel_diff": 6.719087030564185e-13,
+      "passed": true,
+      "translation_max_abs_diff": 2.886579864025407e-15
+    },
+    "checkpoint_reload": {
+      "theta_identical": true,
+      "predictions_bit_identical": true,
+      "scaler_scale_identical": true,
+      "y_train_std_identical": true,
+      "passed": true
+    },
+    "jitter_negligible": true
+  },
+  "E": {
+    "scaling": {
+      "input_scaling": "raw",
+      "output_scaling": "center",
+      "input_columns": true,
+      "target_columns": true,
+      "S_x": 0.0028152999993744697,
+      "S_x_matches_diagnostics_rel": 0.0,
+      "inputs_equal_centred_over_S_x_max_abs": 0.0,
+      "inputs_raw_ok": true,
+      "S_y": 0.0021178907431496047,
+      "S_y_matches_diagnostics_rel": 0.0,
+      "targets_equal_centred_over_S_y_max_abs": 0.0,
+      "targets_centred_ok": true,
+      "shared_and_per_output_same_inputs": true,
+      "shared_and_per_output_same_targets": true,
+      "shared_and_per_output_same_scalers": true,
+      "kernel_spec_internal_default": true,
+      "alpha_internal": 1e-10,
+      "passed": true
+    },
+    "literal_pu_equivalence": {
+      "kernel_max_abs_diff_over_c": 2.716168230850318e-15,
+      "lml_pu_literal": 371953.83164557506,
+      "lml_pu_from_internal": 371953.8316455578,
+      "lml_rel_diff": 4.647801372234173e-14,
+      "prediction_rows": 96,
+      "mean_max_abs_diff_pu": 1.0658141036401503e-14,
+      "variance_max_rel_diff": 5.484783436809088e-13,
+      "passed": true,
+      "translation_max_abs_diff": 2.7755575615628914e-15
+    },
+    "checkpoint_reload": {
+      "theta_identical": true,
+      "predictions_bit_identical": true,
+      "scaler_scale_identical": true,
+      "y_train_std_identical": true,
+      "passed": true
+    },
+    "jitter_negligible": true
+  }
+}
