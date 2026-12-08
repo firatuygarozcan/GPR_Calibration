@@ -144,3 +144,24 @@ def test_evaluation_outputs_are_consistent():
     with open(OUT / "validation" / "evaluation_checks.json", encoding="utf-8") as file:
         checks = json.load(file)
     assert all(v is not False for v in checks.values())
+
+
+def test_report_table_escapes_pipes():
+    from gpr_calibration.lengthscale_bound.report import _table
+
+    text = _table(["quantity", "value"], [["|log RMS z|", 1]])
+    assert text.splitlines()[2] == "| \\|log RMS z\\| | 1 |"
+
+
+@evaluated
+def test_report_criteria_follow_the_protocol_rules():
+    from gpr_calibration.lengthscale_bound.report import Results, criteria
+
+    results = Results(OUT)
+    for day_set in ("calibration", "test"):
+        crit = criteria(results, day_set)
+        boot = pd.read_csv(OUT / "metrics" / f"{day_set}_days" / "bootstrap_differences.csv")
+        boot = boot[boot["scope"] == "all_buses"].set_index("metric")
+        assert crit["a"] == (boot.loc["relative_rmse_change", "ci95_high"] <= 0.02)
+        assert crit["b"] == all(boot.loc[m, "ci95_low"] <= 0 for m in ("nlpd", "crps", "abs_log_rms_z"))
+        assert crit["conclusion"] == (crit["a"] and crit["b"] and crit["c"])
