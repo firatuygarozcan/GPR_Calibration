@@ -1,0 +1,13 @@
+{
+  "description": "pooled RMS z of 15 days drawn without replacement from the 61 test days (equal day size)",
+  "seed": 20261209,
+  "draws": 20000,
+  "calibration_days_pooled_rms_z": 0.9828346043194212,
+  "test_days_pooled_rms_z": 1.076297621825492,
+  "draws_percentiles_2_5_50_97_5": [
+    0.9681040462331489,
+    1.072936227165524,
+    1.1871769090173443
+  ],
+  "share_of_draws_at_or_below_calibration": 0.05115
+}

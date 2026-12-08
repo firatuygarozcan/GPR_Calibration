@@ -1,0 +1,11 @@
+{
+  "nu_greater_than_2": true,
+  "G_sd_finite_positive": true,
+  "G_scores_finite": true,
+  "G_c_sd_finite_positive": true,
+  "G_c_scores_finite": true,
+  "T_sd_finite_positive": true,
+  "T_scores_finite": true,
+  "means_rmse_mae_identical": true,
+  "G_reproduces_source_model_B_metrics": true
+}

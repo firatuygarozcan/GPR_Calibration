@@ -1,0 +1,11 @@
+{
+  "sd_factor": {
+    "G": 1.0,
+    "G_c": 0.9828346043194212,
+    "T": 0.9773390201024662
+  },
+  "spearman_sd_abs_error_bus_median": 0.05018529016590181,
+  "spearman_sd_abs_error_bus_min": 0.03191338737098612,
+  "spearman_sd_abs_error_bus_max": 0.17724899150423934,
+  "identical_for_all_models": true
+}

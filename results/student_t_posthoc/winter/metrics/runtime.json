@@ -1,0 +1,10 @@
+{
+  "test_evaluation_seconds_total": 1.081834855000011,
+  "bootstrap_seconds": 0.06743559299991375,
+  "bootstrap_replicates": 2000,
+  "bootstrap_seed": 20261208,
+  "calibration_artifact_verification": 10.215485923000074,
+  "calibration_final_fit": 0.008027995000020383,
+  "calibration_cross_validation_15_folds": 0.1315087229999108,
+  "hardware_note": "4-vCPU cloud container, CPU only, float64"
+}

@@ -1,0 +1,7 @@
+subset,comparison,T_better_nlpd,n_units,T_better_crps_e4,T_better_mace
+all,T vs G,43,43,30,24
+all,T vs G_c,43,43,30,23
+unmeasured,T vs G,30,30,22,19
+unmeasured,T vs G_c,30,30,22,18
+measured,T vs G,13,13,8,5
+measured,T vs G_c,13,13,8,5

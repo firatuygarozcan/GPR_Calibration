@@ -1,0 +1,78 @@
+{
+  "experiment": "student_t_posthoc",
+  "season": "winter",
+  "models": {
+    "G": "G: Gaussian GPR (original)",
+    "G_c": "G_c: Gaussian, global scale",
+    "T": "T: Student-t"
+  },
+  "parameters": {
+    "G_c": {
+      "c": 0.9828346043194212
+    },
+    "T": {
+      "nu": 7.297934316481056,
+      "k": 0.8327191417818277,
+      "predictive_sd_multiplier": 0.9773390201024662
+    }
+  },
+  "frozen_parameters_sha256": "7da7472629114e6f952dec318cc519f6733cb29e9e07d9ea7d7c7e9bcd2c7e7d",
+  "representative_days": {
+    "min_load": 37,
+    "median_load": 345,
+    "max_load": 12
+  },
+  "representative_buses": {
+    "unmeasured, largest dev. RMSE": 39,
+    "unmeasured, smallest dev. RMSE": 29,
+    "measured, largest dev. RMSE": 40
+  },
+  "test_evaluated_utc": "2026-12-08T16:13:08+00:00",
+  "git": {
+    "git_commit": "9d836b5b13d28c1833039dcf122bff735532e068",
+    "git_dirty": false,
+    "git_branch": "experiment/student-t-posthoc"
+  },
+  "files": [
+    "REPORT.md",
+    "figures/bus_calibration.png",
+    "figures/calibration_stage.png",
+    "figures/daily_calibration.png",
+    "figures/pit.png",
+    "figures/reliability.png",
+    "figures/representative_day_max_load.png",
+    "figures/representative_day_median_load.png",
+    "figures/representative_day_min_load.png",
+    "figures/tails.png",
+    "frozen_parameters.json",
+    "inputs/model_b_calibration.npz",
+    "inputs/model_b_test.npz",
+    "inputs/provenance.json",
+    "inputs/source_frozen_record.json",
+    "inputs/source_pooled_metrics.csv",
+    "inputs/test_day_load_statistic.csv",
+    "inputs/voltage_gp1_15days_per_output.pth",
+    "metrics/calibration_cv_folds.csv",
+    "metrics/calibration_nu_profile.csv",
+    "metrics/calibration_pooled.csv",
+    "metrics/posthoc_daily_rms_z.csv",
+    "metrics/posthoc_nlpd_contribution_by_abs_z.csv",
+    "metrics/posthoc_scale_sampling.json",
+    "metrics/posthoc_standardized_residual_moments_by_day_set.csv",
+    "metrics/runtime.json",
+    "metrics/test_bootstrap_differences.csv",
+    "metrics/test_bus.csv",
+    "metrics/test_bus_wins.csv",
+    "metrics/test_daily.csv",
+    "metrics/test_daily_wins.csv",
+    "metrics/test_pit.csv",
+    "metrics/test_pooled.csv",
+    "metrics/test_ranking_check.json",
+    "metrics/test_reliability.csv",
+    "metrics/test_standardized_residual_moments.csv",
+    "metrics/test_tail_exceedance.csv",
+    "validation/artifact_checks.json",
+    "validation/source_model_b_consistency.csv",
+    "validation/test_checks.json"
+  ]
+}
