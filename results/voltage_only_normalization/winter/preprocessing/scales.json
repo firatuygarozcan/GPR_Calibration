@@ -1,0 +1,87 @@
+{
+  "n_training_rows": 1440,
+  "training_days": [
+    4,
+    10,
+    17,
+    23,
+    29,
+    35,
+    41,
+    48,
+    54,
+    60,
+    341,
+    347,
+    354,
+    360,
+    366
+  ],
+  "voltage_input_columns": [
+    "bus_2_vm_pu",
+    "bus_3_vm_pu",
+    "bus_8_vm_pu",
+    "bus_15_vm_pu",
+    "bus_22_vm_pu",
+    "bus_25_vm_pu",
+    "bus_27_vm_pu",
+    "bus_31_vm_pu",
+    "bus_32_vm_pu",
+    "bus_35_vm_pu",
+    "bus_40_vm_pu",
+    "bus_41_vm_pu",
+    "bus_42_vm_pu"
+  ],
+  "n_voltage_inputs": 13,
+  "S_x_pu": 0.0028152999993744697,
+  "S_x_definition": "sqrt(mean_d s_d^2), s_d = population SD of noisy |V| input d (training rows)",
+  "s_x_min_pu": 0.002130992209840149,
+  "s_x_max_pu": 0.003882489934720069,
+  "s_x_max_over_min": 1.8219165310845054,
+  "S_y_pu": 0.0021178907431496047,
+  "S_y_definition": "sqrt(mean_i s_i^2), s_i = population SD of clean |V| target i (training rows)",
+  "s_y_min_pu": 0.001218912109414038,
+  "s_y_max_pu": 0.00350525312143857,
+  "s_y_max_over_min": 2.875722617214488,
+  "raw_input_start_and_bounds_pu": {
+    "length_scale_start": 0.0028152999993744697,
+    "length_scale_bounds": [
+      2.81529999937447e-05,
+      2.81529999937447
+    ]
+  },
+  "centred_output_start_and_bounds_pu2": {
+    "constant_value_start": 4.485461199918784e-06,
+    "constant_value_bounds": [
+      4.485461199918784e-09,
+      0.004485461199918784
+    ],
+    "noise_level_start": 4.485461199918784e-09,
+    "noise_level_bounds": [
+      4.485461199918784e-14,
+      4.485461199918784e-06
+    ],
+    "alpha": 4.4854611999187845e-16
+  },
+  "rms_pairwise_distance_ratio_raw_over_standardized_expected": 0.0028152999993744697,
+  "seconds": 0.34388924200004567,
+  "git": {
+    "git_commit": "4cc273c4570c22160f8f8f5fed08e162805cd492",
+    "git_dirty": true,
+    "git_branch": "experiment/voltage-only-normalization"
+  },
+  "package_versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  }
+}
