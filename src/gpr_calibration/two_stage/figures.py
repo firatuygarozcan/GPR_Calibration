@@ -12,6 +12,7 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import ticker  # noqa: E402
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
@@ -21,6 +22,19 @@ COLORS = {MODEL_A: "#257de0", MODEL_B: "#f47230", MODEL_C: "#00b894"}
 LABELS = {MODEL_A: "A: GP 30 d, GPR σ", MODEL_B: "B: GP1 15 d, GPR σ", MODEL_C: "C: GP1 15 d, GP2 σ"}
 INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
 SCOPE_TITLES = {"all_buses": "All 43 buses", "unmeasured": "30 unmeasured buses", "measured": "13 measured buses"}
+
+
+def _log_axes(ax, x=True, y=True):
+    """Log scale with ticks at 1, 2, 5 x 10^k only (labels like 2e-4), so tick labels do not collide."""
+    fmt = ticker.FuncFormatter(lambda v, _: f"{v:.0e}".replace("e-0", "e-"))
+    for on, axis, setter in ((x, ax.xaxis, ax.set_xscale), (y, ax.yaxis, ax.set_yscale)):
+        if not on:
+            continue
+        setter("log")
+        axis.set_major_locator(ticker.LogLocator(base=10, subs=(1.0, 2.0, 5.0)))
+        axis.set_major_formatter(fmt)
+        axis.set_minor_locator(ticker.LogLocator(base=10, subs=(3.0, 4.0, 6.0, 7.0, 8.0, 9.0)))
+        axis.set_minor_formatter(ticker.NullFormatter())
 
 
 def _style():
@@ -82,8 +96,7 @@ def calibration_curve_figure(out):
             for model in (MODEL_A, MODEL_B, MODEL_C):
                 g = f[f["model"] == model]
                 ax.plot(g["rms_sigma"], g["rmse"], color=COLORS[model], marker="o", ms=4, label=LABELS[model])
-            ax.set_xscale("log")
-            ax.set_yscale("log")
+            _log_axes(ax)
             ax.set_xlim(lo, hi)
             ax.set_ylim(lo, hi)
             ax.set_title(f"{SCOPE_TITLES[scope]} — {'pooled σ deciles' if curve == 'pooled' else 'within-bus σ deciles'}")
@@ -135,7 +148,7 @@ def daily_figure(out):
     ax.set_yscale("log")
     ax.set_xlabel("test day (chronological index in season order of day of year)")
     ax.set_ylabel("daily RMS z (all buses)")
-    ax.legend(loc="upper left")
+    ax.legend(loc="center left")
     ax = axes[1]
     for model in (MODEL_A, MODEL_B, MODEL_C):
         f = daily[(daily["model"] == model) & (daily["scope"] == "all_buses")]
@@ -143,8 +156,7 @@ def daily_figure(out):
     lo = min(daily["rms_std"].min(), daily["rmse"].min()) * 0.9
     hi = max(daily["rms_std"].max(), daily["rmse"].max()) * 1.1
     ax.plot([lo, hi], [lo, hi], color=INK2, lw=0.8)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
+    _log_axes(ax)
     ax.set_xlabel("daily RMS predicted σ (p.u.)")
     ax.set_ylabel("daily RMSE (p.u.)")
     fig.suptitle("Daily calibration (61 test days, all buses)", x=0.01, ha="left", color=INK)

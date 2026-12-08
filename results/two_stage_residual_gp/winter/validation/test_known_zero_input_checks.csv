@@ -1,0 +1,9 @@
+dataset,column,bus,quantity,measured_bus,n_rows,n_exact_zero,max_abs
+test,zi_bus_2_p_mw,2,p_mw,True,5856,5856,0.0
+test,zi_bus_2_q_mvar,2,q_mvar,True,5856,5856,0.0
+test,zi_bus_15_p_mw,15,p_mw,True,5856,5856,0.0
+test,zi_bus_15_q_mvar,15,q_mvar,True,5856,5856,0.0
+test,zi_bus_18_p_mw,18,p_mw,False,5856,5856,0.0
+test,zi_bus_18_q_mvar,18,q_mvar,False,5856,5856,0.0
+test,zi_bus_38_p_mw,38,p_mw,False,5856,5856,0.0
+test,zi_bus_38_q_mvar,38,q_mvar,False,5856,5856,0.0

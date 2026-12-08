@@ -501,4 +501,10 @@ def rebuild_presentation(season=SEASON, results_root=RESULTS_ROOT):
 
     out = results_directory(season, Path(results_root))
     make_figures(out)
-    return write_report(out)
+    report = write_report(out)
+    with open(out / "manifest.json", encoding="utf-8") as file:
+        manifest = json.load(file)
+    manifest["files"] = sorted(p.relative_to(out).as_posix() for p in out.rglob("*")
+                               if p.is_file() and p.name != "manifest.json")
+    write_json(out / "manifest.json", manifest)
+    return report

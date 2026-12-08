@@ -1,0 +1,30 @@
+{
+  "development": {
+    "gp1_fit": {
+      "shared_fit_seconds": 12.291983602000073,
+      "per_output_fit_seconds": 5.63073023100003,
+      "total_fit_seconds": 17.932212917000015
+    },
+    "model_a_fit": {
+      "shared_fit_seconds": 50.15361800199992,
+      "per_output_fit_seconds": 35.51896078100003,
+      "total_fit_seconds": 85.67882030800001
+    },
+    "gp2_fit": {
+      "shared_fit_seconds": 3.1215802279999707,
+      "per_output_fit_seconds": 72.81770484100002,
+      "total_fit_seconds": 75.94354150499998
+    },
+    "development_stage_seconds": 189.757212289
+  },
+  "test_inference_seconds": {
+    "model_A": 2.087980735999963,
+    "gp1_for_B_and_C": 0.3736592359999804,
+    "gp2_for_C": 0.3771868190000305,
+    "model_B_total": 0.3736592359999804,
+    "model_C_total": 0.7508460550000109
+  },
+  "n_test_rows": 5856,
+  "n_buses": 43,
+  "hardware_note": "4-vCPU cloud container, CPU only, float64"
+}

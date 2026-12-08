@@ -31,6 +31,8 @@ def _fmt(value, spec):
         return "–"
     if callable(spec):
         return spec(value)
+    if spec.endswith("d") and isinstance(value, (float, np.floating)) and float(value).is_integer():
+        value = int(value)
     return format(value, spec)
 
 

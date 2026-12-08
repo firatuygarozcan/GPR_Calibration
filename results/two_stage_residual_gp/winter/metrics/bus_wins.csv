@@ -1,0 +1,4 @@
+scope,comparison,n_buses,C_lower_nlpd,C_lower_crps,C_coverage95_closer,C_rms_z_closer_to_1
+all_buses,C vs B,43,0,0,0,0
+unmeasured,C vs B,30,0,0,0,0
+measured,C vs B,13,0,0,0,0
