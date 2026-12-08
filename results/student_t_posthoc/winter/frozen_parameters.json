@@ -1,0 +1,132 @@
+{
+  "experiment": "student_t_posthoc",
+  "season": "winter",
+  "created_utc": "2026-12-08T16:12:47+00:00",
+  "frozen_before_test_evaluation": true,
+  "protocol_sha256": "adf9352aac9d0fb11df0852354d90a3467e60270076af17c9c30b4736093a0f8",
+  "inputs": {
+    "calibration": {
+      "file": "inputs/model_b_calibration.npz",
+      "sha256": "66e9d894224af6d066b11f2306491c281abd2107861ed95389558274430953ff",
+      "keys": [
+        "y",
+        "mu",
+        "var",
+        "var_latent",
+        "day",
+        "step",
+        "bus_order"
+      ]
+    },
+    "test": {
+      "file": "inputs/model_b_test.npz",
+      "sha256": "88da601d1e480d7f21f3ee3bcfc737008cf7098495638d1181f20f5871385b8b",
+      "keys": [
+        "y",
+        "mu",
+        "var",
+        "var_latent",
+        "day",
+        "step",
+        "bus_order"
+      ]
+    }
+  },
+  "provenance_sha256": "658d64aae97425392623f461085877d611b988de02b863c92d7ec635b0446b8a",
+  "n_calibration_predictions": 61920,
+  "parameters": {
+    "G_c": {
+      "c": 0.9828346043194212
+    },
+    "T": {
+      "nu": 7.297934316481056,
+      "k": 0.8327191417818277,
+      "predictive_sd_multiplier": 0.9773390201024662
+    }
+  },
+  "student_t_fit": {
+    "nu": 7.297934316481056,
+    "k": 0.8327191417818277,
+    "objective": 1.3771403019225823,
+    "success": true,
+    "message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+    "n_iterations": 10,
+    "at_bound": {
+      "nu_lower": false,
+      "nu_upper": false,
+      "k_lower": false,
+      "k_upper": false
+    },
+    "gradient_norm": 4.809111226835398e-07
+  },
+  "models": {
+    "G": {
+      "name": "G",
+      "family": "gaussian",
+      "scale_multiplier": 1.0,
+      "nu": null,
+      "predictive_sd_multiplier": 1.0
+    },
+    "G_c": {
+      "name": "G_c",
+      "family": "gaussian",
+      "scale_multiplier": 0.9828346043194212,
+      "nu": null,
+      "predictive_sd_multiplier": 0.9828346043194212
+    },
+    "T": {
+      "name": "T",
+      "family": "student_t",
+      "scale_multiplier": 0.8327191417818277,
+      "nu": 7.297934316481056,
+      "predictive_sd_multiplier": 0.9773390201024662
+    }
+  },
+  "model_labels": {
+    "G": "G: Gaussian GPR (original)",
+    "G_c": "G_c: Gaussian, global scale",
+    "T": "T: Student-t"
+  },
+  "cross_validation": {
+    "n_folds": 15,
+    "days_T_better_than_G_nlpd": 10,
+    "days_T_better_than_G_c_nlpd": 10,
+    "days_T_better_than_G_c_mace": 8,
+    "nu_range": [
+      6.810965349061861,
+      8.04695604075731
+    ],
+    "k_range": [
+      0.8210754148425778,
+      0.8454089014092838
+    ],
+    "c_range": [
+      0.9585677191658843,
+      0.9952136520109051
+    ]
+  },
+  "runtime_seconds": {
+    "artifact_verification": 10.215485923000074,
+    "final_fit": 0.008027995000020383,
+    "cross_validation_15_folds": 0.1315087229999108
+  },
+  "git": {
+    "git_commit": "39e8a9b49a3be8db87dccb4d42da8bb6ccefa520",
+    "git_dirty": false,
+    "git_branch": "experiment/student-t-posthoc"
+  },
+  "package_versions": {
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "pandas": "2.3.3",
+    "scikit-learn": "1.8.0",
+    "pandapower": "3.1.2",
+    "simbench": "1.6.1",
+    "torch": "2.15.0",
+    "gpytorch": "1.15.2",
+    "linear-operator": "0.6.1",
+    "pyarrow": "26.0.0",
+    "numba": "0.61.2"
+  }
+}
