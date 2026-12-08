@@ -1,0 +1,3 @@
+dataset,n_predictions,n_non_positive,n_floor_active,fraction_floor_active,n_buses_with_floor_active,min_m2,min_m2_over_floor
+residual_days_in_sample_for_gp2,61920,279,283,0.0045704134366925065,32,-1.858137919006654e-08,-480609.8690926997
+gp1_days_out_of_sample_for_gp2,61920,1654,1654,0.02671188630490956,43,-5.09754626121948e-07,-15692973.626526857

@@ -1,0 +1,45 @@
+bus,simbench_name,is_reference,in_service_injecting_elements,out_of_service_injecting_elements,branch_degree,transformer_terminal,fused_group,is_zero_injection,not_zi_reasons,measured_flag
+0,MV1.101 Bus 52,True,ext_grid:0:MV1.101 grid at LV4.101,,1,trafo:0 HV terminal,0,False,reference bus;connected in-service injecting element(s),False
+1,LV4.101 Bus 1,False,load:28:LV4.101 Load 10;sgen:2:LV4.101 SGen 3,,2,,1,False,connected in-service injecting element(s),False
+2,LV4.101 Bus 35,False,,,3,,2,True,,True
+3,LV4.101 Bus 14,False,load:29:LV4.101 Load 13;load:44:LV4.101 Load 45;storage:0:LV4.101 Storage 1,,2,,3,False,connected in-service injecting element(s),True
+4,LV4.101 Bus 22,False,load:9:LV4.101 Load 6;load:43:LV4.101 Load 44;load:52:LV4.101 Load 53,,1,,4,False,connected in-service injecting element(s),False
+5,LV4.101 Bus 4,False,load:23:LV4.101 Load 5;sgen:4:LV4.101 SGen 5,,2,,5,False,connected in-service injecting element(s),False
+6,LV4.101 Bus 16,False,load:1:LV4.101 Load 30,,2,,6,False,connected in-service injecting element(s),False
+7,LV4.101 Bus 25,False,load:27:LV4.101 Load 9,,1,,7,False,connected in-service injecting element(s),False
+8,LV4.101 Bus 26,False,load:10:LV4.101 Load 19,,2,,8,False,connected in-service injecting element(s),True
+9,LV4.101 Bus 9,False,load:11:LV4.101 Load 24;load:50:LV4.101 Load 51,,2,,9,False,connected in-service injecting element(s),False
+10,LV4.101 Bus 21,False,load:19:LV4.101 Load 31;sgen:5:LV4.101 SGen 6,,2,,10,False,connected in-service injecting element(s),False
+11,LV4.101 Bus 29,False,load:4:LV4.101 Load 18;load:48:LV4.101 Load 49,,2,,11,False,connected in-service injecting element(s),False
+12,LV4.101 Bus 12,False,load:30:LV4.101 Load 28;load:49:LV4.101 Load 50,,2,,12,False,connected in-service injecting element(s),False
+13,LV4.101 Bus 23,False,load:12:LV4.101 Load 25;load:57:LV4.101 Load 58,,2,,13,False,connected in-service injecting element(s),False
+14,LV4.101 Bus 31,False,load:3:LV4.101 Load 17;load:54:LV4.101 Load 55,,2,,14,False,connected in-service injecting element(s),False
+15,LV4.101 Bus 32,False,,,4,trafo:0 LV terminal,15,True,,True
+16,LV4.101 Bus 33,False,load:13:LV4.101 Load 27,,2,,16,False,connected in-service injecting element(s),False
+17,LV4.101 Bus 17,False,load:5:LV4.101 Load 20,,2,,17,False,connected in-service injecting element(s),False
+18,LV4.101 Bus 28,False,,,3,,18,True,,False
+19,LV4.101 Bus 2,False,load:2:LV4.101 Load 11,,1,,19,False,connected in-service injecting element(s),False
+20,LV4.101 Bus 3,False,load:20:LV4.101 Load 33,,2,,20,False,connected in-service injecting element(s),False
+21,LV4.101 Bus 5,False,load:17:LV4.101 Load 14;load:18:LV4.101 Load 26;load:47:LV4.101 Load 48,,2,,21,False,connected in-service injecting element(s),False
+22,LV4.101 Bus 6,False,load:16:LV4.101 Load 29,,2,,22,False,connected in-service injecting element(s),True
+23,LV4.101 Bus 7,False,load:25:LV4.101 Load 32,,2,,23,False,connected in-service injecting element(s),False
+24,LV4.101 Bus 24,False,load:15:LV4.101 Load 23,,2,,24,False,connected in-service injecting element(s),False
+25,LV4.101 Bus 34,False,load:26:LV4.101 Load 7;storage:2:LV4.101 Storage 3,,2,,25,False,connected in-service injecting element(s),True
+26,LV4.101 Bus 10,False,load:31:LV4.101 Load 8,,1,,26,False,connected in-service injecting element(s),False
+27,LV4.101 Bus 11,False,load:24:LV4.101 Load 21,,2,,27,False,connected in-service injecting element(s),True
+28,LV4.101 Bus 13,False,load:8:LV4.101 Load 22,,2,,28,False,connected in-service injecting element(s),False
+29,LV4.101 Bus 15,False,load:21:LV4.101 Load 2;load:22:LV4.101 Load 3,,2,,29,False,connected in-service injecting element(s),False
+30,LV4.101 Bus 30,False,load:32:LV4.101 Load 15;load:51:LV4.101 Load 52,,2,,30,False,connected in-service injecting element(s),False
+31,LV4.101 Bus 8,False,load:6:LV4.101 Load 4,,2,,31,False,connected in-service injecting element(s),True
+32,LV4.101 Bus 18,False,load:0:LV4.101 Load 1;sgen:1:LV4.101 SGen 2,,2,,32,False,connected in-service injecting element(s),True
+33,LV4.101 Bus 19,False,load:7:LV4.101 Load 16;load:46:LV4.101 Load 47;sgen:0:LV4.101 SGen 1,,2,,33,False,connected in-service injecting element(s),False
+34,LV4.101 Bus 20,False,load:14:LV4.101 Load 12;load:53:LV4.101 Load 54,,2,,34,False,connected in-service injecting element(s),False
+35,LV4.101 Bus 36,False,load:33:LV4.101 Load 34,,2,,35,False,connected in-service injecting element(s),True
+36,LV4.101 Bus 37,False,load:34:LV4.101 Load 35;load:42:LV4.101 Load 43;load:55:LV4.101 Load 56;storage:1:LV4.101 Storage 2,,2,,36,False,connected in-service injecting element(s),False
+37,LV4.101 Bus 38,False,load:35:LV4.101 Load 36;load:41:LV4.101 Load 42;load:45:LV4.101 Load 46;storage:3:LV4.101 Storage 4,,2,,37,False,connected in-service injecting element(s),False
+38,LV4.101 Bus 39,False,,,3,,38,True,,False
+39,LV4.101 Bus 40,False,load:36:LV4.101 Load 37,,2,,39,False,connected in-service injecting element(s),False
+40,LV4.101 Bus 41,False,load:37:LV4.101 Load 38;load:56:LV4.101 Load 57;sgen:3:LV4.101 SGen 4,,1,,40,False,connected in-service injecting element(s),True
+41,LV4.101 Bus 42,False,load:38:LV4.101 Load 39,,2,,41,False,connected in-service injecting element(s),True
+42,LV4.101 Bus 43,False,load:39:LV4.101 Load 40,,2,,42,False,connected in-service injecting element(s),True
+43,LV4.101 Bus 44,False,load:40:LV4.101 Load 41,,1,,43,False,connected in-service injecting element(s),False

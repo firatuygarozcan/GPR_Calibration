@@ -1,0 +1,291 @@
+{
+  "stage": "development",
+  "gp1_days_in_rows": [
+    4,
+    10,
+    17,
+    23,
+    29,
+    35,
+    41,
+    48,
+    54,
+    60,
+    341,
+    347,
+    354,
+    360,
+    366
+  ],
+  "residual_days_in_rows": [
+    1,
+    7,
+    13,
+    20,
+    26,
+    32,
+    38,
+    44,
+    51,
+    57,
+    338,
+    344,
+    350,
+    357,
+    363
+  ],
+  "development30_days_in_rows": [
+    1,
+    4,
+    7,
+    10,
+    13,
+    17,
+    20,
+    23,
+    26,
+    29,
+    32,
+    35,
+    38,
+    41,
+    44,
+    48,
+    51,
+    54,
+    57,
+    60,
+    338,
+    341,
+    344,
+    347,
+    350,
+    354,
+    357,
+    360,
+    363,
+    366
+  ],
+  "no_test_day_in_development_rows": true,
+  "noise_realizations_gp1_equal_30day_rows": true,
+  "noise_realizations_residual_equal_30day_rows": true,
+  "zero_injection_inputs": {
+    "gp1": {
+      "physical_columns_unchanged": true,
+      "vm_columns_noisy": true,
+      "n_vm_columns": 13,
+      "removed_noise_only_columns": [
+        "bus_2_p_mw",
+        "bus_2_q_mvar",
+        "bus_15_p_mw",
+        "bus_15_q_mvar"
+      ]
+    },
+    "residual": {
+      "physical_columns_unchanged": true,
+      "vm_columns_noisy": true,
+      "n_vm_columns": 13,
+      "removed_noise_only_columns": [
+        "bus_2_p_mw",
+        "bus_2_q_mvar",
+        "bus_15_p_mw",
+        "bus_15_q_mvar"
+      ]
+    },
+    "development30": {
+      "physical_columns_unchanged": true,
+      "vm_columns_noisy": true,
+      "n_vm_columns": 13,
+      "removed_noise_only_columns": [
+        "bus_2_p_mw",
+        "bus_2_q_mvar",
+        "bus_15_p_mw",
+        "bus_15_q_mvar"
+      ]
+    }
+  },
+  "bus_order_targets": true,
+  "gp1_moment_conversion_residual_days": {
+    "max_abs_mean_difference": 1.0436096431476471e-14,
+    "max_rel_variance_difference": 7.008814935162866e-13
+  },
+  "gp1_checkpoint_unchanged_after_gp2": true,
+  "gp1_reloaded_identical_residual_day_mean": true,
+  "gp1_reloaded_identical_residual_day_variance": true,
+  "scaler_known_zero_columns": {
+    "gp1": [
+      {
+        "column": "zi_bus_2_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_2_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      }
+    ],
+    "model_a": [
+      {
+        "column": "zi_bus_2_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_2_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      }
+    ],
+    "gp2": [
+      {
+        "column": "zi_bus_2_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_2_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_15_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_18_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_p_mw",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      },
+      {
+        "column": "zi_bus_38_q_mvar",
+        "scaler_mean": 0.0,
+        "scaler_var": 0.0,
+        "scaler_scale": 1.0,
+        "scaled_value": 0.0
+      }
+    ]
+  }
+}
