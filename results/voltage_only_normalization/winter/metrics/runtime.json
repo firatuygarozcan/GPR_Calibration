@@ -1,0 +1,38 @@
+{
+  "train": {
+    "verification_and_data": 12.988741047000076,
+    "fits": {
+      "B": {
+        "shared_fit_seconds": 11.45058481000001,
+        "per_output_fit_seconds": 4.812678687000016
+      },
+      "C": {
+        "shared_fit_seconds": 9.590537258999802,
+        "per_output_fit_seconds": 5.534528480000063
+      },
+      "D": {
+        "shared_fit_seconds": 8.412631115000067,
+        "per_output_fit_seconds": 7.116389410000011
+      },
+      "E": {
+        "shared_fit_seconds": 9.633575519000033,
+        "per_output_fit_seconds": 5.7978338960001565
+      }
+    },
+    "train_stage_total": 267.32279891400003
+  },
+  "evaluate": {
+    "B_prediction_calibration_seconds": 0.2355631309999353,
+    "C_prediction_calibration_seconds": 0.30398087000003216,
+    "D_prediction_calibration_seconds": 0.2407912749999923,
+    "E_prediction_calibration_seconds": 0.2611942319999798,
+    "evaluation_calibration_seconds": 62.763528283999904,
+    "B_prediction_test_seconds": 0.8040613129999201,
+    "C_prediction_test_seconds": 0.9016747679997934,
+    "D_prediction_test_seconds": 0.4954133719998026,
+    "E_prediction_test_seconds": 0.8555447950000143,
+    "evaluation_test_seconds": 286.18962490900003
+  },
+  "evaluate_stage_total": 366.4301447559999,
+  "hardware_note": "4-vCPU cloud container, CPU only, float64"
+}

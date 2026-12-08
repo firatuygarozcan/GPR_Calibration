@@ -1,0 +1,16 @@
+scope,comparison,n_buses,lower_rmse,lower_nlpd,lower_crps,rms_z_closer_to_1,coverage95_closer,higher_spearman_sigma_abs_error,higher_temporal_c,larger_rms_sigma,larger_sigma_cv
+all_buses,B vs A,43,0,0,0,30,28,0,0,43,0
+unmeasured,B vs A,30,0,0,0,21,19,0,0,30,0
+measured,B vs A,13,0,0,0,9,9,0,0,13,0
+all_buses,C vs B,43,9,9,9,39,34,36,36,4,43
+unmeasured,C vs B,30,5,5,5,28,26,26,26,2,30
+measured,C vs B,13,4,4,4,11,8,10,10,2,13
+all_buses,D vs B,43,34,35,35,3,16,16,16,33,21
+unmeasured,D vs B,30,23,25,25,3,13,10,10,23,16
+measured,D vs B,13,11,10,10,0,3,6,6,10,5
+all_buses,E vs C,43,34,34,34,2,8,8,8,38,19
+unmeasured,E vs C,30,25,25,25,1,6,5,5,25,14
+measured,E vs C,13,9,9,9,1,2,3,3,13,5
+all_buses,E vs D,43,10,14,13,31,24,42,42,5,43
+unmeasured,E vs D,30,7,10,10,23,20,30,30,2,30
+measured,E vs D,13,3,4,3,8,4,12,12,3,13

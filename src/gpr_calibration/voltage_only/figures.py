@@ -129,9 +129,10 @@ def preprocessing(out):
     ax.axhline(1.0, color=INK2, lw=0.9, ls="--")
     ax.plot(100 * v["noise_share_of_feature_variance"], v["standardization_upweighting"], ls="none", marker="o",
             ms=6, color=INK, mfc="white")
+    offsets = {41: (5, -9), 42: (-13, 3), 25: (-14, -2), 27: (-2, -11), 31: (-9, 6), 22: (6, -5)}  # no overlaps
     for _, r in v.iterrows():
         ax.annotate(str(int(r["bus"])), (100 * r["noise_share_of_feature_variance"], r["standardization_upweighting"]),
-                    xytext=(4, 2), textcoords="offset points", fontsize=7, color=INK2)
+                    xytext=offsets.get(int(r["bus"]), (4, 2)), textcoords="offset points", fontsize=7, color=INK2)
     ax.set_xlabel("noise share of the feature's variance (%)")
     ax.set_ylabel("weight standardized / weight raw\n(= S_x² / s_d²)")
     ax.set_title("(b) standardization upweights noisy |V| inputs")
@@ -153,7 +154,7 @@ def preprocessing(out):
         ypos += 0.5
     ax.set_yticks([0, 1, 2.5, 3.5, 5, 6])
     ax.set_yticklabels(labels, fontsize=7.5)
-    ax.invert_yaxis()
+    ax.set_ylim(9.0, -0.6)  # inverted, with free space below the last row for the legend
     ax.set_xlabel("pairwise distance / RMS distance of the noisy inputs")
     ax.set_title("(c) pairwise distances of the training rows")
     ax.legend(handles=[Line2D([], [], color=INK2, lw=1.5, label="5th–95th percentile"),
@@ -187,12 +188,12 @@ def hyperparameters(out):
             ax.text(x[i] + (k - 0.5) * 0.38, val, f"{val:.2f}", ha="center", va="bottom", fontsize=7, color=INK)
     ax.set_xticks(x)
     ax.set_xticklabels([f"{m}\nℓ = {hyper.loc[m, 'length_scale']:.3g}" for m in MODELS])
-    ax.set_yscale("log")
+    ax.set_ylim(0, 1.3 * hyper["length_scale_over_median_nn_distance"].max())  # linear: bar lengths stay meaningful
     ax.set_ylabel("learned ℓ relative to input distances")
     ax.set_title("(a) length scale relative to the model's own input distances")
     ax.legend(handles=[Patch(facecolor=INK2, label="ℓ / median pairwise distance"),
                        Patch(facecolor=INK2, alpha=0.55, hatch="//", label="ℓ / median nearest-neighbour distance")],
-              loc="upper left", fontsize=7.5)
+              loc="upper right", fontsize=7.5)
     ax.grid(axis="x", visible=False)
 
     ax = axes[0, 1]
@@ -201,7 +202,8 @@ def hyperparameters(out):
     ax.axhline(0, color=INK2, lw=0.9)
     ax.bar(x, values, color=[COLORS[m] for m in MODELS], edgecolor="white", lw=1.5, width=0.6)
     for i, val in enumerate(values):
-        ax.text(x[i], val, f"{val:+.0f}", ha="center", va="bottom" if val >= 0 else "top", fontsize=7.5, color=INK)
+        ax.text(x[i], val, "reference" if val == 0 else f"{val:+,.0f}", ha="center", va="top", fontsize=7.5,
+                color=INK)
     ax.set_xticks(x)
     ax.set_xticklabels(MODELS)
     ax.set_ylabel("training LML in p.u. minus A's (nats)")
@@ -337,9 +339,9 @@ def variance_components(out):
     bus = _metrics(out, "calibration", "variance_decomposition_bus")
     _per_bus_panel(ax, bus, "latent_share_of_mean_variance", 100)
     ax.set_ylabel("latent share of mean σ² (%)")
-    ax.set_ylim(bottom=0)
+    ax.set_ylim(0, 1.45 * 100 * bus["latent_share_of_mean_variance"].max())  # headroom for the legend
     ax.set_title("(b) per-bus latent share, calibration days")
-    ax.legend(handles=_model_handles(), loc="upper left", fontsize=7.5, ncol=1)
+    ax.legend(handles=_model_handles(), loc="upper center", fontsize=7.5, ncol=3)
     fig.tight_layout()
     return _save(fig, out / "figures" / "variance_components.png")
 
@@ -364,6 +366,9 @@ def temporal_uncertainty(out):
     return _save(fig, out / "figures" / "temporal_uncertainty.png")
 
 
+LABEL_OFFSETS = {"A": (6, 3), "B": (-14, 4), "C": (6, 4), "D": (-14, -12), "E": (6, -12)}  # B–E nearly coincide
+
+
 def discrimination_vs_magnitude(out):
     """One point per model and day set: magnitude (x) versus scale-free discrimination (y)."""
     fig, axes = plt.subplots(1, 3, figsize=(15, 4.4))
@@ -385,7 +390,8 @@ def discrimination_vs_magnitude(out):
                     yv = frame.loc[model, "rmse_ratio_unmeasured_over_measured"]
                 ax.plot(xv, yv, marker="o" if filled else "s", ms=8, color=COLORS[model],
                         mfc=COLORS[model] if filled else "white", mew=1.6, ls="none")
-                ax.annotate(model, (xv, yv), xytext=(6, 3), textcoords="offset points", fontsize=8, color=INK)
+                ax.annotate(model, (xv, yv), xytext=LABEL_OFFSETS[model], textcoords="offset points", fontsize=8,
+                            color=INK)
         ax.set_xlabel(label)
         if table == "measured_vs_unmeasured":
             lims = [min(ax.get_xlim()[0], ax.get_ylim()[0]), max(ax.get_xlim()[1], ax.get_ylim()[1])]
@@ -459,6 +465,7 @@ def matched_pairs(out):
         pooled = _metrics(out, day_set, "matched_pairs_pooled")
         pooled = pooled[(pooled["scope"] == "all_buses") & (pooled["subset"] == "all_pairs")]
         ax = axes[0, col]
+        top = 1.15 * pooled.loc[pooled["n_pairs"] > 0, "realized_rmse_ratio"].max()
         ax.plot([1, 2.5], [1, 2.5], color=INK2, lw=0.9, ls="--")
         for model in MODELS:
             m = pooled[pooled["model"] == model].set_index("sigma_ratio_stratum")
@@ -468,13 +475,13 @@ def matched_pairs(out):
                     ms=4.5, lw=1.3, mec="white", mew=0.8)
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ticks = [1, 1.1, 1.25, 1.5, 2, 2.5]
+        ticks = [1, 1.1, 1.25, 1.5, 2, 2.5, 3, 4, 5]
         for axis in (ax.xaxis, ax.yaxis):
             axis.set_major_locator(matplotlib.ticker.FixedLocator(ticks))
             axis.set_major_formatter(matplotlib.ticker.FixedFormatter([str(t) for t in ticks]))
             axis.set_minor_locator(matplotlib.ticker.NullLocator())
         ax.set_xlim(0.98, 2.8)
-        ax.set_ylim(0.85, 2.8)
+        ax.set_ylim(0.85, max(2.8, top))  # every stratum with pairs stays inside the axes
         ax.set_xlabel("predicted uncertainty increase s (RMS σ_high / RMS σ_low)")
         ax.set_ylabel("realized RMSE increase r")
         ax.set_title(f"matched pairs by σ-ratio stratum, {title}", fontsize=9)
@@ -483,16 +490,21 @@ def matched_pairs(out):
         width = 0.16
         for k, model in enumerate(MODELS):
             m = pooled[pooled["model"] == model].set_index("sigma_ratio_stratum")
-            values = [m.loc[s, "concordance"] if s in m.index and m.loc[s, "n_pairs"] > 0 else np.nan
-                      for s in ["overall"] + STRATA]
+            keys = ["overall"] + STRATA
+            counts = [m.loc[s, "n_pairs"] if s in m.index else 0 for s in keys]
+            values = [m.loc[s, "concordance"] if n > 0 else np.nan for s, n in zip(keys, counts)]
             pos = np.arange(6) + (k - 2) * width
-            ax.bar(pos, values, width=width, color=COLORS[model], edgecolor="white", lw=1.0)
-            for i, v in enumerate(values):
-                if not np.isfinite(v):
-                    ax.text(pos[i], 0.41, "–", ha="center", va="bottom", fontsize=8, color=INK2)
+            bars = ax.bar(pos, values, width=width, color=COLORS[model], edgecolor="white", lw=1.0)
+            for bar, n in zip(bars, counts):
+                if 0 < n < 1000:
+                    bar.set_alpha(0.35)  # too few pairs for a stable concordance
+            for i, n in enumerate(counts):
+                if n == 0:
+                    ax.text(pos[i], 0.405, "–", ha="center", va="bottom", fontsize=8, color=INK2)
         ax.set_xticks(np.arange(6))
         ax.set_xticklabels(["all"] + [s.replace("inf", "∞") for s in STRATA])
-        ax.set_xlabel("stratum of the pair's σ ratio (–: no pairs)")
+        ax.set_xlim(-0.55, 5.55)
+        ax.set_xlabel("stratum of the pair's σ ratio (–: no pairs; pale: fewer than 1000 pairs)")
         ax.set_ylabel("concordance P(|e_high| > |e_low|)")
         ax.set_ylim(0.4, 1.0)
         ax.set_title(f"concordance by stratum, {title}", fontsize=9)
@@ -518,29 +530,42 @@ DIFFERENCE_ROWS = [
 
 
 def bootstrap_differences(out):
-    fig, axes = plt.subplots(2, 3, figsize=(15, 7.6))
+    """B − A on its own axis: its effects are 10-100 times larger and would hide the normalization comparisons."""
+    fig = plt.figure(figsize=(15, 9.4))
+    grid = fig.add_gridspec(4, 3, height_ratios=[1.0, 3.0, 1.0, 3.0])
     frames = {d: _metrics(out, d, "bootstrap_differences") for d in DAY_SETS}
     names = [f"{left}-{right}" for left, right in COMPARISONS]
-    for ax, (metric, label, scale) in zip(axes.ravel(), DIFFERENCE_ROWS):
+    groups = (names[:1], names[1:])
+
+    def draw(ax, comps, metric, scale):
         ax.axvline(0, color=INK2, lw=0.9)
-        for i, comp in enumerate(names):
+        for i, comp in enumerate(comps):
             for k, day_set in enumerate(DAY_SETS):
                 f = frames[day_set]
                 r = f[(f["scope"] == "all_buses") & (f["metric"] == metric) & (f["comparison"] == comp)].iloc[0]
                 yv = i + (0.18 if k else -0.18)
-                ax.plot([r["ci95_low"] * scale, r["ci95_high"] * scale], [yv, yv], color=INK if not k else INK2, lw=1.5)
+                ax.plot([r["ci95_low"] * scale, r["ci95_high"] * scale], [yv, yv], color=INK if not k else INK2,
+                        lw=1.5)
                 ax.plot(r["difference"] * scale, yv, marker="o" if not k else "s", ms=5.5, color=INK,
                         mfc=INK if not k else "white")
-        ax.set_yticks(range(len(names)))
-        ax.set_yticklabels([n.replace("-", " − ") for n in names])
-        ax.invert_yaxis()
-        ax.set_title(label, fontsize=9)
+        ax.set_yticks(range(len(comps)))
+        ax.set_yticklabels([n.replace("-", " − ") for n in comps])
+        ax.set_ylim(len(comps) - 0.5, -0.5)
         ax.grid(axis="y", visible=False)
+
+    for j, (metric, label, scale) in enumerate(DIFFERENCE_ROWS):
+        block, col = divmod(j, 3)
+        top = fig.add_subplot(grid[2 * block, col])
+        draw(top, groups[0], metric, scale)
+        top.set_title(label, fontsize=9)
+        bottom = fig.add_subplot(grid[2 * block + 1, col])
+        draw(bottom, groups[1], metric, scale)
     fig.legend(handles=[Line2D([], [], color=INK, marker="o", lw=1.5, label="calibration days (primary)"),
                         Line2D([], [], color=INK2, marker="s", mfc="white", lw=1.5, label="test days (exploratory)")],
                loc="upper center", ncol=2, bbox_to_anchor=(0.5, 1.04))
-    fig.suptitle("Differences left − right with day-block bootstrap 95 % intervals, all 43 buses "
-                 "(negative is better except for the Spearman panel)", x=0.01, ha="left", y=1.08, fontsize=10)
+    fig.suptitle("Differences left − right with day-block bootstrap 95 % intervals, all 43 buses (negative is better "
+                 "except for the Spearman panels). B − A has its own x axis above the four normalization comparisons.",
+                 x=0.01, ha="left", y=1.08, fontsize=10)
     fig.tight_layout()
     return _save(fig, out / "figures" / "bootstrap_differences.png")
 

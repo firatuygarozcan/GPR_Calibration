@@ -1,0 +1,53 @@
+{
+  "stage": "evaluate",
+  "calibration_A_latent_plus_noise_equals_variance_max_rel": 2.849543257241846e-16,
+  "calibration_B_moment_conversion": {
+    "max_abs_mean_difference": 2.6645352591003757e-15,
+    "max_rel_variance_difference": 8.71269173314853e-14
+  },
+  "calibration_B_latent_plus_noise_equals_variance_max_rel": 2.2199233832754458e-16,
+  "calibration_B_finite_positive": true,
+  "calibration_C_moment_conversion": {
+    "max_abs_mean_difference": 2.4424906541753444e-15,
+    "max_rel_variance_difference": 8.216006084316836e-14
+  },
+  "calibration_C_latent_plus_noise_equals_variance_max_rel": 2.5925208363037214e-16,
+  "calibration_C_finite_positive": true,
+  "calibration_D_moment_conversion": {
+    "max_abs_mean_difference": 2.6645352591003757e-15,
+    "max_rel_variance_difference": 2.033612108214006e-13
+  },
+  "calibration_D_latent_plus_noise_equals_variance_max_rel": 2.2204112711961162e-16,
+  "calibration_D_finite_positive": true,
+  "calibration_E_moment_conversion": {
+    "max_abs_mean_difference": 2.886579864025407e-15,
+    "max_rel_variance_difference": 1.7342730421572847e-13
+  },
+  "calibration_E_latent_plus_noise_equals_variance_max_rel": 3.7543611289115047e-16,
+  "calibration_E_finite_positive": true,
+  "test_A_latent_plus_noise_equals_variance_max_rel": 2.847989345390856e-16,
+  "test_B_moment_conversion": {
+    "max_abs_mean_difference": 2.886579864025407e-15,
+    "max_rel_variance_difference": 8.241254811174984e-14
+  },
+  "test_B_latent_plus_noise_equals_variance_max_rel": 2.2204325549799957e-16,
+  "test_B_finite_positive": true,
+  "test_C_moment_conversion": {
+    "max_abs_mean_difference": 2.4424906541753444e-15,
+    "max_rel_variance_difference": 8.359809820708126e-14
+  },
+  "test_C_latent_plus_noise_equals_variance_max_rel": 3.3046543025704166e-16,
+  "test_C_finite_positive": true,
+  "test_D_moment_conversion": {
+    "max_abs_mean_difference": 3.1086244689504383e-15,
+    "max_rel_variance_difference": 2.3447554932133025e-13
+  },
+  "test_D_latent_plus_noise_equals_variance_max_rel": 2.727158571594376e-16,
+  "test_D_finite_positive": true,
+  "test_E_moment_conversion": {
+    "max_abs_mean_difference": 2.6645352591003757e-15,
+    "max_rel_variance_difference": 1.7351605135916495e-13
+  },
+  "test_E_latent_plus_noise_equals_variance_max_rel": 3.7711454768972174e-16,
+  "test_E_finite_positive": true
+}
