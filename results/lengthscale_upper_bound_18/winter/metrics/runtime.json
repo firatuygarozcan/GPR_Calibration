@@ -1,0 +1,16 @@
+{
+  "train": {
+    "verification_and_data": 11.992923998000037,
+    "shared_fit_seconds": 9.452073801999973,
+    "per_output_fit_seconds": 5.182882436999989,
+    "train_stage_total": 28.004304836000017
+  },
+  "evaluate": {
+    "l18_prediction_calibration_seconds": 0.2689904370000704,
+    "evaluation_calibration_seconds": 25.459489521000023,
+    "l18_prediction_test_seconds": 0.1824826590000157,
+    "evaluation_test_seconds": 126.15073903999996
+  },
+  "evaluate_stage_total": 162.34116863499992,
+  "hardware_note": "4-vCPU cloud container, CPU only, float64"
+}

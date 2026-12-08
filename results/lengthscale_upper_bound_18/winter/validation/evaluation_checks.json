@@ -1,0 +1,19 @@
+{
+  "stage": "evaluate",
+  "calibration_l18_moment_conversion": {
+    "max_abs_mean_difference": 1.5543122344752192e-15,
+    "max_rel_variance_difference": 1.9636665980461621e-13
+  },
+  "calibration_b_latent_plus_noise_equals_variance_max_rel": 2.849543257241846e-16,
+  "calibration_l18_latent_plus_noise_equals_variance_max_rel": 2.949492416174646e-16,
+  "calibration_b_finite_positive": true,
+  "calibration_l18_finite_positive": true,
+  "test_l18_moment_conversion": {
+    "max_abs_mean_difference": 1.7763568394002505e-15,
+    "max_rel_variance_difference": 1.6729435982568442e-13
+  },
+  "test_b_latent_plus_noise_equals_variance_max_rel": 2.847989345390856e-16,
+  "test_l18_latent_plus_noise_equals_variance_max_rel": 2.9132035633065196e-16,
+  "test_b_finite_positive": true,
+  "test_l18_finite_positive": true
+}

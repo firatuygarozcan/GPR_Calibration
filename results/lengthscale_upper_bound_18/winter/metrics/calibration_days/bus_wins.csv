@@ -1,0 +1,4 @@
+scope,comparison,n_buses,lower_rmse,lower_nlpd,lower_crps,rms_z_closer_to_1,coverage95_closer,higher_spearman_sigma_abs_error
+all_buses,L18 vs B,43,0,0,0,33,29,43
+unmeasured,L18 vs B,30,0,0,0,24,21,30
+measured,L18 vs B,13,0,0,0,9,8,13
